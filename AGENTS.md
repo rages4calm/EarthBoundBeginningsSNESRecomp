@@ -7,7 +7,8 @@
 3. **This repository is private.** Push work here as it progresses. Ask the owner before anything goes public.
 4. Do not contact the EBBR team or imply that they support this port.
 5. The launcher is the Companion Launcher. Never use, build, include or package recomp-ui.
-6. Do not change the snesrecomp toolkit from here. Report toolkit problems with steps to repeat them.
+6. Do not change the snesrecomp toolkit from here. Report toolkit problems directly to the owner's snesrecomp
+   session, with steps to repeat them, and tell the owner.
 7. Test runs are hidden and unpaced, with controllers blocked (toolkit `docs/HEADLESS_GATES.md`).
    One heavy job at a time, at most 4 build jobs, only with 10 GB free memory and CPU under about 60%.
 8. Test only what changed. Say what was tested and what was not.

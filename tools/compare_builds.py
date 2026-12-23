@@ -1,0 +1,118 @@
+"""Run the native and the interpreter-only build on the same input, hidden, and compare them.
+
+    python tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500 --every 500
+
+Both builds run at the same time, unpaced, with no window, sound or controller, each in its own new folder under
+runs/. Every --every frames each one dumps its memory and picture. Exit code 0: the same game state everywhere.
+Bytes of the work RAM stack at or below the stack pointer are dead and are counted apart.
+"""
+import argparse, csv, os, re, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILDS = {"native": {}, "reference": {"SNESRECOMP_PROGRAM_FALLBACK": "interpreter"}}
+PARTS = ("wram.bin", "vram.bin", "sram.bin", "cgram.bin", "oam.bin", "fb.bgrx")
+HIDDEN = {"SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy", "SDL_XINPUT_ENABLED": "0"} | {
+    f"SDL_JOYSTICK_{k}": "0" for k in ("HIDAPI", "RAWINPUT", "DIRECTINPUT", "WGI", "GAMEINPUT")}
+LOW_PRIORITY = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+
+
+def start(name, out, inputs, frames, every):
+    project = ROOT / "work" / name / "projects" / "EbbrSNESRecomp"
+    exe = project / "build" / ("EbbrSNESRecomp" + (".exe" if os.name == "nt" else ""))
+    folder = out / name
+    (folder / "dumps").mkdir(parents=True)
+    (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n")
+    marks = list(range(every, frames, every))
+    script, last = [], 0
+    for m in marks:
+        script += [f"wait {m - last}", f"dump f{m:06d}"]
+        last = m
+    (folder / "dumps.txt").write_text("\n".join(script) + "\n")
+    env = os.environ | HIDDEN | BUILDS[name] | {
+        "SNESRECOMP_DUMP_DIR": str(folder / "dumps"), "SNESRECOMP_STATE_TRACE": str(folder / "trace.csv")}
+    log = open(folder / "log.txt", "wb")
+    args = [str(exe), "--rom", str(ROOT / "work" / name / "ebbr.sfc"), "--config", str(folder / "config.ini"),
+            "--data-dir", str(folder), "--no-launcher", "--unpaced", "--input-script", str(inputs),
+            "--script", str(folder / "dumps.txt"), "--exit-at-frame", str(frames)]
+    return subprocess.Popen(args, cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                            creationflags=LOW_PRIORITY), folder, marks
+
+
+def stack_pointers(path):
+    """Frame -> stack pointer. Trace columns: frame, work RAM CRC32, A, X, Y, S, D, then three bytes."""
+    with open(path, newline="") as f:
+        return {int(r[0]): int(r[5], 16) for r in csv.reader(f) if len(r) == 10}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("inputs", type=Path)
+    p.add_argument("--frames", type=int, required=True)
+    p.add_argument("--every", type=int, default=500)
+    p.add_argument("--timeout", type=int, default=600)
+    a = p.parse_args()
+    out = ROOT / "runs" / f"{a.inputs.stem}-{time.strftime('%Y%m%d-%H%M%S')}"
+    began = time.time()
+    running = {n: start(n, out, a.inputs.resolve(), a.frames, a.every) for n in BUILDS}
+    bad = False
+    waiting = dict(running)
+    while waiting:
+        for n, (proc, folder, _) in list(waiting.items()):
+            if proc.poll() is not None:
+                print(f"{n}: exit {proc.returncode} after {time.time() - began:.1f} s")
+                bad |= proc.returncode != 0
+                del waiting[n]
+            elif time.time() - began > a.timeout:
+                proc.kill()
+                print(f"{n}: stopped after {a.timeout} s")
+                bad = True
+                del waiting[n]
+        time.sleep(0.1)
+    for n, (_, folder, _) in running.items():
+        text = (folder / "log.txt").read_text(errors="replace")
+        for line in re.findall(r'\{"snesrecomp_(?:processor|execution)":.*', text):
+            print(f"{n}: {line.strip()[:700]}")
+    folders = [running[n][1] for n in BUILDS]
+    marks = running["native"][2]
+    sp = [stack_pointers(f / "trace.csv") for f in folders]
+    totals = {k: 0 for k in PARTS}
+    compared = {k: 0 for k in PARTS}
+    dead = missing = 0
+    first = None
+    for m in marks:
+        for part in PARTS:
+            files = [f / "dumps" / f"f{m:06d}.{part}" for f in folders]
+            if not all(x.exists() for x in files):
+                missing += 1
+                continue
+            x, y = (f.read_bytes() for f in files)
+            compared[part] += 1
+            if x == y:
+                continue
+            diff = [i for i in range(min(len(x), len(y))) if x[i] != y[i]]
+            if part == "wram.bin":
+                nearby = [s.get(m, s.get(m - 1)) for s in sp]
+                if None not in nearby and nearby[0] == nearby[1]:
+                    live = [i for i in diff if not nearby[0] - 0x200 < i <= nearby[0]]
+                    dead += len(diff) - len(live)
+                    diff = live
+            if diff or len(x) != len(y):
+                totals[part] += 1
+                first = first or f"frame {m}, {part}: {len(diff)} bytes, first at {diff[0]:05X}" if diff else first or f"frame {m}, {part}: sizes"
+    print(f"\n{len(marks)} checkpoints, every {a.every} frames")
+    for part in PARTS:
+        print(f"  {part:10} compared {compared[part]:4}  different {totals[part]:4}")
+    print(f"  dead stack bytes that differed: {dead}")
+    if missing:
+        print(f"  MISSING dump files: {missing}")
+    if first:
+        print(f"  first difference: {first}")
+    same = not bad and not missing and not any(totals.values()) and all(compared.values())
+    print("RESULT:", "same game state at every checkpoint" if same else "NOT the same (or not fully checked)")
+    print(out)
+    return 0 if same else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
