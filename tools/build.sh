@@ -12,7 +12,8 @@ export CMAKE_BUILD_PARALLEL_LEVEL=4 CARGO_BUILD_JOBS=4 PYTHONDONTWRITEBYTECODE=1
 PY=python3; command -v $PY >/dev/null || PY=python
 
 room() {
-    powershell.exe -NoProfile -Command '$c = (1..5 | ForEach-Object { (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average; Start-Sleep -Milliseconds 700 } | Measure-Object -Average).Average; $m = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB; "{0:N0}% CPU, {1:N1} GB free" -f $c, $m; if ($c -lt 60 -and $m -ge 10) { exit 0 } else { exit 1 }'
+    # Not Win32_Processor.LoadPercentage: on this PC it says 100% while the counters say 10-30%.
+    powershell.exe -NoProfile -Command '$c = ((Get-Counter "\Processor(_Total)\% Processor Time" -SampleInterval 1 -MaxSamples 5).CounterSamples | Measure-Object CookedValue -Average).Average; $m = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB; "{0:N0}% CPU, {1:N1} GB free" -f $c, $m; if ($c -lt 60 -and $m -ge 10) { exit 0 } else { exit 1 }'
 }
 if command -v powershell.exe >/dev/null; then
     until room; do echo "waiting for room"; sleep 15; done

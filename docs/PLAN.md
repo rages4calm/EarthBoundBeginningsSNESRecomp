@@ -1,32 +1,50 @@
 # Plan
 
-Status 2026-12-23: both builds work and match through the first battle. Waiting for the owner's go-ahead.
+Status 2026-12-23: steps 1 and 2 are done. Next is step 3, waiting for the owner's go-ahead.
 
 ## Measured so far
 
 Toolkit `774434f3`, 21,500 frames from power-on to the end of the first battle, both builds at once, hidden, unpaced.
 
-| | Native | Reference |
-|---|---|---|
-| Main CPU work compiled | 94.66% | 0.015% |
-| Crashes | none | none |
+| | First build | Now | Reference |
+|---|---|---|---|
+| Main CPU work compiled | 94.66% | 96.38% | 0.015% |
+| Routine versions refused | 228 of 1,135 | 7 of 1,204 | |
 
 - 42 checkpoints, 500 frames apart: live work memory, video memory, save memory, palettes, sprites and picture are the
-  same. 38 dead stack bytes differed.
+  same as the reference. 38 dead stack bytes differed.
 - The compare tool caught each of four planted one-byte changes.
-- 1,037 routines listed, 907 of 1,135 variants compiled, 228 refused. Most refusals trace to a few shared helpers.
-- The in-game save reaches the disk only on a clean exit (proven by stopping a run). Reported to the toolkit; the port
-  must write it when the game saves.
+- A save is on disk even when the game is killed right after it. A save state brings the machine back exactly. A new
+  player's settings have no mods, rewind or fast-forward.
+- Of the 3.62% still interpreted, half is code no list names yet (step 3) and nearly half is compiled code that was
+  interrupted and finished in the interpreter. Refused routines are 0.12% of all work.
 
-Not tested: anything after the first battle, sound by ear, loading a save, long sessions, a real window, speed.
+Not tested: anything after the first battle, sound by ear, loading a battery save, long sessions, a real window, a real
+controller, speed.
 
-Repeat it: `python tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500`
+Repeat it:
+
+    tools/build.sh
+    python -B tests/check_port.py
+    python -B tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500
+
+## Why routines were refused
+
+A caller is compiled only when the register widths its callee returns with are known. The toolkit lost track because
+EBBR's patch jumps out of the middle of routines and back in, and calls routines in other banks with hand-pushed return
+addresses. `tools/exits.py` follows both and writes what it proves into `recomp/bank*.cfg`; it agrees with all 720
+returns the toolkit had proven itself. A jump through a pointer in memory is assumed to keep the widths, because every
+routine that would not is only ever called directly. **The compiled game does not check these facts while it runs**, so
+the comparison with the reference has to cover them. Reported to the toolkit.
+
+The 7 left are right to stay interpreted: the outermost game loop (4 entries), a jump back to a saved point (`C40085`)
+and two error screens that never return. `tools/analyze.py` lists them in seconds without building.
 
 ## Steps
 
-1. **Project in the repository.** Move the scaffold (no generated code) to the root, pin the toolkit, write saves when
+1. **Done. Project in the repository.** Move the scaffold (no generated code) to the root, pin the toolkit, write saves when
    the game saves, switch off cheats and mods.
-2. **Fix the refused routines at their cause,** starting with the helpers that hold back the most.
+2. **Done. Fix the refused routines at their cause,** starting with the helpers that hold back the most.
 3. **Cover the whole game** (below), growing the compiled list from each run.
 4. **Check against Snes9x and Mesen** at points across the game, and move saves both ways.
 5. **Sound:** compare, then try the sound-chip recompiler. Keep it only if the output is identical.

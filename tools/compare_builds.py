@@ -11,6 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILDS = {"native": {}, "reference": {"SNESRECOMP_PROGRAM_FALLBACK": "interpreter"}}
+# native: this repository, built by tools/build.sh. reference: the toolkit's build_rom.sh --interpreted in work/reference
+EXES = {"native": "work/build/EarthBoundBeginningsSNESRecomp",
+        "reference": "work/reference/projects/EbbrSNESRecomp/build/EbbrSNESRecomp"}
+ROM = ROOT / "EarthBound Beginnings (USA).sfc"
 PARTS = ("wram.bin", "vram.bin", "sram.bin", "cgram.bin", "oam.bin", "fb.bgrx")
 HIDDEN = {"SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy", "SDL_XINPUT_ENABLED": "0"} | {
     f"SDL_JOYSTICK_{k}": "0" for k in ("HIDAPI", "RAWINPUT", "DIRECTINPUT", "WGI", "GAMEINPUT")}
@@ -18,8 +22,7 @@ LOW_PRIORITY = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
 
 
 def start(name, out, inputs, frames, every):
-    project = ROOT / "work" / name / "projects" / "EbbrSNESRecomp"
-    exe = project / "build" / ("EbbrSNESRecomp" + (".exe" if os.name == "nt" else ""))
+    exe = (ROOT / EXES[name]).with_suffix(".exe" if os.name == "nt" else "")
     folder = out / name
     (folder / "dumps").mkdir(parents=True)
     (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n")
@@ -32,7 +35,7 @@ def start(name, out, inputs, frames, every):
     env = os.environ | HIDDEN | BUILDS[name] | {
         "SNESRECOMP_DUMP_DIR": str(folder / "dumps"), "SNESRECOMP_STATE_TRACE": str(folder / "trace.csv")}
     log = open(folder / "log.txt", "wb")
-    args = [str(exe), "--rom", str(ROOT / "work" / name / "ebbr.sfc"), "--config", str(folder / "config.ini"),
+    args = [str(exe), "--rom", str(ROM), "--config", str(folder / "config.ini"),
             "--data-dir", str(folder), "--no-launcher", "--unpaced", "--input-script", str(inputs),
             "--script", str(folder / "dumps.txt"), "--exit-at-frame", str(frames)]
     return subprocess.Popen(args, cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log,

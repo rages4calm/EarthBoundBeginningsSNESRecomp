@@ -39,15 +39,6 @@ emit = true
 note = "static_seed.py"
 
 [[func]]
-name = "stat_8088A6"
-addr = "88a6"
-bank = 128
-entry_m = 0
-entry_x = 0
-emit = true
-note = "static_seed.py"
-
-[[func]]
 name = "stat_809470"
 addr = "9470"
 bank = 128
@@ -5790,15 +5781,6 @@ emit = true
 note = "static_seed.py"
 
 [[func]]
-name = "stat_C24EF0"
-addr = "4ef0"
-bank = 194
-entry_m = 1
-entry_x = 0
-emit = true
-note = "static_seed.py"
-
-[[func]]
 name = "stat_C24FC9"
 addr = "4fc9"
 bank = 194
@@ -8890,15 +8872,6 @@ name = "stat_F87EFB"
 addr = "7efb"
 bank = 248
 entry_m = 0
-entry_x = 0
-emit = true
-note = "static_seed.py"
-
-[[func]]
-name = "stat_F89A2E"
-addr = "9a2e"
-bank = 248
-entry_m = 1
 entry_x = 0
 emit = true
 note = "static_seed.py"

@@ -12,7 +12,7 @@ while IFS= read -r f; do
     [ "$mode" = 160000 ] && continue
     size=$(git cat-file -s ":$f")
     [ "$size" -le 1048576 ] || refuse "$f" "over 1 MB"
-    case "$(git cat-file blob ":$f" | head -c 5 | tr -d '\0')" in
+    case "$(git cat-file blob ":$f" 2>/dev/null | head -c 5 2>/dev/null | tr -d '\0')" in
         BPS1*|PATCH|UPS1*) refuse "$f" "a patch file";;
     esac
 done <<LIST

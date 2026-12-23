@@ -1,6 +1,6 @@
 # EarthBound Beginnings remake (EBBR): unofficial native PC port
 
-**Status: just started. Nothing here is playable yet.**
+**Status: early. It runs hidden tests through the first battle. Nothing here is ready to play yet.**
 
 This is a native PC port of the EarthBound Beginnings remake (EBBR), version 1.2. EBBR is a fan-made
 ROM hack that remakes Mother 1 inside EarthBound's engine.
