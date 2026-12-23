@@ -1,0 +1,21 @@
+#!/bin/sh
+# Refuses a commit that holds a ROM, a patch, generated C or anything large, even when forced past .gitignore.
+bad=0
+refuse() { echo "refused: $1 ($2)" >&2; bad=1; }
+while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    case "$f" in
+        *.[sS][fF][cC]|*.[sS][mM][cC]|*.[bBiIuU][pP][sS]|*.srm|*.sav|*.state|*.spc|*.pcm|*.wav) refuse "$f" "game data"; continue;;
+        gen/*|*/gen/*|*funcs.h|work/*) refuse "$f" "generated from the ROM"; continue;;
+    esac
+    mode=$(git ls-files -s -- "$f" | cut -c1-6)
+    [ "$mode" = 160000 ] && continue
+    size=$(git cat-file -s ":$f")
+    [ "$size" -le 1048576 ] || refuse "$f" "over 1 MB"
+    case "$(git cat-file blob ":$f" | head -c 5 | tr -d '\0')" in
+        BPS1*|PATCH|UPS1*) refuse "$f" "a patch file";;
+    esac
+done <<LIST
+$(git -c core.quotePath=off diff --cached --name-only --diff-filter=ACMR)
+LIST
+exit $bad

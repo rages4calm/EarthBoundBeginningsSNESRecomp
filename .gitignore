@@ -1,0 +1,51 @@
+# The ROMs and the EBBR patch, in every form. Never commit any of them.
+*.sfc
+*.smc
+*.bps
+*.ips
+*.ups
+*.zip
+*.7z
+
+# C generated from the ROM is derived from it. Never commit it.
+gen/
+.gen*/
+funcs.h
+/work/
+
+# Saves, states, memory dumps, recordings and pictures from the game
+*.srm
+*.sav
+*.state
+*.spc
+*.pcm
+*.wav
+*.bin
+/captures/
+/runs/
+/saves/
+/screenshots/
+
+# Build trees and packages
+build/
+build-*/
+dist/
+target/
+bin/
+obj/
+__pycache__/
+*.pyc
+
+# One machine's settings
+/rom.cfg
+/config.ini
+/keybinds.ini
+/input.ini
+/rom_probe.json
+
+# Private notes
+/earthbound-beginnings-prompt.md
+/.local/
+/.claude/
+*tcrf*
+*TCRF*
