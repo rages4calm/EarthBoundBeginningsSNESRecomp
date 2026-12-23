@@ -47,11 +47,16 @@ def stack_pointers(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("inputs", type=Path)
-    p.add_argument("--frames", type=int, required=True)
+    p.add_argument("inputs", type=Path, help="input script, or with --recheck a finished run's folder")
+    p.add_argument("--recheck", action="store_true", help="compare a finished run again without playing it")
+    p.add_argument("--frames", type=int)
     p.add_argument("--every", type=int, default=500)
     p.add_argument("--timeout", type=int, default=600)
     a = p.parse_args()
+    if a.recheck:
+        return check(a.inputs)
+    if not a.frames:
+        p.error("--frames is needed")
     out = ROOT / "runs" / f"{a.inputs.stem}-{time.strftime('%Y%m%d-%H%M%S')}"
     began = time.time()
     running = {n: start(n, out, a.inputs.resolve(), a.frames, a.every) for n in BUILDS}
@@ -73,8 +78,13 @@ def main():
         text = (folder / "log.txt").read_text(errors="replace")
         for line in re.findall(r'\{"snesrecomp_(?:processor|execution)":.*', text):
             print(f"{n}: {line.strip()[:700]}")
-    folders = [running[n][1] for n in BUILDS]
-    marks = running["native"][2]
+    return check(out, bad)
+
+
+def check(out, bad=False):
+    """Compare the dumps of a finished run."""
+    folders = [out / n for n in BUILDS]
+    marks = [int(m) for m in re.findall(r"dump f(\d+)", (folders[0] / "dumps.txt").read_text())]
     sp = [stack_pointers(f / "trace.csv") for f in folders]
     totals = {k: 0 for k in PARTS}
     compared = {k: 0 for k in PARTS}
@@ -100,7 +110,7 @@ def main():
             if diff or len(x) != len(y):
                 totals[part] += 1
                 first = first or f"frame {m}, {part}: {len(diff)} bytes, first at {diff[0]:05X}" if diff else first or f"frame {m}, {part}: sizes"
-    print(f"\n{len(marks)} checkpoints, every {a.every} frames")
+    print(f"\n{len(marks)} checkpoints, up to frame {marks[-1]}")
     for part in PARTS:
         print(f"  {part:10} compared {compared[part]:4}  different {totals[part]:4}")
     print(f"  dead stack bytes that differed: {dead}")
