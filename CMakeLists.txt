@@ -45,6 +45,15 @@ add_executable(EarthBoundBeginningsSNESRecomp
     src/gen_stubs.c
 )
 
+# The program's icon, the same as the launcher's.
+if(WIN32)
+    enable_language(RC)
+    file(WRITE "${CMAKE_BINARY_DIR}/icon.rc.in" "1 ICON \"${CMAKE_SOURCE_DIR}/assets/icon.ico\"\n")
+    configure_file("${CMAKE_BINARY_DIR}/icon.rc.in" "${CMAKE_BINARY_DIR}/icon.rc" COPYONLY)
+    set_source_files_properties("${CMAKE_BINARY_DIR}/icon.rc" PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURCE_DIR}/assets/icon.ico")
+    target_sources(EarthBoundBeginningsSNESRecomp PRIVATE "${CMAKE_BINARY_DIR}/icon.rc")
+endif()
+
 # The owner's marking keys and play recorder (src/playtest.c). Local builds only: never set this for a release.
 option(EBBR_PLAYTEST "Local builds: marking keys and play recorder" OFF)
 if(EBBR_PLAYTEST)

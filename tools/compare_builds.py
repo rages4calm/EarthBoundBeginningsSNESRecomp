@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILDS = {"native": {}, "reference": {"SNESRECOMP_PROGRAM_FALLBACK": "interpreter"}}
 # native: this repository, built by tools/build.sh. reference: the toolkit's build_rom.sh --interpreted in work/reference
-EXES = {"native": "work/build/EarthBoundBeginningsSNESRecomp",
+# EBBR_BUILD=work/build-release checks the release build instead.
+EXES = {"native": os.environ.get("EBBR_BUILD", "work/build") + "/EarthBoundBeginningsSNESRecomp",
         "reference": "work/reference/projects/EbbrSNESRecomp/build/EbbrSNESRecomp"}
 ROM = ROOT / "EarthBound Beginnings (USA).sfc"
 PARTS = ("wram.bin", "vram.bin", "sram.bin", "cgram.bin", "oam.bin", "fb.bgrx")

@@ -5,7 +5,8 @@
    2026-12-23): they are what a player of the ROM hack has anyway. Cheats and mods stay out.
 2. **Never commit** a ROM, the EBBR patch, C generated from the ROM, or graphics, text, music or maps from either.
    `.gitignore` and `.githooks/pre-commit` guard this. After cloning: `git config core.hooksPath .githooks`.
-3. **This repository is private.** Push work here as it progresses. Ask the owner before anything goes public.
+3. **This repository is public** (the owner made it so on 2026-12-23). Push tested work here as it progresses. Look at what a
+   push contains first. A release, a post or a picture still needs the owner's yes each time.
 4. Do not contact the EBBR team or imply that they support this port.
 5. The launcher is the Companion Launcher. Never use, build, include or package recomp-ui.
 6. Do not change the snesrecomp toolkit from here. Report toolkit problems directly to the owner's snesrecomp

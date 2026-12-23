@@ -85,6 +85,10 @@ def main():
         time.sleep(1)
         key(window, 0xBC, 0x33)
         until("N and comma: the text for the agent has the note", 15, lambda: any("a test note" in f.read_text(errors="replace") for f in d.glob("mark-*-prompt.md")))
+        for code, scan in ((0x76, 0x41), (0x37, 0x08), (0x53, 0x1F), (0x1B, 0x01)):      # F7, 7, S, Esc
+            key(window, code, scan)
+            time.sleep(0.6)
+        until("F7 opens the save-state menu, 7 goes to slot 7, S saves there", 10, lambda: list(copy.rglob("save6.sav")))
         user.PostMessageW(window, 0x10, 0, 0)
         until("the game closes by itself", 20, lambda: not any(x[2] == game for x in windows()))
         game = 0

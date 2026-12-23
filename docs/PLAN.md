@@ -4,29 +4,29 @@ Status 2026-12-23: steps 1 and 2 are done, step 3 is under way. The launcher (st
 
 ## Measured so far
 
-Toolkit `e26e56cb` (the first two columns: `774434f3`), 21,500 frames from power-on to the end of the first battle, both builds at once, hidden, unpaced.
+Toolkit `9d77f3b4` (the first two columns: `774434f3`), 21,500 frames from power-on to the end of the first battle, both builds at once, hidden, unpaced.
 
 | | First build | After step 2 | Now | Reference |
 |---|---|---|---|---|
-| Main CPU work compiled | 94.66% | 96.38% | 97.59% | 0.015% |
+| Main CPU work compiled | 94.66% | 96.38% | 97.58% | 0.015% |
 | Routine versions compiled | 907 | 1,197 | 2,439 | |
 | Routine versions refused | 228 | 7 | 41 | |
 
-- 42 checkpoints, 500 frames apart: live work memory, video memory, save memory, palettes, sprites and picture are the
-  same as the reference. 114 dead stack bytes differed.
+- 42 checkpoints, 500 frames apart, three frames at each: live work memory, video memory, save memory, palettes, sprites and picture are the
+  same as the reference, and so is the dead part of the stack.
 - The compare tool caught each of four planted one-byte changes.
 - A save is on disk even when the game is killed right after it. A save state brings the machine back exactly. A new
   player's settings have no mods, rewind or fast-forward.
 - `tools/entries.py` finds routines the game reaches only through stored pointers (battle actions, event scripts,
   constants, captured runs). Most of the 41 refused are guesses of its that turned out to be data.
-- **Fights:** `tests/battle_sweep.py` puts each of the 174 different sets of enemies into the first battle. On the build
-  before this one, checked at single frames, 162 were the same and 12 had small differences in work memory. Those 12
-  were run again on this build, checked at three frames in a row: 8 are the same, 4 are not (groups 78, 236, 302, 454).
-  The other 162 have not been run again.
-- **Open: a small timing drift.** In those 4 fights the compiled game is briefly out of step with the same program
-  running interpreted (`tests/closeup.py`). In fight 78 a rolling HP digit runs one step apart for part of the fight,
-  and the end is the same. The interpreted runs agree with each other in every frame, so it is the compiled code's
-  clock. Reported to the toolkit session on 2026-12-23.
+- **Fights:** `tests/battle_sweep.py` puts each of the 174 different sets of enemies into the first battle. Two builds
+  ago, checked at single frames, 162 were the same and 12 had small differences in work memory. Those 12 were run again
+  on this build, at three frames in a row: all 12 are the same. The other 162 have not been run again.
+- **Fixed: a small timing drift.** In 4 of those fights (78, 236, 302, 454) the compiled game was briefly out of step with
+  the same program running interpreted. The cause was in the toolkit's timing and is fixed in `9d77f3b4`. In each of the
+  4, 200 frames in a row now match exactly (`tests/closeup.py`).
+- The hotkeys in [CONTROLS.md](CONTROLS.md) were pressed and do what it says, except Pause, which was only read from the
+  settings (`tests/check_hotkeys.py`, `tests/check_playtest_copy.py`).
 
 Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions, a real window, a real
 controller, speed.

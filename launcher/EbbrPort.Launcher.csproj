@@ -8,6 +8,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>../assets/icon.ico</ApplicationIcon>
     <AssemblyName>EarthBound Beginnings Launcher</AssemblyName>
     <RootNamespace>EbbrPort.Launcher</RootNamespace>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
