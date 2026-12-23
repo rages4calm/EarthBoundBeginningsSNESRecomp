@@ -2,9 +2,11 @@
 # Generate the C from the ROM and build the port into work/build. Low priority, 4 jobs, and only starts once the PC has
 # 10 GB of free memory and is under 60% CPU.
 #
-#   tools/build.sh [--no-regen] [--play] [--release]
+#   tools/build.sh [--no-regen] [--play] [--train] [--release]
 #     --no-regen  only the port's own code changed
 #     --play      also build work/build-play, the owner's own copy with the marking keys (never for a release)
+#     --train     build work/build-train, play it through known parts of the game and save which code is busy
+#                 (work/ebbr.profdata). Needed once after each regen, before --release
 #     --release   build work/build-release instead, with full optimization, for tools/package_release.py
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -36,10 +38,19 @@ if command -v ccache >/dev/null; then
     for l in C CXX; do LAUNCH+=("-DCMAKE_${l}_COMPILER_LAUNCHER=cmake;-E;env;CCACHE_BASEDIR=$BASE;ccache"); done
 fi
 build() {
-    nice -n 10 cmake -S . -B "$1" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}" "-DEBBR_PLAYTEST=$2" "-DSNESRECOMP_BUILD_PROFILE=${3:-quick}"
+    nice -n 10 cmake -S . -B "$1" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}" "-DEBBR_PLAYTEST=$2" "-DSNESRECOMP_BUILD_PROFILE=${3:-quick}" "-DSNESRECOMP_PGO=${4:-}"
     nice -n 10 cmake --build "$1"
     echo "built $1"
 }
-if [[ " $* " == *" --release "* ]]; then build work/build-release OFF release; exit; fi
+if [[ " $* " == *" --train "* ]]; then
+    build work/build-train OFF release GENERATE
+    $PY -B tools/train.py
+fi
+if [[ " $* " == *" --release "* ]]; then
+    [ -f work/ebbr.profdata ] && [ -z "$(find src/gen -name '*.c' -newer work/ebbr.profdata -print -quit)" ] ||
+        { echo "the generated C is newer than work/ebbr.profdata: run with --train too" >&2; exit 1; }
+    build work/build-release OFF release "$PWD/work/ebbr.profdata"
+fi
+[[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit
 build work/build OFF
 if [[ " $* " == *" --play "* ]]; then build work/build-play ON; fi

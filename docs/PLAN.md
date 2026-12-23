@@ -19,16 +19,17 @@ Toolkit `9d77f3b4` (the first two columns: `774434f3`), 21,500 frames from power
   player's settings have no mods, rewind or fast-forward.
 - `tools/entries.py` finds routines the game reaches only through stored pointers (battle actions, event scripts,
   constants, captured runs). Most of the 41 refused are guesses of its that turned out to be data.
-- **Fights:** `tests/battle_sweep.py` puts each of the 174 different sets of enemies into the first battle. Two builds
-  ago, checked at single frames, 162 were the same and 12 had small differences in work memory. Those 12 were run again
-  on this build, at three frames in a row: all 12 are the same. The other 162 have not been run again.
+- **Fights:** `tests/battle_sweep.py` puts each of the 174 different sets of enemies into the first battle. On the 0.1.1 release
+  build, 153 were run, at three frames in a row, and all 153 are the same. The owner ended the run there; the other
+  21 were last run on older builds.
+- **The owner's own session** of 2026-12-23, 10,980 frames, replays the same as it was played and the same as the reference.
 - **Fixed: a small timing drift.** In 4 of those fights (78, 236, 302, 454) the compiled game was briefly out of step with
   the same program running interpreted. The cause was in the toolkit's timing and is fixed in `9d77f3b4`. In each of the
   4, 200 frames in a row now match exactly (`tests/closeup.py`).
 - The hotkeys in [CONTROLS.md](CONTROLS.md) were pressed and do what it says, except Pause, which was only read from the
   settings (`tests/check_hotkeys.py`, `tests/check_playtest_copy.py`).
 
-Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions, speed. The owner plays with a
+Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions. Speed: [PERFORMANCE.md](PERFORMANCE.md). The owner plays with a
 real controller in a real window, and it works.
 
 Repeat it:

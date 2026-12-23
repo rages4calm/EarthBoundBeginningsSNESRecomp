@@ -1,6 +1,8 @@
 """Run a command on its own invisible Windows desktop: windows it opens never appear on the owner's screen.
 
     python -B tools/hidden_desktop.py FOLDER LOG COMMAND...        low priority, 4 processor threads
+
+HIDDEN_NORMAL=1 gives it a player's priority and all threads: for measuring one paced game, nothing heavier.
 """
 import ctypes as c
 import subprocess
@@ -31,6 +33,7 @@ def main():
     if not user.CreateDesktopW("claude-hidden-tests", None, None, 0, 0x10000000, None):
         raise c.WinError(c.get_last_error())
     import msvcrt, os
+    normal = os.environ.get("HIDDEN_NORMAL") == "1"
     with open(log, "wb") as out, open(os.devnull, "rb") as none:
         for f in (out, none):
             os.set_handle_inheritable(msvcrt.get_osfhandle(f.fileno()), True)
@@ -38,9 +41,10 @@ def main():
         start = Startup(cb=c.sizeof(Startup), desktop="claude-hidden-tests", flags=0x100, stdin=msvcrt.get_osfhandle(none.fileno()), stdout=h, stderr=h)
         made = Process()
         # suspended, below normal priority, its own (invisible) console
-        if not kernel.CreateProcessW(None, c.create_unicode_buffer(subprocess.list2cmdline(command)), None, None, True, 0x4 | 0x4000 | 0x10, None, folder, c.byref(start), c.byref(made)):
+        if not kernel.CreateProcessW(None, c.create_unicode_buffer(subprocess.list2cmdline(command)), None, None, True, 0x4 | (0x20 if normal else 0x4000) | 0x10, None, folder, c.byref(start), c.byref(made)):
             raise c.WinError(c.get_last_error())
-        kernel.SetProcessAffinityMask(made.process, 0xF)
+        if not normal:
+            kernel.SetProcessAffinityMask(made.process, 0xF)
         kernel.ResumeThread(made.thread)
         kernel.WaitForSingleObject(made.process, 0xFFFFFFFF)
         code = w.DWORD()

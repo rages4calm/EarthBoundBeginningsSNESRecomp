@@ -1,6 +1,7 @@
 # Release
 
-    tools/build.sh --no-regen --release        full optimization, no marking keys, into work/build-release
+    tools/build.sh --no-regen --train --release    full optimization, no marking keys, into work/build-release
+                                                   (--train only after a regen or the first time; docs/PERFORMANCE.md)
     python -B tools/package_release.py         makes dist/*.zip and checks it
 
 This stays on this PC. **Publishing it anywhere needs the owner's yes for that release.**
