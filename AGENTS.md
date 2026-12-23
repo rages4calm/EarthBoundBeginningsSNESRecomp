@@ -1,7 +1,8 @@
 # Working rules
 
 1. **Exact replica of EBBR 1.2.** Add nothing to the game and fix none of its bugs. A difference that only
-   happens in this port is this port's bug.
+   happens in this port is this port's bug. Controller support and save states are part of the port (owner,
+   2026-12-23): they are what a player of the ROM hack has anyway. Cheats and mods stay out.
 2. **Never commit** a ROM, the EBBR patch, C generated from the ROM, or graphics, text, music or maps from either.
    `.gitignore` and `.githooks/pre-commit` guard this. After cloning: `git config core.hooksPath .githooks`.
 3. **This repository is private.** Push work here as it progresses. Ask the owner before anything goes public.
