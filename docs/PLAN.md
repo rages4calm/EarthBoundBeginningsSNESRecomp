@@ -28,8 +28,8 @@ Toolkit `9d77f3b4` (the first two columns: `774434f3`), 21,500 frames from power
 - The hotkeys in [CONTROLS.md](CONTROLS.md) were pressed and do what it says, except Pause, which was only read from the
   settings (`tests/check_hotkeys.py`, `tests/check_playtest_copy.py`).
 
-Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions, a real window, a real
-controller, speed.
+Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions, speed. The owner plays with a
+real controller in a real window, and it works.
 
 Repeat it:
 

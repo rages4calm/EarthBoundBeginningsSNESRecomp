@@ -1,0 +1,23 @@
+# Other people's work in the download
+
+**The game is the EBBR team's.** The port's program is built from EBBR 1.2 and from Nintendo's EarthBound, which it is
+made from. None of the licences below cover the game. Thank you to the EBBR team: [their site](https://ebbr.neocities.org),
+[their credits](https://ebbr.neocities.org/credits).
+
+The full texts are in the `licenses` folder.
+
+| Part | Used for | Licence |
+|---|---|---|
+| [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp) by mstan and contributors ([fork](https://github.com/rages4calm/snesrecomp)) | the framework the port is built on | PolyForm Noncommercial 1.0.0 |
+| snesrev's [zelda3](https://github.com/snesrev/zelda3) and [smw](https://github.com/snesrev/smw), and LakeSnes by elzo_d | SNES hardware in the framework | MIT |
+| [ares](https://github.com/ares-emulator/ares) | coprocessor code in the framework (this game has none) | ISC |
+| Recomp shared cores | sound, input, saves and picture in the framework | MIT; one file PolyForm Noncommercial 1.0.0 |
+| PSXRecomp screen colour models | part of the framework; not used by this port | MIT or Apache 2.0; PolyForm Noncommercial 1.0.0 |
+| [SDL3](https://github.com/libsdl-org/SDL) | window, controllers and sound | zlib |
+| [rcheevos](https://github.com/RetroAchievements/rcheevos) | part of the framework; not used by this port | MIT |
+| [zlib](https://zlib.net) | compression | zlib |
+| [stb_image](https://github.com/nothings/stb) | reading pictures | public domain or MIT |
+| [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) | compiler runtime | Apache 2.0 with LLVM exception, MIT, Zope and others |
+| Companion Launcher | the launcher | MIT |
+
+The launcher runs on Microsoft's .NET 8 Desktop Runtime, which is not in the download.
