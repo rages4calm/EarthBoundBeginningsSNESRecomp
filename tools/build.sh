@@ -2,7 +2,9 @@
 # Generate the C from the ROM and build the port into work/build. Low priority, 4 jobs, and only starts once the PC has
 # 10 GB of free memory and is under 60% CPU.
 #
-#   tools/build.sh [--no-regen]     --no-regen: only the port's own code changed
+#   tools/build.sh [--no-regen] [--play]
+#     --no-regen  only the port's own code changed
+#     --play      also build work/build-play, the owner's own copy with the marking keys (never for a release)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROM="EarthBound Beginnings (USA).sfc"
@@ -18,7 +20,7 @@ room() {
 if command -v powershell.exe >/dev/null; then
     until room; do echo "waiting for room"; sleep 15; done
 fi
-if [ "${1:-}" != --no-regen ]; then
+if [[ " $* " != *" --no-regen "* ]]; then
     nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage work/native_coverage.json
     # Routines whose control flow depends on run-time data stay interpreted (toolkit docs/STACK_IDIOM_PASS.md).
     for pass in 1 2 3; do
@@ -32,6 +34,10 @@ if command -v ccache >/dev/null; then
     BASE=$PWD; command -v cygpath >/dev/null && BASE=$(cygpath -m "$PWD")
     for l in C CXX; do LAUNCH+=("-DCMAKE_${l}_COMPILER_LAUNCHER=cmake;-E;env;CCACHE_BASEDIR=$BASE;ccache"); done
 fi
-nice -n 10 cmake -S . -B work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}"
-nice -n 10 cmake --build work/build
-echo "built work/build"
+build() {
+    nice -n 10 cmake -S . -B "$1" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}" "-DEBBR_PLAYTEST=$2"
+    nice -n 10 cmake --build "$1"
+    echo "built $1"
+}
+build work/build OFF
+if [[ " $* " == *" --play "* ]]; then build work/build-play ON; fi

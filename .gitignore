@@ -49,3 +49,8 @@ __pycache__/
 /.claude/
 *tcrf*
 *TCRF*
+
+# The owner's own copy with the marking keys (tools/play_copy.py)
+/play/
+/diagnostics/
+mark-*

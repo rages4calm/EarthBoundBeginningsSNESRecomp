@@ -7,6 +7,7 @@
 
 #define SDL_MAIN_HANDLED 1
 #include "desktop/sdl_compat.h"
+#include "playtest.h"
 
 #ifndef SNES_GAME_VERSION
 #define SNES_GAME_VERSION "dev"
@@ -16,6 +17,14 @@ static void AfterRunFrame(const SnesDesktopHostFrameStats *stats)
 {
     (void)stats;
     PortAfterFrame();
+}
+
+static void MachineReady(void)
+{
+    PortOnMachineReady();
+#ifdef EBBR_PLAYTEST
+    EbbrPlaytestStart();
+#endif
 }
 
 static const SnesDesktopHostGame kGameHost = {
@@ -32,9 +41,13 @@ static const SnesDesktopHostGame kGameHost = {
     .sram_path           = "saves/save.srm",
     .default_config_ini  = kPortDefaultConfig,
     .after_config        = PortAfterConfig,
-    .on_machine_ready    = PortOnMachineReady,
+    .on_machine_ready    = MachineReady,
     .after_run_frame     = AfterRunFrame,
     .on_state_loaded     = PortOnStateLoaded,
+#ifdef EBBR_PLAYTEST
+    .before_run_frame    = EbbrPlaytestBeforeFrame,
+    .handle_event        = EbbrPlaytestEvent,
+#endif
 };
 
 #undef main

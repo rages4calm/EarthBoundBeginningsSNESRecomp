@@ -6,7 +6,7 @@ Both builds run at the same time, unpaced, with no window, sound or controller, 
 runs/. Every --every frames each one dumps its memory and picture. Exit code 0: the same game state everywhere.
 Bytes of the work RAM stack at or below the stack pointer are dead and are counted apart.
 """
-import argparse, csv, os, re, subprocess, sys, time
+import argparse, csv, os, re, shutil, subprocess, sys, time, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,12 +21,15 @@ HIDDEN = {"SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy", "SDL_XINPUT_EN
 LOW_PRIORITY = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
 
 
-def start(name, out, inputs, frames, every):
+def start(name, out, inputs, frames, every, srm=None, state=None, shift=0):
     exe = (ROOT / EXES[name]).with_suffix(".exe" if os.name == "nt" else "")
     folder = out / name
     (folder / "dumps").mkdir(parents=True)
     (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n")
-    marks = list(range(every, frames, every))
+    if srm:
+        (folder / "saves").mkdir()
+        shutil.copyfile(srm, folder / "saves" / "save.srm")
+    marks = list(range(every - shift % every, frames, every))
     script, last = [], 0
     for m in marks:
         script += [f"wait {m - last}", f"dump f{m:06d}"]
@@ -38,14 +41,15 @@ def start(name, out, inputs, frames, every):
     args = [str(exe), "--rom", str(ROM), "--config", str(folder / "config.ini"),
             "--data-dir", str(folder), "--no-launcher", "--unpaced", "--input-script", str(inputs),
             "--script", str(folder / "dumps.txt"), "--exit-at-frame", str(frames)]
+    args += ["--load-state", str(state)] if state else []
     return subprocess.Popen(args, cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                             creationflags=LOW_PRIORITY), folder, marks
 
 
 def stack_pointers(path):
-    """Frame -> stack pointer. Trace columns: frame, work RAM CRC32, A, X, Y, S, D, then three bytes."""
+    """CRC32 of the work RAM -> stack pointer. Trace columns: frame, CRC32, A, X, Y, S, D, then three bytes."""
     with open(path, newline="") as f:
-        return {int(r[0]): int(r[5], 16) for r in csv.reader(f) if len(r) == 10}
+        return {int(r[1], 16): int(r[5], 16) for r in csv.reader(f) if len(r) == 10}
 
 
 def main():
@@ -60,9 +64,15 @@ def main():
         return check(a.inputs)
     if not a.frames:
         p.error("--frames is needed")
-    out = ROOT / "runs" / f"{a.inputs.stem}-{time.strftime('%Y%m%d-%H%M%S')}"
+    return run(ROOT / "runs" / f"{a.inputs.stem}-{time.strftime('%Y%m%d-%H%M%S')}", a.inputs, a.frames, a.every, a.timeout)
+
+
+def run(out, inputs, frames, every, timeout, srm=None, state=None, shift=0):
+    """Play inputs on both builds, from power-on (with the battery save srm) or from a save state, and compare them.
+
+    shift moves the checkpoints: with the game frame a save state was made at, they fall on multiples of every."""
     began = time.time()
-    running = {n: start(n, out, a.inputs.resolve(), a.frames, a.every) for n in BUILDS}
+    running = {n: start(n, out, inputs.resolve(), frames, every, srm, state, shift) for n in BUILDS}
     bad = False
     waiting = dict(running)
     while waiting:
@@ -71,16 +81,16 @@ def main():
                 print(f"{n}: exit {proc.returncode} after {time.time() - began:.1f} s")
                 bad |= proc.returncode != 0
                 del waiting[n]
-            elif time.time() - began > a.timeout:
+            elif time.time() - began > timeout:
                 proc.kill()
-                print(f"{n}: stopped after {a.timeout} s")
+                print(f"{n}: stopped after {timeout} s")
                 bad = True
                 del waiting[n]
         time.sleep(0.1)
     for n, (_, folder, _) in running.items():
         text = (folder / "log.txt").read_text(errors="replace")
-        for line in re.findall(r'\{"snesrecomp_(?:processor|execution)":.*', text):
-            print(f"{n}: {line.strip()[:700]}")
+        for percent in re.findall(r'"processor":"S-CPU".*?"native_percent":([\d.]+)', text):
+            print(f"{n}: {percent}% of the main CPU's work compiled")
     return check(out, bad)
 
 
@@ -105,7 +115,7 @@ def check(out, bad=False):
                 continue
             diff = [i for i in range(min(len(x), len(y))) if x[i] != y[i]]
             if part == "wram.bin":
-                nearby = [s.get(m, s.get(m - 1)) for s in sp]
+                nearby = [s.get(zlib.crc32(d)) for s, d in zip(sp, (x, y))]
                 if None not in nearby and nearby[0] == nearby[1]:
                     live = [i for i in diff if not nearby[0] - 0x200 < i <= nearby[0]]
                     dead += len(diff) - len(live)

@@ -45,6 +45,13 @@ add_executable(EarthBoundBeginningsSNESRecomp
     src/gen_stubs.c
 )
 
+# The owner's marking keys and play recorder (src/playtest.c). Local builds only: never set this for a release.
+option(EBBR_PLAYTEST "Local builds: marking keys and play recorder" OFF)
+if(EBBR_PLAYTEST)
+    target_sources(EarthBoundBeginningsSNESRecomp PRIVATE src/playtest.c)
+    set_source_files_properties(src/playtest.c src/main.c src/game_rtl.c PROPERTIES COMPILE_DEFINITIONS EBBR_PLAYTEST)
+endif()
+
 # ROM identity. rom_identity.txt is the one place the digests live: the build
 # turns it into snesrecomp_rom_identity.h (SNESRECOMP_ROM_EXPECTED_SHA256 and
 # friends) for src/main.c, and tools/regen.sh, scripts/package_release.sh and

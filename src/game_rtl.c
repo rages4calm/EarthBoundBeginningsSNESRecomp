@@ -33,6 +33,7 @@
  */
 
 #include "game_rtl.h"
+#include "playtest.h"
 
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
@@ -46,6 +47,9 @@ void GameRunOneFrame(void)
 void GameDrawPpuFrame(void)
 {
     snes_beam_frame_driver_draw_ppu_frame();
+#ifdef EBBR_PLAYTEST
+    EbbrPlaytestAfterDraw();
+#endif
 }
 
 /* The master-clock timeline (docs/FRAME_MODEL_HOSTS.md, "Hardware timing rules"): the SPC on the CPU's master

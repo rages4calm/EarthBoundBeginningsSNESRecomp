@@ -9325,3 +9325,11667 @@ entry_m = 0
 entry_x = 0
 emit = true
 note = "static_seed.py"
+
+[[func]]
+name = "stat_8088A6"
+addr = "88a6"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = false
+note = "data, not a routine: keep it off"
+
+[[func]]
+name = "stat_809FC8"
+addr = "9fc8"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_809FF0"
+addr = "9ff0"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A023"
+addr = "a023"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A039"
+addr = "a039"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A0BB"
+addr = "a0bb"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A0CA"
+addr = "a0ca"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A0E3"
+addr = "a0e3"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A26B"
+addr = "a26b"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80A290"
+addr = "a290"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80DA31"
+addr = "da31"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_80DB0F"
+addr = "db0f"
+bank = 128
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C00172"
+addr = "0172"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C00300"
+addr = "0300"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0030F"
+addr = "030f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0035B"
+addr = "035b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C017EA"
+addr = "17ea"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C019E2"
+addr = "19e2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C01A63"
+addr = "1a63"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C020F1"
+addr = "20f1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C02C83"
+addr = "2c83"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C02C89"
+addr = "2c89"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0329F"
+addr = "329f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03C25"
+addr = "3c25"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03C5E"
+addr = "3c5e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03DAA"
+addr = "3daa"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03E25"
+addr = "3e25"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03E5A"
+addr = "3e5a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03E9D"
+addr = "3e9d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C03EC3"
+addr = "3ec3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04049"
+addr = "4049"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0404F"
+addr = "404f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0449B"
+addr = "449b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0476D"
+addr = "476d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C047CF"
+addr = "47cf"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C048D3"
+addr = "48d3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04A7B"
+addr = "4a7b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04A88"
+addr = "4a88"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04AAD"
+addr = "4aad"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04B53"
+addr = "4b53"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04C45"
+addr = "4c45"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04D78"
+addr = "4d78"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04EF0"
+addr = "4ef0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C04F47"
+addr = "4f47"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05156"
+addr = "5156"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05200"
+addr = "5200"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0546B"
+addr = "546b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05E3B"
+addr = "5e3b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05E76"
+addr = "5e76"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05E82"
+addr = "5e82"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05ECE"
+addr = "5ece"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05F82"
+addr = "5f82"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C05FD1"
+addr = "5fd1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0613C"
+addr = "613c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06267"
+addr = "6267"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06478"
+addr = "6478"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C064A6"
+addr = "64a6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06578"
+addr = "6578"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C069F7"
+addr = "69f7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06E2C"
+addr = "6e2c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06E4A"
+addr = "6e4a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06F82"
+addr = "6f82"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C06FED"
+addr = "6fed"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C071E5"
+addr = "71e5"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C07213"
+addr = "7213"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C072CF"
+addr = "72cf"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C073C0"
+addr = "73c0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0769C"
+addr = "769c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C076C8"
+addr = "76c8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C07716"
+addr = "7716"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0777A"
+addr = "777a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0778A"
+addr = "778a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C07C8A"
+addr = "7c8a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C088A6"
+addr = "88a6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09246"
+addr = "9246"
+bank = 192
+entry_m = 0
+entry_x = 1
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C093F9"
+addr = "93f9"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09403"
+addr = "9403"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C094D0"
+addr = "94d0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09506"
+addr = "9506"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C095F2"
+addr = "95f2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09603"
+addr = "9603"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09620"
+addr = "9620"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09627"
+addr = "9627"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09649"
+addr = "9649"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0964D"
+addr = "964d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09658"
+addr = "9658"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0966F"
+addr = "966f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09685"
+addr = "9685"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C096AA"
+addr = "96aa"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C096C3"
+addr = "96c3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C096CF"
+addr = "96cf"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C096E3"
+addr = "96e3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C096F3"
+addr = "96f3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09703"
+addr = "9703"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09713"
+addr = "9713"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09731"
+addr = "9731"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0974F"
+addr = "974f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0976D"
+addr = "976d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09792"
+addr = "9792"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C097B7"
+addr = "97b7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C097DC"
+addr = "97dc"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C097EF"
+addr = "97ef"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09802"
+addr = "9802"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09826"
+addr = "9826"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0984A"
+addr = "984a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09875"
+addr = "9875"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098A0"
+addr = "98a0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098AE"
+addr = "98ae"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098BC"
+addr = "98bc"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098CA"
+addr = "98ca"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098DE"
+addr = "98de"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C098F2"
+addr = "98f2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0991C"
+addr = "991c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09931"
+addr = "9931"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0993D"
+addr = "993d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0995D"
+addr = "995d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0996B"
+addr = "996b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09979"
+addr = "9979"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0999E"
+addr = "999e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C099C3"
+addr = "99c3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C099DD"
+addr = "99dd"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A0E"
+addr = "9a0e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A1A"
+addr = "9a1a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A2E"
+addr = "9a2e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A38"
+addr = "9a38"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A3E"
+addr = "9a3e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A44"
+addr = "9a44"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A5C"
+addr = "9a5c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A87"
+addr = "9a87"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A97"
+addr = "9a97"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09A9F"
+addr = "9a9f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09AE2"
+addr = "9ae2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B09"
+addr = "9b09"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B0F"
+addr = "9b0f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B1F"
+addr = "9b1f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B2C"
+addr = "9b2c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B44"
+addr = "9b44"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B4D"
+addr = "9b4d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B61"
+addr = "9b61"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B6B"
+addr = "9b6b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B79"
+addr = "9b79"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09B91"
+addr = "9b91"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BA9"
+addr = "9ba9"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BB4"
+addr = "9bb4"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BCC"
+addr = "9bcc"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BE4"
+addr = "9be4"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BEE"
+addr = "9bee"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09BF8"
+addr = "9bf8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D12"
+addr = "9d12"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D1F"
+addr = "9d1f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D3E"
+addr = "9d3e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D86"
+addr = "9d86"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D8D"
+addr = "9d8d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D94"
+addr = "9d94"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09D99"
+addr = "9d99"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09EFF"
+addr = "9eff"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09F08"
+addr = "9f08"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09F43"
+addr = "9f43"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09F71"
+addr = "9f71"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09F82"
+addr = "9f82"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09FA8"
+addr = "9fa8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C09FAE"
+addr = "9fae"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A023"
+addr = "a023"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A06C"
+addr = "a06c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A0CA"
+addr = "a0ca"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A0E3"
+addr = "a0e3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A152"
+addr = "a152"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A1F2"
+addr = "a1f2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A26B"
+addr = "a26b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A3A4"
+addr = "a3a4"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A4A8"
+addr = "a4a8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A4B2"
+addr = "a4b2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A4BF"
+addr = "a4bf"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A63B"
+addr = "a63b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A643"
+addr = "a643"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A651"
+addr = "a651"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A65F"
+addr = "a65f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A66D"
+addr = "a66d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A673"
+addr = "a673"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A679"
+addr = "a679"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A685"
+addr = "a685"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A691"
+addr = "a691"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6A2"
+addr = "a6a2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6AD"
+addr = "a6ad"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6B8"
+addr = "a6b8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6D1"
+addr = "a6d1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6DA"
+addr = "a6da"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A6E3"
+addr = "a6e3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A70D"
+addr = "a70d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A717"
+addr = "a717"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A82F"
+addr = "a82f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A838"
+addr = "a838"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A841"
+addr = "a841"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A84C"
+addr = "a84c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A857"
+addr = "a857"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A864"
+addr = "a864"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A86F"
+addr = "a86f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A87A"
+addr = "a87a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A88D"
+addr = "a88d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8A0"
+addr = "a8a0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8B3"
+addr = "a8b3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8C6"
+addr = "a8c6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8D1"
+addr = "a8d1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8DC"
+addr = "a8dc"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8E7"
+addr = "a8e7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8F7"
+addr = "a8f7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A8FF"
+addr = "a8ff"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A907"
+addr = "a907"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A912"
+addr = "a912"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A92D"
+addr = "a92d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A938"
+addr = "a938"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A943"
+addr = "a943"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A94E"
+addr = "a94e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A959"
+addr = "a959"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A964"
+addr = "a964"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A977"
+addr = "a977"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A98B"
+addr = "a98b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A99F"
+addr = "a99f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A9B3"
+addr = "a9b3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A9CF"
+addr = "a9cf"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0A9EB"
+addr = "a9eb"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AA07"
+addr = "aa07"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AA23"
+addr = "aa23"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AA3F"
+addr = "aa3f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AA6E"
+addr = "aa6e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AAAC"
+addr = "aaac"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AAB5"
+addr = "aab5"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AACD"
+addr = "aacd"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AAD5"
+addr = "aad5"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AAFD"
+addr = "aafd"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AC43"
+addr = "ac43"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AD14"
+addr = "ad14"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AD17"
+addr = "ad17"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AD56"
+addr = "ad56"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0AD9F"
+addr = "ad9f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0BC74"
+addr = "bc74"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0BF72"
+addr = "bf72"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C0B4"
+addr = "c0b4"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C19B"
+addr = "c19b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C251"
+addr = "c251"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C30C"
+addr = "c30c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C353"
+addr = "c353"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C35D"
+addr = "c35d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C363"
+addr = "c363"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C3F9"
+addr = "c3f9"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C48F"
+addr = "c48f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C4AF"
+addr = "c4af"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C4F7"
+addr = "c4f7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C524"
+addr = "c524"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C608"
+addr = "c608"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C615"
+addr = "c615"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C62B"
+addr = "c62b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C682"
+addr = "c682"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C69E"
+addr = "c69e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C6B6"
+addr = "c6b6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C711"
+addr = "c711"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C760"
+addr = "c760"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C7AC"
+addr = "c7ac"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C7DB"
+addr = "c7db"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C808"
+addr = "c808"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0C83B"
+addr = "c83b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CA4E"
+addr = "ca4e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CBD3"
+addr = "cbd3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CC11"
+addr = "cc11"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CCCC"
+addr = "cccc"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CD50"
+addr = "cd50"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CEBE"
+addr = "cebe"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0CF97"
+addr = "cf97"
+bank = 192
+entry_m = 1
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D0D9"
+addr = "d0d9"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D0E6"
+addr = "d0e6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D15C"
+addr = "d15c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D195"
+addr = "d195"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D19B"
+addr = "d19b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D4DE"
+addr = "d4de"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D59B"
+addr = "d59b"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D5B0"
+addr = "d5b0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D77F"
+addr = "d77f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D7B3"
+addr = "d7b3"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D7C7"
+addr = "d7c7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D7E0"
+addr = "d7e0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D7F7"
+addr = "d7f7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0D98F"
+addr = "d98f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DA31"
+addr = "da31"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DB0F"
+addr = "db0f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DC38"
+addr = "dc38"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DC4E"
+addr = "dc4e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DCC6"
+addr = "dcc6"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DD53"
+addr = "dd53"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DED9"
+addr = "ded9"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0DF22"
+addr = "df22"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E196"
+addr = "e196"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E214"
+addr = "e214"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E254"
+addr = "e254"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E28F"
+addr = "e28f"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E3C1"
+addr = "e3c1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E44D"
+addr = "e44d"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E48A"
+addr = "e48a"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E516"
+addr = "e516"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E674"
+addr = "e674"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E6FE"
+addr = "e6fe"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E776"
+addr = "e776"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E979"
+addr = "e979"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0E97C"
+addr = "e97c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0EC77"
+addr = "ec77"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0ECB7"
+addr = "ecb7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0ED14"
+addr = "ed14"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0ED39"
+addr = "ed39"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0ED5C"
+addr = "ed5c"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0EDD1"
+addr = "edd1"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0EDDA"
+addr = "edda"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0EE47"
+addr = "ee47"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0EE53"
+addr = "ee53"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0F3B2"
+addr = "f3b2"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0F3E8"
+addr = "f3e8"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0F41E"
+addr = "f41e"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0F8B0"
+addr = "f8b0"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0F8C7"
+addr = "f8c7"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C0FF77"
+addr = "ff77"
+bank = 192
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10042"
+addr = "0042"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10048"
+addr = "0048"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10078"
+addr = "0078"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C100C7"
+addr = "00c7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C100D0"
+addr = "00d0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C100D6"
+addr = "00d6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C102D0"
+addr = "02d0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10324"
+addr = "0324"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10380"
+addr = "0380"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C103DC"
+addr = "03dc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10400"
+addr = "0400"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1040A"
+addr = "040a"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10443"
+addr = "0443"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C104D8"
+addr = "04d8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10C4F"
+addr = "0c4f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10EE3"
+addr = "0ee3"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C10FAC"
+addr = "0fac"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C117E2"
+addr = "17e2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C11887"
+addr = "1887"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C118E7"
+addr = "18e7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1244C"
+addr = "244c"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C12BF3"
+addr = "2bf3"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C12C36"
+addr = "2c36"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C12CCC"
+addr = "2ccc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1339E"
+addr = "339e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C133A7"
+addr = "33a7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14070"
+addr = "4070"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C140B0"
+addr = "40b0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C140CF"
+addr = "40cf"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C140EF"
+addr = "40ef"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C140F9"
+addr = "40f9"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14103"
+addr = "4103"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C141D0"
+addr = "41d0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14265"
+addr = "4265"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C142AD"
+addr = "42ad"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C142F5"
+addr = "42f5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1435F"
+addr = "435f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C143B8"
+addr = "43b8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C143C2"
+addr = "43c2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C143CC"
+addr = "43cc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C143D6"
+addr = "43d6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C144A3"
+addr = "44a3"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14509"
+addr = "4509"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14558"
+addr = "4558"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14591"
+addr = "4591"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C145CA"
+addr = "45ca"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C145EF"
+addr = "45ef"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1461A"
+addr = "461a"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1463B"
+addr = "463b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1467D"
+addr = "467d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C146BF"
+addr = "46bf"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C146DE"
+addr = "46de"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14723"
+addr = "4723"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14751"
+addr = "4751"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C147A0"
+addr = "47a0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C147AB"
+addr = "47ab"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C147CC"
+addr = "47cc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14819"
+addr = "4819"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1488D"
+addr = "488d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C148AC"
+addr = "48ac"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C148E9"
+addr = "48e9"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1494A"
+addr = "494a"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C149B6"
+addr = "49b6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14A03"
+addr = "4a03"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14A50"
+addr = "4a50"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14A9D"
+addr = "4a9d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14AEA"
+addr = "4aea"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14B37"
+addr = "4b37"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14B84"
+addr = "4b84"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14BD1"
+addr = "4bd1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14C1E"
+addr = "4c1e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14C86"
+addr = "4c86"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14CEE"
+addr = "4cee"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14D24"
+addr = "4d24"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14D93"
+addr = "4d93"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14DFB"
+addr = "4dfb"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14E8C"
+addr = "4e8c"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14EAB"
+addr = "4eab"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14EB5"
+addr = "4eb5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14EF8"
+addr = "4ef8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14F33"
+addr = "4f33"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14F6F"
+addr = "4f6f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C14FD7"
+addr = "4fd7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15007"
+addr = "5007"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1506F"
+addr = "506f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C150E4"
+addr = "50e4"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1516B"
+addr = "516b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C151FC"
+addr = "51fc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1528D"
+addr = "528d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15384"
+addr = "5384"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C153AF"
+addr = "53af"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15494"
+addr = "5494"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1549E"
+addr = "549e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15529"
+addr = "5529"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1554E"
+addr = "554e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15573"
+addr = "5573"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15659"
+addr = "5659"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C156DB"
+addr = "56db"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1575D"
+addr = "575d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C157CD"
+addr = "57cd"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1583D"
+addr = "583d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C158A5"
+addr = "58a5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C158FE"
+addr = "58fe"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1597F"
+addr = "597f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C159F9"
+addr = "59f9"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15B0E"
+addr = "5b0e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15B46"
+addr = "5b46"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15BA7"
+addr = "5ba7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15BCA"
+addr = "5bca"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15C13"
+addr = "5c13"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15C36"
+addr = "5c36"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15C58"
+addr = "5c58"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15C85"
+addr = "5c85"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15D6B"
+addr = "5d6b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15E5C"
+addr = "5e5c"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15F71"
+addr = "5f71"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15F91"
+addr = "5f91"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15FB1"
+addr = "5fb1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C15FF7"
+addr = "5ff7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16080"
+addr = "6080"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16124"
+addr = "6124"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16143"
+addr = "6143"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16172"
+addr = "6172"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C161D1"
+addr = "61d1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C161F0"
+addr = "61f0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1621F"
+addr = "621f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16308"
+addr = "6308"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C163A7"
+addr = "63a7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C163FD"
+addr = "63fd"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1646E"
+addr = "646e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16490"
+addr = "6490"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16509"
+addr = "6509"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16582"
+addr = "6582"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C165AA"
+addr = "65aa"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C165D2"
+addr = "65d2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1662A"
+addr = "662a"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1666D"
+addr = "666d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C166DD"
+addr = "66dd"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C166FE"
+addr = "66fe"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16744"
+addr = "6744"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C167D6"
+addr = "67d6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1683B"
+addr = "683b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C168A0"
+addr = "68a0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16947"
+addr = "6947"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C169F7"
+addr = "69f7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16A01"
+addr = "6a01"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16A7B"
+addr = "6a7b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16B2B"
+addr = "6b2b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16BA4"
+addr = "6ba4"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16BAF"
+addr = "6baf"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16BF2"
+addr = "6bf2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16C35"
+addr = "6c35"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16C40"
+addr = "6c40"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16C83"
+addr = "6c83"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16CC6"
+addr = "6cc6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16D14"
+addr = "6d14"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16D62"
+addr = "6d62"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16DA5"
+addr = "6da5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16DE8"
+addr = "6de8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16EBF"
+addr = "6ebf"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16F2F"
+addr = "6f2f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16F9F"
+addr = "6f9f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C16FD1"
+addr = "6fd1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17037"
+addr = "7037"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17058"
+addr = "7058"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1711C"
+addr = "711c"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17233"
+addr = "7233"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17254"
+addr = "7254"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17274"
+addr = "7274"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C172BC"
+addr = "72bc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C172DA"
+addr = "72da"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17304"
+addr = "7304"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17325"
+addr = "7325"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1737D"
+addr = "737d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C173C0"
+addr = "73c0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1741F"
+addr = "741f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17440"
+addr = "7440"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1744B"
+addr = "744b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17523"
+addr = "7523"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17584"
+addr = "7584"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C175E5"
+addr = "75e5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17646"
+addr = "7646"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C176A7"
+addr = "76a7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17708"
+addr = "7708"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1776A"
+addr = "776a"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17796"
+addr = "7796"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17889"
+addr = "7889"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C178F7"
+addr = "78f7"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1790B"
+addr = "790b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C179AA"
+addr = "79aa"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17B56"
+addr = "7b56"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17C36"
+addr = "7c36"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17D94"
+addr = "7d94"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C17F11"
+addr = "7f11"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1811F"
+addr = "811f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C181BB"
+addr = "81bb"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C18511"
+addr = "8511"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C18E5B"
+addr = "8e5b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C18EAD"
+addr = "8ead"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C18F0E"
+addr = "8f0e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C18FBA"
+addr = "8fba"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C190E6"
+addr = "90e6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C190F1"
+addr = "90f1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1913D"
+addr = "913d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19183"
+addr = "9183"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C191B0"
+addr = "91b0"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C191F8"
+addr = "91f8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19249"
+addr = "9249"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1931B"
+addr = "931b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19441"
+addr = "9441"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1952F"
+addr = "952f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19618"
+addr = "9618"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19A11"
+addr = "9a11"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19A43"
+addr = "9a43"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19B4E"
+addr = "9b4e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19CDD"
+addr = "9cdd"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19D49"
+addr = "9d49"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C19DB5"
+addr = "9db5"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1AAFA"
+addr = "aafa"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1AC00"
+addr = "ac00"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1ACF2"
+addr = "acf2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1AD02"
+addr = "ad02"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1AD26"
+addr = "ad26"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1BB06"
+addr = "bb06"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1BE4D"
+addr = "be4d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1BEFC"
+addr = "befc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1C046"
+addr = "c046"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1C367"
+addr = "c367"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1C853"
+addr = "c853"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1C8BC"
+addr = "c8bc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1CA06"
+addr = "ca06"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1CA72"
+addr = "ca72"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1CE85"
+addr = "ce85"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1D038"
+addr = "d038"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1D867"
+addr = "d867"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DB33"
+addr = "db33"
+bank = 193
+entry_m = 1
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DD41"
+addr = "dd41"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DD82"
+addr = "dd82"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DD9F"
+addr = "dd9f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DDC6"
+addr = "ddc6"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1DE43"
+addr = "de43"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1E00F"
+addr = "e00f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1E48D"
+addr = "e48d"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1E4BE"
+addr = "e4be"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1E57F"
+addr = "e57f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1EC04"
+addr = "ec04"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1EC8F"
+addr = "ec8f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1ECD1"
+addr = "ecd1"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1ECDC"
+addr = "ecdc"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1ED5B"
+addr = "ed5b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F07E"
+addr = "f07e"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F14F"
+addr = "f14f"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F2A8"
+addr = "f2a8"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F3C2"
+addr = "f3c2"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F497"
+addr = "f497"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F568"
+addr = "f568"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F616"
+addr = "f616"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F6E3"
+addr = "f6e3"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1F805"
+addr = "f805"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1FA9B"
+addr = "fa9b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1FF6B"
+addr = "ff6b"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1FF99"
+addr = "ff99"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C1FFD3"
+addr = "ffd3"
+bank = 193
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C200B9"
+addr = "00b9"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C208B8"
+addr = "08b8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C20B65"
+addr = "0b65"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C216A4"
+addr = "16a4"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C216A5"
+addr = "16a5"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C216AD"
+addr = "16ad"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C216C9"
+addr = "16c9"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C216D0"
+addr = "16d0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22214"
+addr = "2214"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22272"
+addr = "2272"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22524"
+addr = "2524"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22562"
+addr = "2562"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C225AC"
+addr = "25ac"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2260D"
+addr = "260d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22673"
+addr = "2673"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C226C5"
+addr = "26c5"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C226E6"
+addr = "26e6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C226F0"
+addr = "26f0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2272F"
+addr = "272f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2277C"
+addr = "277c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C228B7"
+addr = "28b7"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C22F38"
+addr = "2f38"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C23008"
+addr = "3008"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2307B"
+addr = "307b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C230F3"
+addr = "30f3"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C23109"
+addr = "3109"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2437E"
+addr = "437e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C24EF0"
+addr = "4ef0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "only ever entered with 16-bit registers"
+
+[[func]]
+name = "stat_C2654C"
+addr = "654c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2698B"
+addr = "698b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C269A8"
+addr = "69a8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C269DE"
+addr = "69de"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C26BB8"
+addr = "6bb8"
+bank = 194
+entry_m = 1
+entry_x = 1
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C26BDB"
+addr = "6bdb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C270E4"
+addr = "70e4"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27191"
+addr = "7191"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C271F0"
+addr = "71f0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2721D"
+addr = "721d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2724A"
+addr = "724a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27294"
+addr = "7294"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27318"
+addr = "7318"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27397"
+addr = "7397"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27C96"
+addr = "7c96"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27CAF"
+addr = "7caf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27CFD"
+addr = "7cfd"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27D28"
+addr = "7d28"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27D82"
+addr = "7d82"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27DDC"
+addr = "7ddc"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27E33"
+addr = "7e33"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27E8A"
+addr = "7e8a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27EAF"
+addr = "7eaf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27F48"
+addr = "7f48"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27F78"
+addr = "7f78"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C27F7E"
+addr = "7f7e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28125"
+addr = "8125"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C282F8"
+addr = "82f8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C283F8"
+addr = "83f8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C284AD"
+addr = "84ad"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28523"
+addr = "8523"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2856B"
+addr = "856b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28586"
+addr = "8586"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2859D"
+addr = "859d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2859F"
+addr = "859f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C285DA"
+addr = "85da"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28651"
+addr = "8651"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C286CB"
+addr = "86cb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28740"
+addr = "8740"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28770"
+addr = "8770"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2889B"
+addr = "889b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2889E"
+addr = "889e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C288EB"
+addr = "88eb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C289CE"
+addr = "89ce"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28A92"
+addr = "8a92"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28AEB"
+addr = "8aeb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28B2C"
+addr = "8b2c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28B6D"
+addr = "8b6d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28BBE"
+addr = "8bbe"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28BFD"
+addr = "8bfd"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28C69"
+addr = "8c69"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28CB8"
+addr = "8cb8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28CF1"
+addr = "8cf1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28D1D"
+addr = "8d1d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28D3A"
+addr = "8d3a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28D41"
+addr = "8d41"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28D5A"
+addr = "8d5a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28DBB"
+addr = "8dbb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28DFC"
+addr = "8dfc"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28E3B"
+addr = "8e3b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28E42"
+addr = "8e42"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28EAE"
+addr = "8eae"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28F21"
+addr = "8f21"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28F97"
+addr = "8f97"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C28FF9"
+addr = "8ff9"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29004"
+addr = "9004"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2900B"
+addr = "900b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2902C"
+addr = "902c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29033"
+addr = "9033"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29036"
+addr = "9036"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29039"
+addr = "9039"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2903C"
+addr = "903c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2903F"
+addr = "903f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29042"
+addr = "9042"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29045"
+addr = "9045"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29048"
+addr = "9048"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2904B"
+addr = "904b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2904E"
+addr = "904e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29051"
+addr = "9051"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C290C6"
+addr = "90c6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2916E"
+addr = "916e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29254"
+addr = "9254"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29298"
+addr = "9298"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C292EB"
+addr = "92eb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C292EE"
+addr = "92ee"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2941D"
+addr = "941d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C294CE"
+addr = "94ce"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29516"
+addr = "9516"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29556"
+addr = "9556"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2955F"
+addr = "955f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29568"
+addr = "9568"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29571"
+addr = "9571"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2957A"
+addr = "957a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C295AB"
+addr = "95ab"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C295B4"
+addr = "95b4"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C295BD"
+addr = "95bd"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C295C6"
+addr = "95c6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C295CF"
+addr = "95cf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29647"
+addr = "9647"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29650"
+addr = "9650"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29659"
+addr = "9659"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29662"
+addr = "9662"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2966B"
+addr = "966b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29871"
+addr = "9871"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2987D"
+addr = "987d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29889"
+addr = "9889"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29895"
+addr = "9895"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C298A1"
+addr = "98a1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C298DE"
+addr = "98de"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29917"
+addr = "9917"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29950"
+addr = "9950"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29987"
+addr = "9987"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C299AE"
+addr = "99ae"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C299EF"
+addr = "99ef"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29A35"
+addr = "9a35"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29A80"
+addr = "9a80"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AA6"
+addr = "9aa6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AAF"
+addr = "9aaf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AB8"
+addr = "9ab8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AC6"
+addr = "9ac6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29ACF"
+addr = "9acf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AD8"
+addr = "9ad8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AE1"
+addr = "9ae1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29AEA"
+addr = "9aea"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29B0C"
+addr = "9b0c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29B25"
+addr = "9b25"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29B3E"
+addr = "9b3e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29B78"
+addr = "9b78"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29B7A"
+addr = "9b7a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29C0D"
+addr = "9c0d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29C26"
+addr = "9c26"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29C2A"
+addr = "9c2a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29C2C"
+addr = "9c2c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29CB8"
+addr = "9cb8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29CDC"
+addr = "9cdc"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29D44"
+addr = "9d44"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29D7A"
+addr = "9d7a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29D81"
+addr = "9d81"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29DB7"
+addr = "9db7"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29DBE"
+addr = "9dbe"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29DF4"
+addr = "9df4"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29DFB"
+addr = "9dfb"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29E31"
+addr = "9e31"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29E38"
+addr = "9e38"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29E7F"
+addr = "9e7f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29E86"
+addr = "9e86"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29EFF"
+addr = "9eff"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29F06"
+addr = "9f06"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29F47"
+addr = "9f47"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29F57"
+addr = "9f57"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29F5E"
+addr = "9f5e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29FE1"
+addr = "9fe1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C29FFE"
+addr = "9ffe"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A04F"
+addr = "a04f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A056"
+addr = "a056"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0A7"
+addr = "a0a7"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0AE"
+addr = "a0ae"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0BF"
+addr = "a0bf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0CF"
+addr = "a0cf"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0DF"
+addr = "a0df"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0EF"
+addr = "a0ef"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A0FF"
+addr = "a0ff"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A14B"
+addr = "a14b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A193"
+addr = "a193"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A1DB"
+addr = "a1db"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A227"
+addr = "a227"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A26F"
+addr = "a26f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A27F"
+addr = "a27f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A360"
+addr = "a360"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A370"
+addr = "a370"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A380"
+addr = "a380"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A39D"
+addr = "a39d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A3D1"
+addr = "a3d1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A422"
+addr = "a422"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A46B"
+addr = "a46b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A507"
+addr = "a507"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A50E"
+addr = "a50e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A57A"
+addr = "a57a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A5D1"
+addr = "a5d1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A5DA"
+addr = "a5da"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A5E3"
+addr = "a5e3"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A5EC"
+addr = "a5ec"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A658"
+addr = "a658"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A818"
+addr = "a818"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A821"
+addr = "a821"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A82A"
+addr = "a82a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A86B"
+addr = "a86b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A89D"
+addr = "a89d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A902"
+addr = "a902"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A953"
+addr = "a953"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A99C"
+addr = "a99c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2A9BD"
+addr = "a9bd"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA0C"
+addr = "aa0c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA15"
+addr = "aa15"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA1E"
+addr = "aa1e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA6D"
+addr = "aa6d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA76"
+addr = "aa76"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AA7F"
+addr = "aa7f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AAC6"
+addr = "aac6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB0D"
+addr = "ab0d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB14"
+addr = "ab14"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB71"
+addr = "ab71"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB79"
+addr = "ab79"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB89"
+addr = "ab89"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB8D"
+addr = "ab8d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB95"
+addr = "ab95"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AB99"
+addr = "ab99"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2ABB1"
+addr = "abb1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2ABB5"
+addr = "abb5"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2ABB9"
+addr = "abb9"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC2A"
+addr = "ac2a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC3E"
+addr = "ac3e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC51"
+addr = "ac51"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC68"
+addr = "ac68"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC7B"
+addr = "ac7b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AC99"
+addr = "ac99"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2ACDA"
+addr = "acda"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AD1B"
+addr = "ad1b"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2AE01"
+addr = "ae01"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2B0A1"
+addr = "b0a1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2B172"
+addr = "b172"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2B27D"
+addr = "b27d"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2BCB9"
+addr = "bcb9"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2BD13"
+addr = "bd13"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2BD5E"
+addr = "bd5e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C13C"
+addr = "c13c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C145"
+addr = "c145"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C14E"
+addr = "c14e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C1BD"
+addr = "c1bd"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C21F"
+addr = "c21f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C32C"
+addr = "c32c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C37A"
+addr = "c37a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C3E2"
+addr = "c3e2"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C41F"
+addr = "c41f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C4C0"
+addr = "c4c0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C513"
+addr = "c513"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C516"
+addr = "c516"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C572"
+addr = "c572"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C5D1"
+addr = "c5d1"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C5FA"
+addr = "c5fa"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C623"
+addr = "c623"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C64C"
+addr = "c64c"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C675"
+addr = "c675"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C69E"
+addr = "c69e"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C6D0"
+addr = "c6d0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2C6F0"
+addr = "c6f0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2CFE5"
+addr = "cfe5"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2DAE3"
+addr = "dae3"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2DE0F"
+addr = "de0f"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2E6B3"
+addr = "e6b3"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2E8C4"
+addr = "e8c4"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2E8E0"
+addr = "e8e0"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2E9C8"
+addr = "e9c8"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2FCA6"
+addr = "fca6"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2FEE3"
+addr = "fee3"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C2FF9A"
+addr = "ff9a"
+bank = 194
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C314C0"
+addr = "14c0"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C38028"
+addr = "8028"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3E9F7"
+addr = "e9f7"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3EC1F"
+addr = "ec1f"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3ED2C"
+addr = "ed2c"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3EE4D"
+addr = "ee4d"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3EE7A"
+addr = "ee7a"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3EF23"
+addr = "ef23"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F1EC"
+addr = "f1ec"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F5F9"
+addr = "f5f9"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F67D"
+addr = "f67d"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F705"
+addr = "f705"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F7FB"
+addr = "f7fb"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F981"
+addr = "f981"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F98D"
+addr = "f98d"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3F9A2"
+addr = "f9a2"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3FAC9"
+addr = "fac9"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3FB09"
+addr = "fb09"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C3FDC5"
+addr = "fdc5"
+bank = 195
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C40009"
+addr = "0009"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C40015"
+addr = "0015"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C40023"
+addr = "0023"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C41EF4"
+addr = "1ef4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4240A"
+addr = "240a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C42439"
+addr = "2439"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4245D"
+addr = "245d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4248A"
+addr = "248a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C424D1"
+addr = "24d1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C42542"
+addr = "2542"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4257F"
+addr = "257f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4258C"
+addr = "258c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C425CC"
+addr = "25cc"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C425F3"
+addr = "25f3"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C425FD"
+addr = "25fd"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C42624"
+addr = "2624"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4283F"
+addr = "283f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C42884"
+addr = "2884"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C428D1"
+addr = "28d1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C428FC"
+addr = "28fc"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C42965"
+addr = "2965"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C429AE"
+addr = "29ae"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C43344"
+addr = "3344"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4343E"
+addr = "343e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C43B15"
+addr = "3b15"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4406A"
+addr = "406a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C440B5"
+addr = "40b5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C441B7"
+addr = "41b7"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4424A"
+addr = "424a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C442AC"
+addr = "42ac"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C444F9"
+addr = "44f9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C458AF"
+addr = "58af"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C458FE"
+addr = "58fe"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4599A"
+addr = "599a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C45C90"
+addr = "5c90"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C45DDD"
+addr = "5ddd"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C45FA8"
+addr = "5fa8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C460CE"
+addr = "60ce"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46125"
+addr = "6125"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4617C"
+addr = "617c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C461CC"
+addr = "61cc"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4621C"
+addr = "621c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46257"
+addr = "6257"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C462AE"
+addr = "62ae"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C462C9"
+addr = "62c9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C462E4"
+addr = "62e4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C462FF"
+addr = "62ff"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46331"
+addr = "6331"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46363"
+addr = "6363"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46397"
+addr = "6397"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C463F4"
+addr = "63f4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4645A"
+addr = "645a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C464B5"
+addr = "64b5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46534"
+addr = "6534"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4655E"
+addr = "655e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46579"
+addr = "6579"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C465FB"
+addr = "65fb"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46616"
+addr = "6616"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46698"
+addr = "6698"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C466A8"
+addr = "66a8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C466B8"
+addr = "66b8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C466C1"
+addr = "66c1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C466F0"
+addr = "66f0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46712"
+addr = "6712"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4675C"
+addr = "675c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C467B4"
+addr = "67b4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C467C2"
+addr = "67c2"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C467E6"
+addr = "67e6"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4681A"
+addr = "681a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C468A9"
+addr = "68a9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C468AF"
+addr = "68af"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C468B5"
+addr = "68b5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C468DC"
+addr = "68dc"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46903"
+addr = "6903"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46914"
+addr = "6914"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46957"
+addr = "6957"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46984"
+addr = "6984"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C469F1"
+addr = "69f1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46AA3"
+addr = "6aa3"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46AAC"
+addr = "6aac"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46ADB"
+addr = "6adb"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B0A"
+addr = "6b0a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B2D"
+addr = "6b2d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B37"
+addr = "6b37"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B51"
+addr = "6b51"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B65"
+addr = "6b65"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B79"
+addr = "6b79"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46B8D"
+addr = "6b8d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46BBB"
+addr = "6bbb"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46BE9"
+addr = "6be9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46C45"
+addr = "6c45"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46C5E"
+addr = "6c5e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46C87"
+addr = "6c87"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46C9B"
+addr = "6c9b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46CC7"
+addr = "6cc7"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46CF5"
+addr = "6cf5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46D23"
+addr = "6d23"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46D4B"
+addr = "6d4b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46DAD"
+addr = "6dad"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46DE5"
+addr = "6de5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46E37"
+addr = "6e37"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46E46"
+addr = "6e46"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46E4F"
+addr = "6e4f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46E74"
+addr = "6e74"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46EF8"
+addr = "6ef8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C46F7C"
+addr = "6f7c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47044"
+addr = "7044"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47143"
+addr = "7143"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47225"
+addr = "7225"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47269"
+addr = "7269"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C472A8"
+addr = "72a8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4730E"
+addr = "730e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47333"
+addr = "7333"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4733C"
+addr = "733c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4734C"
+addr = "734c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47369"
+addr = "7369"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C473B2"
+addr = "73b2"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C473D0"
+addr = "73d0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4746B"
+addr = "746b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47499"
+addr = "7499"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C474F6"
+addr = "74f6"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47501"
+addr = "7501"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C476A5"
+addr = "76a5"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47705"
+addr = "7705"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47765"
+addr = "7765"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47866"
+addr = "7866"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4789E"
+addr = "789e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47930"
+addr = "7930"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C479E9"
+addr = "79e9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47A27"
+addr = "7a27"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47A6B"
+addr = "7a6b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47A9E"
+addr = "7a9e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C47B77"
+addr = "7b77"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4810E"
+addr = "810e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4827B"
+addr = "827b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4838A"
+addr = "838a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4880C"
+addr = "880c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48A6D"
+addr = "8a6d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48B2C"
+addr = "8b2c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48B3B"
+addr = "8b3b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48BDA"
+addr = "8bda"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48BE1"
+addr = "8be1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48C02"
+addr = "8c02"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48C2B"
+addr = "8c2b"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48C3E"
+addr = "8c3e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C48FC4"
+addr = "8fc4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4939C"
+addr = "939c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C496F0"
+addr = "96f0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4978E"
+addr = "978e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C497C0"
+addr = "97c0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4981F"
+addr = "981f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C49841"
+addr = "9841"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C49EA4"
+addr = "9ea4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4A403"
+addr = "a403"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4AC57"
+addr = "ac57"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B329"
+addr = "b329"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B3D0"
+addr = "b3d0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B4BE"
+addr = "b4be"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B4FE"
+addr = "b4fe"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B519"
+addr = "b519"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B524"
+addr = "b524"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B53F"
+addr = "b53f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B54A"
+addr = "b54a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B565"
+addr = "b565"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B570"
+addr = "b570"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4B57D"
+addr = "b57d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4C8A4"
+addr = "c8a4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4C8DB"
+addr = "c8db"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4C8E9"
+addr = "c8e9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4C91A"
+addr = "c91a"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CB4F"
+addr = "cb4f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CB8F"
+addr = "cb8f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CBE3"
+addr = "cbe3"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CC2C"
+addr = "cc2c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CC2F"
+addr = "cc2f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CD44"
+addr = "cd44"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CEB0"
+addr = "ceb0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4CED8"
+addr = "ced8"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4D00F"
+addr = "d00f"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4D065"
+addr = "d065"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4D7D9"
+addr = "d7d9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4D830"
+addr = "d830"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4D8FA"
+addr = "d8fa"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DCF6"
+addr = "dcf6"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DD28"
+addr = "dd28"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DDD0"
+addr = "ddd0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DE78"
+addr = "de78"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DED0"
+addr = "ded0"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DEE9"
+addr = "dee9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4DF7D"
+addr = "df7d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E08C"
+addr = "e08c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E13E"
+addr = "e13e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E281"
+addr = "e281"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E2D7"
+addr = "e2d7"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E4DA"
+addr = "e4da"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E4F9"
+addr = "e4f9"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E51E"
+addr = "e51e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4E583"
+addr = "e583"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EA9C"
+addr = "ea9c"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EB04"
+addr = "eb04"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EBAD"
+addr = "ebad"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EC05"
+addr = "ec05"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EC52"
+addr = "ec52"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EC6E"
+addr = "ec6e"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4ECAD"
+addr = "ecad"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4ECE7"
+addr = "ece7"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EDA3"
+addr = "eda3"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EE9D"
+addr = "ee9d"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EEE1"
+addr = "eee1"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4EFC4"
+addr = "efc4"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_C4FD18"
+addr = "fd18"
+bank = 196
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0020"
+addr = "0020"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0115"
+addr = "0115"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF01D2"
+addr = "01d2"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF027D"
+addr = "027d"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF02C4"
+addr = "02c4"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF031E"
+addr = "031e"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0591"
+addr = "0591"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0A68"
+addr = "0a68"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0BFA"
+addr = "0bfa"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0C15"
+addr = "0c15"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0C3D"
+addr = "0c3d"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0C87"
+addr = "0c87"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0C97"
+addr = "0c97"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0CA7"
+addr = "0ca7"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0D23"
+addr = "0d23"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0D46"
+addr = "0d46"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0D73"
+addr = "0d73"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0D8D"
+addr = "0d8d"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0DFA"
+addr = "0dfa"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0E67"
+addr = "0e67"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0E8A"
+addr = "0e8a"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0EAD"
+addr = "0ead"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0F60"
+addr = "0f60"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0FDB"
+addr = "0fdb"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF0FF6"
+addr = "0ff6"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF2020"
+addr = "2020"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF3200"
+addr = "3200"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF3931"
+addr = "3931"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF40A0"
+addr = "40a0"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF414D"
+addr = "414d"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF4556"
+addr = "4556"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF4843"
+addr = "4843"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF4956"
+addr = "4956"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF4F53"
+addr = "4f53"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF614C"
+addr = "614c"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EF6E69"
+addr = "6e69"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFD8B5"
+addr = "d8b5"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFDBF0"
+addr = "dbf0"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFDC69"
+addr = "dc69"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFE556"
+addr = "e556"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFE873"
+addr = "e873"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFEA16"
+addr = "ea16"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFEA23"
+addr = "ea23"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_EFEB1D"
+addr = "eb1d"
+bank = 239
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F399A3"
+addr = "99a3"
+bank = 243
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F399B7"
+addr = "99b7"
+bank = 243
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F399FC"
+addr = "99fc"
+bank = 243
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F39A16"
+addr = "9a16"
+bank = 243
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F39A3D"
+addr = "9a3d"
+bank = 243
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F4209B"
+addr = "209b"
+bank = 244
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F45747"
+addr = "5747"
+bank = 244
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F55EA4"
+addr = "5ea4"
+bank = 245
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78B92"
+addr = "8b92"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78C4C"
+addr = "8c4c"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78CD9"
+addr = "8cd9"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78DD1"
+addr = "8dd1"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78E37"
+addr = "8e37"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F78F6C"
+addr = "8f6c"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7902A"
+addr = "902a"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F790E8"
+addr = "90e8"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F791A6"
+addr = "91a6"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F79264"
+addr = "9264"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F79322"
+addr = "9322"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F793E0"
+addr = "93e0"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7949E"
+addr = "949e"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7A611"
+addr = "a611"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7A8D3"
+addr = "a8d3"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7A955"
+addr = "a955"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7A99D"
+addr = "a99d"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7A9F8"
+addr = "a9f8"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AA42"
+addr = "aa42"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AA4C"
+addr = "aa4c"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AAFE"
+addr = "aafe"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AB08"
+addr = "ab08"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AB12"
+addr = "ab12"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AB7D"
+addr = "ab7d"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD4D"
+addr = "ad4d"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD5D"
+addr = "ad5d"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD6B"
+addr = "ad6b"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD78"
+addr = "ad78"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD85"
+addr = "ad85"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD92"
+addr = "ad92"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AD9F"
+addr = "ad9f"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AE04"
+addr = "ae04"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AE3A"
+addr = "ae3a"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AE45"
+addr = "ae45"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AE88"
+addr = "ae88"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AED3"
+addr = "aed3"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AEEB"
+addr = "aeeb"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF03"
+addr = "af03"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF1B"
+addr = "af1b"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF33"
+addr = "af33"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF4B"
+addr = "af4b"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF63"
+addr = "af63"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF7B"
+addr = "af7b"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AF93"
+addr = "af93"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0B7"
+addr = "b0b7"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0C0"
+addr = "b0c0"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0CC"
+addr = "b0cc"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0D5"
+addr = "b0d5"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0DD"
+addr = "b0dd"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0EE"
+addr = "b0ee"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B0FF"
+addr = "b0ff"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7B985"
+addr = "b985"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EBB0"
+addr = "ebb0"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EBBA"
+addr = "ebba"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EBE5"
+addr = "ebe5"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EC93"
+addr = "ec93"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EE6E"
+addr = "ee6e"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EEAF"
+addr = "eeaf"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EECA"
+addr = "eeca"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EF60"
+addr = "ef60"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EFA5"
+addr = "efa5"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EFBC"
+addr = "efbc"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EFFC"
+addr = "effc"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7F00D"
+addr = "f00d"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7F057"
+addr = "f057"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7F0C2"
+addr = "f0c2"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8002D"
+addr = "002d"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85DE2"
+addr = "5de2"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85DFD"
+addr = "5dfd"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85E2E"
+addr = "5e2e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85E38"
+addr = "5e38"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85E42"
+addr = "5e42"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F85E4C"
+addr = "5e4c"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F87F29"
+addr = "7f29"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F895E5"
+addr = "95e5"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F89A2E"
+addr = "9a2e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "only ever entered with 16-bit registers"
+
+[[func]]
+name = "stat_F89A3E"
+addr = "9a3e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8AC43"
+addr = "ac43"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8AC53"
+addr = "ac53"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8AC62"
+addr = "ac62"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8AC71"
+addr = "ac71"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8B036"
+addr = "b036"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8B32D"
+addr = "b32d"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8B335"
+addr = "b335"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8B5D1"
+addr = "b5d1"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BC44"
+addr = "bc44"
+bank = 248
+entry_m = 1
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BE58"
+addr = "be58"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BEB6"
+addr = "beb6"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BEC4"
+addr = "bec4"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BEE9"
+addr = "bee9"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BF0E"
+addr = "bf0e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BF6F"
+addr = "bf6f"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8BF78"
+addr = "bf78"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8C2A7"
+addr = "c2a7"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8C591"
+addr = "c591"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8C5AC"
+addr = "c5ac"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8C5C7"
+addr = "c5c7"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8C84E"
+addr = "c84e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CA9D"
+addr = "ca9d"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CACC"
+addr = "cacc"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CAEC"
+addr = "caec"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CB9A"
+addr = "cb9a"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CC8E"
+addr = "cc8e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CE5C"
+addr = "ce5c"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8CF6D"
+addr = "cf6d"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E203"
+addr = "e203"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E232"
+addr = "e232"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E27C"
+addr = "e27c"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E4CE"
+addr = "e4ce"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E4E1"
+addr = "e4e1"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E510"
+addr = "e510"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E559"
+addr = "e559"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E56F"
+addr = "e56f"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8E57A"
+addr = "e57a"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8EC0E"
+addr = "ec0e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8ED8C"
+addr = "ed8c"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8EEA5"
+addr = "eea5"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8EED8"
+addr = "eed8"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8EF26"
+addr = "ef26"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8EF46"
+addr = "ef46"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F052"
+addr = "f052"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F569"
+addr = "f569"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F5A2"
+addr = "f5a2"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F698"
+addr = "f698"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F8A0"
+addr = "f8a0"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F8E0"
+addr = "f8e0"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8F91E"
+addr = "f91e"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8FC27"
+addr = "fc27"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8FC41"
+addr = "fc41"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8FEF1"
+addr = "fef1"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F8FF06"
+addr = "ff06"
+bank = 248
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90133"
+addr = "0133"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F901DB"
+addr = "01db"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F902B4"
+addr = "02b4"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F905F4"
+addr = "05f4"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90662"
+addr = "0662"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F906A6"
+addr = "06a6"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F9084E"
+addr = "084e"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F9097B"
+addr = "097b"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90A36"
+addr = "0a36"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90A71"
+addr = "0a71"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90B87"
+addr = "0b87"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90BE8"
+addr = "0be8"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90C3C"
+addr = "0c3c"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F90C56"
+addr = "0c56"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F91B70"
+addr = "1b70"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F97F38"
+addr = "7f38"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F98AFF"
+addr = "8aff"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = false
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F9BE03"
+addr = "be03"
+bank = 249
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"

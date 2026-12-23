@@ -1,0 +1,111 @@
+"""Fight chosen enemy groups on both builds and compare them. Hidden; it changes memory only in its own test runs.
+
+    python -B tests/battle_sweep.py 5 40 120        these groups
+    python -B tests/battle_sweep.py --spread 24     24 groups spread over all of them
+
+It plays tests/inputs/first-battle.txt to just before the first battle, saves there, and from that state swaps the enemies
+as the battle starts. The buttons are a plain A mash, so fights are won or lost as they come. With --capture the
+native build also records which code was still interpreted (tools/entries.py reads that).
+"""
+import argparse
+import contextlib
+import io
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from compare_builds import BUILDS, EXES, HIDDEN, LOW_PRIORITY, ROM, check  # noqa: E402
+
+GROUPS, LAST = 0x10C60D, 483                     # pointers to the enemy lists, 8 bytes a group
+GROUP, COUNT = 0x4A8C, 0x9F8A                    # the enemy ids follow the count
+FIGHTERS = 0x9FAC + 8 * 78                       # the first enemy in the fight; its id comes first
+BEFORE = 12400                                   # frame of the state; the battle starts between 12,500 and 13,000
+OUT = ROOT / "runs" / f"battles-{time.strftime('%Y%m%d-%H%M%S')}"
+
+
+def enemies(rom, group):
+    at = int.from_bytes(rom[GROUPS + group * 8:][:3], "little") & 0x3FFFFF
+    ids = []
+    while rom[at] != 0xFF and len(ids) < 16:
+        ids += [int.from_bytes(rom[at + 1:at + 3], "little")] * rom[at]
+        at += 3
+    return ids
+
+
+def play(name, folder, script, inputs, frames, state=None, env=None):
+    folder.mkdir(parents=True)
+    (folder / "dumps").mkdir()
+    (folder / "test.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n")
+    (folder / "dumps.txt").write_text("\n".join(script) + "\n")
+    (folder / "inputs.txt").write_text("\n".join(inputs) + "\n")
+    exe = (ROOT / EXES[name]).with_suffix(".exe" if os.name == "nt" else "")
+    log = open(folder / "log.txt", "wb")
+    return subprocess.Popen([str(exe), "--rom", str(ROM), "--config", str(folder / "test.ini"), "--data-dir", str(folder), "--no-launcher", "--unpaced",
+                             "--input-script", str(folder / "inputs.txt"), "--script", str(folder / "dumps.txt"), "--exit-at-frame", str(frames)]
+                            + (["--load-state", str(state)] if state else []),
+                            cwd=folder, stdin=subprocess.DEVNULL, stdout=log, stderr=log, creationflags=LOW_PRIORITY,
+                            env=os.environ | HIDDEN | BUILDS[name] | {"SNESRECOMP_DUMP_DIR": str(folder / "dumps"),
+                                                                      "SNESRECOMP_STATE_TRACE": str(folder / "trace.csv")} | (env or {}))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("groups", type=int, nargs="*")
+    p.add_argument("--spread", type=int)
+    p.add_argument("--offset", type=int, default=0, help="shifts --spread to other groups")
+    p.add_argument("--frames", type=int, default=2400)
+    p.add_argument("--capture", action="store_true")
+    a = p.parse_args()
+    rom = ROM.read_bytes()
+    lists = {}
+    for g in range(LAST + 1):
+        if any(enemies(rom, g)):
+            lists.setdefault(tuple(enemies(rom, g)), g)                # one group for each different set of enemies
+    lists = list(lists.values())
+    groups = a.groups or [lists[(a.offset + i * len(lists) // a.spread) % len(lists)] for i in range(a.spread)]
+    print(f"{len(groups)} of {len(lists)} different groups")
+    first = (ROOT / "tests/inputs/first-battle.txt").read_text().splitlines()
+    assert play("native", OUT / "start", [f"wait {BEFORE}", "savestate 9", "wait 30", "quit"], first, BEFORE + 100).wait(timeout=120) == 0
+    state = OUT / "start/saves/save9.sav"
+    before = [f"{int(r.split()[0]) - BEFORE} {r.split()[1]}" for r in first if r[:1].isdigit() and BEFORE < int(r.split()[0]) < BEFORE + 700]
+    mash = [f"{f + k} {b}" for f in range(710, a.frames, 16) for k, b in ((0, "A"), (5, "-"))]
+    waiting, running, bad = list(groups), {}, []
+    while waiting or running:
+        while waiting and len(running) < 2:                       # two fights at a time, two builds each
+            g = waiting.pop(0)
+            ids = enemies(rom, g)
+            word = lambda v: v.to_bytes(2, "little").hex()
+            script = [f"until16 {GROUP:x} == 1 900", f"poke {GROUP:x} {word(g)}", f"poke {COUNT:x} {word(len(ids))}{''.join(map(word, ids))}"]
+            script += [x for _ in range(5) for x in ("wait 300", "dump fNNN")]
+            n = iter(range(300, 9999, 300))
+            script = [f"dump f{next(n):06d}" if x == "dump fNNN" else x for x in script]
+            folder = OUT / f"group{g:03d}"
+            running[g] = {b: play(b, folder / b, script, before + mash, a.frames, state,
+                                  {"SNESRECOMP_TIER2_CAPTURE": "1", "SNESRECOMP_TIER2_MANIFEST": str(folder / "cap.json"),
+                                   "SNESRECOMP_TIER2_JOURNAL": str(folder / "cap.jsonl")} if a.capture and b == "native" else None) for b in BUILDS}
+        for g, procs in list(running.items()):
+            if all(q.poll() is not None for q in procs.values()):
+                del running[g]
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    code = check(OUT / f"group{g:03d}", any(q.returncode for q in procs.values()))
+                seen = [d.read_bytes()[FIGHTERS:FIGHTERS + 2] for d in (OUT / f"group{g:03d}/native/dumps").glob("*.wram.bin")]
+                if not any(int.from_bytes(x, "little") in enemies(rom, g) for x in seen):
+                    code = 1
+                    print(f"          group {g:3}: the enemy never appeared, so this proves nothing")
+                percent = re.search(r'"processor":"S-CPU".*?"native_percent":([\d.]+)', (OUT / f"group{g:03d}/native/log.txt").read_text(errors="replace"))
+                print(f"{'same     ' if code == 0 else 'DIFFERENT'} group {g:3}  enemies {enemies(rom, g)}  compiled {percent[1] if percent else '?'}%", flush=True)
+                if code:
+                    bad.append(g)
+                    print("   " + "\n   ".join(said.getvalue().strip().splitlines()[-9:]))
+        time.sleep(0.05)
+    print(f"{len(groups)} fights, {len(bad)} different {bad or ''}\n{OUT}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
