@@ -13,7 +13,7 @@
   <ItemGroup>
     <Compile Include="../*.cs" Exclude="../Program.cs" />
     <EmbeddedResource Include="../config.default.ini" LogicalName="config.default.ini" />
-    <PackageReference Include="Companion.Launcher.Core" Version="[0.18.0-credits.1]" />
-    <PackageReference Include="Companion.Launcher.Windows" Version="[0.18.0-credits.1]" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.18.0]" />
+    <PackageReference Include="Companion.Launcher.Windows" Version="[0.18.0]" />
   </ItemGroup>
 </Project>

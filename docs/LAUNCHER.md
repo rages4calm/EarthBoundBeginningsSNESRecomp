@@ -16,10 +16,8 @@ The Companion Launcher, in `launcher/`. It has only what is needed to play.
 <https://ebbr.neocities.org>. "Testers" is left out because the site itself hides that section. Check the list again
 for every new EBBR version.
 
-**The Credits page is not in the shared Companion Launcher.** Its Windows version builds pages only from settings. The
-page was added in a private copy of 0.17.1; the packages in `launcher/packages` (0.18.0-credits.1) come from it, and
-`launcher/packages/credits-page.patch` is the whole change. Once the shared launcher has it, use its packages instead
-and delete that folder.
+The page itself is part of the shared Companion Launcher since 0.18.0 (`IGameCredits`). Its packages come from the
+sibling folder `CompanionLauncher/packages`.
 
     cd launcher && dotnet build -c Release
     cd launcher/tests && dotnet run -c Release       hidden, opens no browser
