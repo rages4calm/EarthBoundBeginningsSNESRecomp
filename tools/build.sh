@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Generate the C from the ROM and build the port into work/build. Low priority, 4 jobs, and only starts once the PC has
+# 10 GB of free memory and is under 60% CPU.
+#
+#   tools/build.sh [--no-regen]     --no-regen: only the port's own code changed
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ROM="EarthBound Beginnings (USA).sfc"
+WANT=e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c
+[ "$(sha256sum "$ROM" | cut -d' ' -f1)" = "$WANT" ] || { echo "$ROM is not EBBR 1.2" >&2; exit 1; }
+export CMAKE_BUILD_PARALLEL_LEVEL=4 CARGO_BUILD_JOBS=4 PYTHONDONTWRITEBYTECODE=1
+PY=python3; command -v $PY >/dev/null || PY=python
+
+room() {
+    powershell.exe -NoProfile -Command '$c = (1..5 | ForEach-Object { (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average; Start-Sleep -Milliseconds 700 } | Measure-Object -Average).Average; $m = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB; "{0:N0}% CPU, {1:N1} GB free" -f $c, $m; if ($c -lt 60 -and $m -ge 10) { exit 0 } else { exit 1 }'
+}
+if command -v powershell.exe >/dev/null; then
+    until room; do echo "waiting for room"; sleep 15; done
+fi
+if [ "${1:-}" != --no-regen ]; then
+    nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage work/native_coverage.json
+    # Routines whose control flow depends on run-time data stay interpreted (toolkit docs/STACK_IDIOM_PASS.md).
+    for pass in 1 2 3; do
+        out=$($PY -I snesrecomp/tools/compile_list/stack_idioms.py . "$ROM" --apply); tail -2 <<<"$out"
+        grep -q '^0 routine(s) set to interpreted' <<<"$out" && break
+        nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage work/native_coverage.json
+    done
+fi
+LAUNCH=()
+if command -v ccache >/dev/null; then
+    BASE=$PWD; command -v cygpath >/dev/null && BASE=$(cygpath -m "$PWD")
+    for l in C CXX; do LAUNCH+=("-DCMAKE_${l}_COMPILER_LAUNCHER=cmake;-E;env;CCACHE_BASEDIR=$BASE;ccache"); done
+fi
+nice -n 10 cmake -S . -B work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}"
+nice -n 10 cmake --build work/build
+echo "built work/build"
