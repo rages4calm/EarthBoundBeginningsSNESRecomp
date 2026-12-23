@@ -4,7 +4,7 @@ Not part of the port. They exist only in a build made with `--play`; a build for
 `tests/check_player_build.py` must pass before anything is packaged.
 
     tools/build.sh --play
-    python -B tools/play_copy.py        makes or updates play/ (git-ignored); start the game in there
+    python -B tools/play_copy.py        makes or updates the owner's copy and its desktop shortcut
 
 | Key | What it does |
 |---|---|
@@ -12,10 +12,13 @@ Not part of the port. They exist only in a build made with `--play`; a build for
 | N | Writes a note for the last mark |
 | , (comma) | Copies a report about the last mark for the agent |
 
-Everything goes to `play/diagnostics`. It holds game data, so it never goes in the repository. Every session also records
+The copy is the folder `EarthBound Beginnings Playtest` beside this repository. Start it from the desktop shortcut of the
+same name (its launcher) or straight from the game program; the keys work either way.
+
+Everything goes to its `diagnostics` folder. It holds game data, so it never goes in the repository. Every session also records
 the buttons, so it can be played again on both builds and compared:
 
-    python -B tools/replay.py play/diagnostics
+    python -B tools/replay.py "../EarthBound Beginnings Playtest/diagnostics"
 
 Loading a save state is fine: the recording carries on from there. Only player 1's buttons are recorded.
 

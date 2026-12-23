@@ -1,6 +1,6 @@
 """Play a recorded session again on both builds and compare them, hidden.
 
-    python -B tools/replay.py play/diagnostics [SESSION] [--every 600]
+    python -B tools/replay.py "../EarthBound Beginnings Playtest/diagnostics" [SESSION] [--every 600]
 
 SESSION is the number in session-<number>.txt; without it, the newest one. A session is one stretch from power-on and
 one more after every state load or reset. Each stretch must give the same game state in the native and the reference

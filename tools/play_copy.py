@@ -1,10 +1,12 @@
-"""Make or update play/, the owner's own copy of the game with the marking keys on. Never for anyone else.
+"""Make or update "EarthBound Beginnings Playtest", the owner's own copy with the marking keys on. Never for anyone else.
 
     tools/build.sh --play && python -B tools/play_copy.py
 
-The launcher is built too and put beside the game. play/ is git-ignored. Its saves, settings and marks (play/diagnostics) are never touched; the last exe stays as .bak.
+The folder is beside this repository, never in it, and a desktop shortcut of the same name opens its launcher. Saves,
+settings and marks (diagnostics/) are never touched; the last exe stays as .bak. Close the game and the launcher first.
 """
 import hashlib
+import os
 import shutil
 import subprocess
 import sys
@@ -14,7 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_builds import ROM  # noqa: E402
 
-FROM, TO = ROOT / "work/build-play", ROOT / "play"
+NAME = "EarthBound Beginnings Playtest"
+FROM, TO = ROOT / "work/build-play", ROOT.parent / NAME
 
 
 def launcher():
@@ -27,6 +30,15 @@ def launcher():
         shutil.copy2(exe, TO / exe.name)
     except PermissionError:
         raise SystemExit("the game was updated, but the launcher is open: close it and run this again")
+
+
+def shortcut():
+    """Made only when it is missing, so one the owner changed stays as it is."""
+    exe = TO / "EarthBound Beginnings Launcher.exe"
+    script = ("$s = New-Object -ComObject WScript.Shell; $f = Join-Path ([Environment]::GetFolderPath('Desktop')) ($env:PLAY_NAME + '.lnk'); "
+              "if (-not (Test-Path -LiteralPath $f)) { $l = $s.CreateShortcut($f); $l.TargetPath = $env:PLAY_EXE; "
+              "$l.WorkingDirectory = Split-Path $env:PLAY_EXE; $l.IconLocation = $env:PLAY_EXE + ',0'; $l.Save(); 'shortcut made: ' + $f }")
+    subprocess.run(["powershell", "-NoProfile", "-Command", script], env=os.environ | {"PLAY_NAME": NAME, "PLAY_EXE": str(exe)}, check=True)
 
 
 def main():
@@ -50,6 +62,8 @@ def main():
     if not (TO / "rom.cfg").exists():
         (TO / "rom.cfg").write_text(str(ROM))
     launcher()
+    if os.name == "nt":
+        shortcut()
     print("ready:", TO / exes[0].name)
 
 
