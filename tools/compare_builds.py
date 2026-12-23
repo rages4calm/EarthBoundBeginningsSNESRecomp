@@ -5,6 +5,10 @@
 Both builds run at the same time, unpaced, with no window, sound or controller, each in its own new folder under
 runs/. Every --every frames each one dumps its memory and picture. Exit code 0: the same game state everywhere.
 Bytes of the work RAM stack at or below the stack pointer are dead and are counted apart.
+
+A frame can end while the game is still working, and then the two builds may stand an instruction apart: a loop counter
+one step on, a scratch value not stored yet. So a checkpoint is three frames in a row. Video memory, save memory,
+palettes, sprites and picture must match in all three, the work RAM in at least one. A lasting difference fails.
 """
 import argparse, csv, os, re, shutil, subprocess, sys, time, zlib
 from pathlib import Path
@@ -29,11 +33,11 @@ def start(name, out, inputs, frames, every, srm=None, state=None, shift=0):
     if srm:
         (folder / "saves").mkdir()
         shutil.copyfile(srm, folder / "saves" / "save.srm")
-    marks = list(range(every - shift % every, frames, every))
+    marks = list(range(every - shift % every, frames - 2, every))
     script, last = [], 0
     for m in marks:
-        script += [f"wait {m - last}", f"dump f{m:06d}"]
-        last = m
+        script += [f"wait {m - last}", f"dump f{m:06d}", "wait 1", f"dump f{m + 1:06d}", "wait 1", f"dump f{m + 2:06d}"]
+        last = m + 2
     (folder / "dumps.txt").write_text("\n".join(script) + "\n")
     env = os.environ | HIDDEN | BUILDS[name] | {
         "SNESRECOMP_DUMP_DIR": str(folder / "dumps"), "SNESRECOMP_STATE_TRACE": str(folder / "trace.csv")}
@@ -101,9 +105,11 @@ def check(out, bad=False):
     sp = [stack_pointers(f / "trace.csv") for f in folders]
     totals = {k: 0 for k in PARTS}
     compared = {k: 0 for k in PARTS}
-    dead = missing = 0
+    dead = missing = midwork = 0
+    ram = {}                                     # checkpoint -> does the work RAM match in one of its frames
     first = None
     for m in marks:
+        point = next((p for p in (m - 2, m - 1) if p in ram), m)
         for part in PARTS:
             files = [f / "dumps" / f"f{m:06d}.{part}" for f in folders]
             if not all(x.exists() for x in files):
@@ -111,7 +117,11 @@ def check(out, bad=False):
                 continue
             x, y = (f.read_bytes() for f in files)
             compared[part] += 1
+            if part == "wram.bin":
+                ram.setdefault(point, "")
             if x == y:
+                if part == "wram.bin":
+                    ram[point] = None
                 continue
             diff = [i for i in range(min(len(x), len(y))) if x[i] != y[i]]
             if part == "wram.bin":
@@ -120,18 +130,31 @@ def check(out, bad=False):
                     live = [i for i in diff if not nearby[0] - 0x200 < i <= nearby[0]]
                     dead += len(diff) - len(live)
                     diff = live
+                if not diff and len(x) == len(y):
+                    ram[point] = None
+                elif ram[point] is not None:
+                    ram[point] = ram[point] or f"frame {m}, {part}: {len(diff)} bytes, first at {diff[0]:05X}"
+                midwork += bool(diff)
+                continue
             if diff or len(x) != len(y):
                 totals[part] += 1
                 first = first or f"frame {m}, {part}: {len(diff)} bytes, first at {diff[0]:05X}" if diff else first or f"frame {m}, {part}: sizes"
-    print(f"\n{len(marks)} checkpoints, up to frame {marks[-1]}")
+    log = folders[0] / "log.txt"                 # the toolkit names a routine that returned with other widths than declared
+    widths = sorted(set(re.findall(r"\[exit_widths\].*", log.read_text(errors="replace")))) if log.exists() else []
+    for line in widths:
+        print("WRONG DECLARATION:", line)
+    lasting = [v for v in ram.values() if v is not None]
+    totals["wram.bin"] = len(lasting)
+    first = first or (lasting[0] if lasting else None)
+    print(f"\n{len(ram)} checkpoints, {len(marks)} frames, up to frame {marks[-1]}")
     for part in PARTS:
         print(f"  {part:10} compared {compared[part]:4}  different {totals[part]:4}")
-    print(f"  dead stack bytes that differed: {dead}")
+    print(f"  dead stack bytes that differed: {dead}; frames caught in the middle of work: {midwork}")
     if missing:
         print(f"  MISSING dump files: {missing}")
     if first:
         print(f"  first difference: {first}")
-    same = not bad and not missing and not any(totals.values()) and all(compared.values())
+    same = not bad and not widths and not missing and not any(totals.values()) and all(compared.values())
     print("RESULT:", "same game state at every checkpoint" if same else "NOT the same (or not fully checked)")
     print(out)
     return 0 if same else 1

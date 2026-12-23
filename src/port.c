@@ -1,14 +1,7 @@
-/* What this port adds around the unchanged game. Nothing here reads or writes the running game's state, except that
- * the save memory is copied to disk after the game has written it. */
+/* What this port adds around the unchanged game: settings only. Nothing here reads or writes the running game's state. */
 #include "port.h"
 
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
-
-#include "common_rtl.h"
 #include "config.h"
-#include "snes_osd.h"
 #include "snes_rewind.h"
 
 /* Written once, when the player has no config.ini. Turbo, Rewind and the renderer switch have no key. */
@@ -67,44 +60,4 @@ void PortAfterConfig(void)
     g_config.retroachievements = false;
     g_config.rewind_enabled = false;
     snes_rewind_set_defaults(0, g_config.rewind_depth, g_config.rewind_interval);
-}
-
-/* The host writes the battery save only on a clean exit. Write it once the game has finished changing it: a save goes
- * out half a second after its last byte, so a crash or a power cut cannot take it. RtlTryWriteSram writes a new file,
- * keeps the old one as .bak, then swaps. */
-enum { kSettleFrames = 30, kSramMax = 0x2000 };
-static uint8_t s_seen[kSramMax];    /* the save memory one frame ago */
-static uint8_t s_saved[kSramMax];   /* as last written, read or loaded */
-static size_t s_size;               /* 0: not started */
-static int s_still;                 /* frames since the last change */
-
-static void Baseline(void)
-{
-    s_size = g_sram && g_sram_size > 0 && g_sram_size <= kSramMax ? (size_t)g_sram_size : 0;
-    memcpy(s_seen, g_sram, s_size);
-    memcpy(s_saved, g_sram, s_size);
-    s_still = 0;
-}
-
-void PortOnMachineReady(void) { Baseline(); }
-
-/* A save state brings its own save memory. It goes to disk with the next save the game makes, or on exit. */
-void PortOnStateLoaded(int source) { (void)source; Baseline(); }
-
-void PortAfterFrame(void)
-{
-    if (!s_size || RtlSpeculativeFrame()) return;
-    if (memcmp(s_seen, g_sram, s_size) != 0) {
-        memcpy(s_seen, g_sram, s_size);
-        s_still = 0;
-        return;
-    }
-    if (s_still < kSettleFrames) s_still++;
-    if (s_still != kSettleFrames || memcmp(s_saved, g_sram, s_size) == 0) return;
-    if (RtlTryWriteSram()) {
-        memcpy(s_saved, g_sram, s_size);
-    } else {
-        snes_osd_push("The save could not be written to disk. Trying again.", 6000);
-        s_still = -600;   /* about ten seconds */
-    }
 }

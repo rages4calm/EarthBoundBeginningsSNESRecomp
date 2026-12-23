@@ -81,9 +81,8 @@ def main():
             ids = enemies(rom, g)
             word = lambda v: v.to_bytes(2, "little").hex()
             script = [f"until16 {GROUP:x} == 1 900", f"poke {GROUP:x} {word(g)}", f"poke {COUNT:x} {word(len(ids))}{''.join(map(word, ids))}"]
-            script += [x for _ in range(5) for x in ("wait 300", "dump fNNN")]
-            n = iter(range(300, 9999, 300))
-            script = [f"dump f{next(n):06d}" if x == "dump fNNN" else x for x in script]
+            for m in range(300, 1501, 300):                       # three frames in a row, as in compare_builds.py
+                script += [f"wait {298 if m > 300 else 300}"] + [x for k in range(3) for x in (f"dump f{m + k:06d}", "wait 1")][:-1]
             folder = OUT / f"group{g:03d}"
             running[g] = {b: play(b, folder / b, script, before + mash, a.frames, state,
                                   {"SNESRECOMP_TIER2_CAPTURE": "1", "SNESRECOMP_TIER2_MANIFEST": str(folder / "cap.json"),
@@ -101,7 +100,7 @@ def main():
                 print(f"{'same     ' if code == 0 else 'DIFFERENT'} group {g:3}  enemies {enemies(rom, g)}  compiled {percent[1] if percent else '?'}%", flush=True)
                 if code:
                     bad.append(g)
-                    print("   " + "\n   ".join(said.getvalue().strip().splitlines()[-9:]))
+                    print("   " + "\n   ".join(said.getvalue().strip().splitlines()[-10:]))
         time.sleep(0.05)
     print(f"{len(groups)} fights, {len(bad)} different {bad or ''}\n{OUT}")
     return 1 if bad else 0

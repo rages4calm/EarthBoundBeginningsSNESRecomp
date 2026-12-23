@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>$([System.IO.File]::ReadAllText($(MSBuildProjectDirectory)/../VERSION).Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EarthBound Beginnings Launcher</AssemblyName>
+    <RootNamespace>EbbrPort.Launcher</RootNamespace>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.18.0-credits.1]" />
+    <PackageReference Include="Companion.Launcher.Windows" Version="[0.18.0-credits.1]" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <EmbeddedResource Include="config.default.ini" LogicalName="config.default.ini" />
+  </ItemGroup>
+</Project>

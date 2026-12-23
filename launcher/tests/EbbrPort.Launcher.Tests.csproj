@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks for the launcher, on a temporary game folder: nothing is shown and no browser opens. From launcher/tests: dotnet run
+       Optional: EBBR_ROM and EBBR_CLEAN_ROM (your own files, read in place), EBBR_SITE (folder with the saved site pages). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../*.cs" Exclude="../Program.cs" />
+    <EmbeddedResource Include="../config.default.ini" LogicalName="config.default.ini" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.18.0-credits.1]" />
+    <PackageReference Include="Companion.Launcher.Windows" Version="[0.18.0-credits.1]" />
+  </ItemGroup>
+</Project>

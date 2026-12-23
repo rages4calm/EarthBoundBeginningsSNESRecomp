@@ -1,0 +1,483 @@
+From e2b25ebfe6a597d2ee3cec320c13dcc84d00c6ef Mon Sep 17 00:00:00 2001
+From: rages4calm <10109900+rages4calm@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 01:45:07 -0600
+Subject: [PATCH] Optional Credits page (IGameCredits): names, roles, links;
+ Windows and Avalonia shells
+
+---
+ VERSION                                       |   2 +-
+ scripts/new_game.py                           |   2 +-
+ .../Companion.Launcher.Android.csproj         |   2 +-
+ .../Companion.Launcher.Avalonia.csproj        |   2 +-
+ .../CompanionView.Credits.cs                  |  72 ++++++++++++
+ .../CompanionView.Extensions.cs               |   1 +
+ .../CompanionView.Pad.cs                      |   1 +
+ .../CompanionView.cs                          |   2 +
+ .../Companion.Launcher.Core.csproj            |   2 +-
+ src/Companion.Launcher.Core/Credits.cs        |  37 ++++++
+ .../Companion.Launcher.Input.csproj           |   2 +-
+ .../Companion.Launcher.Languages.csproj       |   2 +-
+ .../Companion.Launcher.Music.csproj           |   2 +-
+ ...ompanion.Launcher.RetroAchievements.csproj |   2 +-
+ .../Companion.Launcher.Updates.csproj         |   2 +-
+ .../Companion.Launcher.Windows.csproj         |   2 +-
+ .../LauncherForm.Credits.cs                   | 107 ++++++++++++++++++
+ .../LauncherForm.Pad.cs                       |   1 +
+ .../LauncherForm.cs                           |   3 +
+ 19 files changed, 235 insertions(+), 11 deletions(-)
+ create mode 100644 src/Companion.Launcher.Avalonia/CompanionView.Credits.cs
+ create mode 100644 src/Companion.Launcher.Core/Credits.cs
+ create mode 100644 src/Companion.Launcher.Windows/LauncherForm.Credits.cs
+
+diff --git a/VERSION b/VERSION
+index 7cca771..174ae5d 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-0.17.1
++0.18.0-credits.1
+diff --git a/scripts/new_game.py b/scripts/new_game.py
+index 7c5ce2f..b775b4a 100644
+--- a/scripts/new_game.py
++++ b/scripts/new_game.py
+@@ -8,7 +8,7 @@ import json
+ import re
+ from pathlib import Path
+ 
+-VERSION = "0.17.1"
++VERSION = "0.18.0-credits.1"
+ ROOT = Path(__file__).resolve().parents[1]
+ 
+ 
+diff --git a/src/Companion.Launcher.Android/Companion.Launcher.Android.csproj b/src/Companion.Launcher.Android/Companion.Launcher.Android.csproj
+index 6886a81..e77b778 100644
+--- a/src/Companion.Launcher.Android/Companion.Launcher.Android.csproj
++++ b/src/Companion.Launcher.Android/Companion.Launcher.Android.csproj
+@@ -1,7 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+     <TargetFramework>net10.0-android</TargetFramework><SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+-    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><Version>0.17.1</Version>
++    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Android</PackageId><Authors>Carl Prewitt Jr.</Authors>
+     <Description>Android host pieces for Companion Launcher: the game-activity launch bridge, controllers through Android input, and interface sounds through AudioTrack.</Description>
+     <PackageLicenseExpression>MIT</PackageLicenseExpression><PackageReadmeFile>README.md</PackageReadmeFile>
+diff --git a/src/Companion.Launcher.Avalonia/Companion.Launcher.Avalonia.csproj b/src/Companion.Launcher.Avalonia/Companion.Launcher.Avalonia.csproj
+index ab130c0..2343742 100644
+--- a/src/Companion.Launcher.Avalonia/Companion.Launcher.Avalonia.csproj
++++ b/src/Companion.Launcher.Avalonia/Companion.Launcher.Avalonia.csproj
+@@ -1,7 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+     <TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+-    <Version>0.17.1</Version><PackageId>Companion.Launcher.Avalonia</PackageId>
++    <Version>0.18.0-credits.1</Version><PackageId>Companion.Launcher.Avalonia</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors><PackageLicenseExpression>MIT</PackageLicenseExpression>
+     <Description>Reusable Companion UI for Linux, macOS and Android with per-game adapters.</Description>
+     <PackageReadmeFile>README.md</PackageReadmeFile>
+diff --git a/src/Companion.Launcher.Avalonia/CompanionView.Credits.cs b/src/Companion.Launcher.Avalonia/CompanionView.Credits.cs
+new file mode 100644
+index 0000000..2de3d56
+--- /dev/null
++++ b/src/Companion.Launcher.Avalonia/CompanionView.Credits.cs
+@@ -0,0 +1,72 @@
++using Avalonia;
++using Avalonia.Controls;
++using Avalonia.Input;
++using Avalonia.Media;
++using Companion.Launcher.Core;
++
++namespace Companion.Launcher.Avalonia;
++
++/// <summary>The Credits page (<see cref="IGameCredits"/>): who made the game, and links to their site.</summary>
++public sealed partial class CompanionView
++{
++    void BuildCredits()
++    {
++        var credits = ((IGameCredits)controller.Adapter).Credits.Validated();
++        page.Children.Add(Display("Credits", 28));
++        var intro = Text(credits.Intro, 15);
++        intro.Name = "credits.intro";
++        page.Children.Add(intro);
++        var links = new WrapPanel();
++        for (var i = 0; i < credits.Links.Count; i++)
++        {
++            var link = credits.Links[i];
++            var open = Button(link.Label, "credits.link:" + i, () => _ = OpenPageAsync(link.Address));
++            if (i == 0) { open.Background = accent; open.Foreground = background; }
++            ToolTip.SetTip(open, link.Address.AbsoluteUri);
++            links.Children.Add(open);
++        }
++        if (links.Children.Count > 0) page.Children.Add(links);
++        foreach (var group in credits.Groups)
++        {
++            var body = new StackPanel { Spacing = 8 };
++            var title = Text(group.Title, 17, accent);
++            title.FontWeight = FontWeight.Bold;
++            body.Children.Add(title);
++            if (!string.IsNullOrWhiteSpace(group.Note)) body.Children.Add(Text(group.Note, 13, muted));
++            if (group.Entries.Any(entry => entry.Role is not null))
++                foreach (var entry in group.Entries)
++                {
++                    var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
++                    row.Children.Add(Text(entry.Name, 15));
++                    if (entry.Role is { } role) { var words = Text(role, 15, muted); Grid.SetColumn(words, 1); row.Children.Add(words); }
++                    body.Children.Add(row);
++                }
++            else
++            {
++                var names = new WrapPanel { ItemWidth = 180 };
++                foreach (var entry in group.Entries) { var name = Text(entry.Name, 15); name.Margin = new Thickness(0, 0, 8, 6); names.Children.Add(name); }
++                body.Children.Add(names);
++            }
++            var card = Card(body);
++            card.Name = "credits.group:" + group.Title;
++            page.Children.Add(card);
++        }
++        if (!string.IsNullOrWhiteSpace(credits.Closing)) page.Children.Add(Text(credits.Closing, 16));
++    }
++
++    /// <summary>Credits are read, not chosen: up and down scroll the page. False at the end, or on another page.</summary>
++    bool ScrollCredits(int direction, bool wholePage = false)
++    {
++        if (current != "credits" || (Focused() is { } focus && InRail(focus)) || page.Parent is not ScrollViewer view) return false;
++        var before = view.Offset.Y;
++        var end = Math.Max(0, view.Extent.Height - view.Viewport.Height);
++        view.Offset = new Vector(0, Math.Clamp(before + direction * view.Viewport.Height * (wholePage ? 0.9 : 0.25), 0, end));
++        return Math.Abs(view.Offset.Y - before) > 0.5;
++    }
++
++    void CreditsKeys(object? sender, KeyEventArgs args)
++    {
++        if (current != "credits" || args.Key is not (Key.PageDown or Key.PageUp)) return;
++        args.Handled = ScrollCredits(args.Key == Key.PageDown ? 1 : -1, wholePage: true);
++    }
++}
+diff --git a/src/Companion.Launcher.Avalonia/CompanionView.Extensions.cs b/src/Companion.Launcher.Avalonia/CompanionView.Extensions.cs
+index 91b5207..3732a05 100644
+--- a/src/Companion.Launcher.Avalonia/CompanionView.Extensions.cs
++++ b/src/Companion.Launcher.Avalonia/CompanionView.Extensions.cs
+@@ -76,6 +76,7 @@ public sealed partial class CompanionView
+         switch (id)
+         {
+             case "controller": BuildController(); return true;
++            case "credits": BuildCredits(); return true;
+             case "retroachievements": BuildRetro(); return true;
+             case "saves": BuildSaves(); return true;
+             case "tools": BuildTools(); return true;
+diff --git a/src/Companion.Launcher.Avalonia/CompanionView.Pad.cs b/src/Companion.Launcher.Avalonia/CompanionView.Pad.cs
+index 5a01837..8484982 100644
+--- a/src/Companion.Launcher.Avalonia/CompanionView.Pad.cs
++++ b/src/Companion.Launcher.Avalonia/CompanionView.Pad.cs
+@@ -158,6 +158,7 @@ public sealed partial class CompanionView
+ 
+     void MoveFocus(UiCommand direction)
+     {
++        if (direction is UiCommand.Up or UiCommand.Down && ScrollCredits(direction == UiCommand.Down ? 1 : -1)) { sounds.Play(UiSound.Move); return; }
+         if (Focused() is not { } focus || !PadFocusable(focus)) { FocusFirst(); sounds.Play(UiSound.Move); return; }
+         if (direction is UiCommand.Left or UiCommand.Right)
+         {
+diff --git a/src/Companion.Launcher.Avalonia/CompanionView.cs b/src/Companion.Launcher.Avalonia/CompanionView.cs
+index e11817c..5eb7004 100644
+--- a/src/Companion.Launcher.Avalonia/CompanionView.cs
++++ b/src/Companion.Launcher.Avalonia/CompanionView.cs
+@@ -107,7 +107,9 @@ public sealed partial class CompanionView : UserControl
+         try { library = controller.ReadLibrary(); }
+         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException) { library = Array.Empty<LibraryDocument>(); }
+         if (library.Count > 0) pages.Add("library", "Manual & extras");
++        if (controller.Adapter is IGameCredits) pages.Add("credits", "Credits");
+         KeyDown += ReaderKeys;
++        KeyDown += CreditsKeys;
+ 
+         var brand = Display(controller.Definition.Title, 21, accent);
+         brand.Margin = new Thickness(20, 0, 16, 0);
+diff --git a/src/Companion.Launcher.Core/Companion.Launcher.Core.csproj b/src/Companion.Launcher.Core/Companion.Launcher.Core.csproj
+index ac938d3..e10c058 100644
+--- a/src/Companion.Launcher.Core/Companion.Launcher.Core.csproj
++++ b/src/Companion.Launcher.Core/Companion.Launcher.Core.csproj
+@@ -3,7 +3,7 @@
+     <TargetFramework>net8.0</TargetFramework>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Core</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>Game-independent Companion launcher contracts, settings and process helpers.</Description>
+diff --git a/src/Companion.Launcher.Core/Credits.cs b/src/Companion.Launcher.Core/Credits.cs
+new file mode 100644
+index 0000000..54b58dd
+--- /dev/null
++++ b/src/Companion.Launcher.Core/Credits.cs
+@@ -0,0 +1,37 @@
++namespace Companion.Launcher.Core;
++
++/// <summary>One credited name, with what it is credited for when the group lists that ("Herringway" · "ebsrc").</summary>
++public sealed record CreditEntry(string Name, string? Role = null);
++
++/// <summary>A heading and the names under it, in the order the original credits give them.</summary>
++public sealed record CreditGroup(string Title, IReadOnlyList<CreditEntry> Entries, string? Note = null)
++{
++    /// <summary>A group of plain names.</summary>
++    public static CreditGroup Of(string title, params string[] names) => new(title, names.Select(name => new CreditEntry(name)).ToArray());
++    /// <summary>A group of names that each say what they are credited for.</summary>
++    public static CreditGroup WithRoles(string title, params (string Name, string Role)[] entries) =>
++        new(title, entries.Select(entry => new CreditEntry(entry.Name, entry.Role)).ToArray());
++}
++
++/// <summary>A web page the player can open from the Credits page. Only https and http addresses are accepted.</summary>
++public sealed record CreditLink(string Label, Uri Address);
++
++/// <summary>What the Credits page shows: a paragraph, links, the groups, and a closing line.</summary>
++public sealed record GameCredits(string Intro, IReadOnlyList<CreditLink> Links, IReadOnlyList<CreditGroup> Groups, string? Closing = null)
++{
++    /// <summary>Throws when a group or link could not be shown properly, so a mistake is found on the first start.</summary>
++    public GameCredits Validated()
++    {
++        if (Groups.Count == 0 || Groups.Any(group => string.IsNullOrWhiteSpace(group.Title) || group.Entries.Count == 0 || group.Entries.Any(entry => string.IsNullOrWhiteSpace(entry.Name))))
++            throw new ArgumentException("Every credits group needs a title and at least one name.");
++        if (Links.Any(link => string.IsNullOrWhiteSpace(link.Label) || !link.Address.IsAbsoluteUri || link.Address.Scheme is not ("https" or "http")))
++            throw new ArgumentException("A credits link needs a label and an https address.");
++        return this;
++    }
++}
++
++/// <summary>Optional: the people who made the game. Adapters that implement it get a Credits page; others see no change.</summary>
++public interface IGameCredits
++{
++    GameCredits Credits { get; }
++}
+diff --git a/src/Companion.Launcher.Input/Companion.Launcher.Input.csproj b/src/Companion.Launcher.Input/Companion.Launcher.Input.csproj
+index 87ecd9e..bfc4107 100644
+--- a/src/Companion.Launcher.Input/Companion.Launcher.Input.csproj
++++ b/src/Companion.Launcher.Input/Companion.Launcher.Input.csproj
+@@ -4,7 +4,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Input</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>Universal controller manager for Companion launchers: physical-position bindings, controller identification, persistent per-device profiles, vector controller diagrams and an optional SDL3 live-input backend.</Description>
+diff --git a/src/Companion.Launcher.Languages/Companion.Launcher.Languages.csproj b/src/Companion.Launcher.Languages/Companion.Launcher.Languages.csproj
+index dca6174..81cc824 100644
+--- a/src/Companion.Launcher.Languages/Companion.Launcher.Languages.csproj
++++ b/src/Companion.Launcher.Languages/Companion.Launcher.Languages.csproj
+@@ -3,7 +3,7 @@
+     <TargetFramework>net8.0</TargetFramework>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Languages</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>Language selection for Companion launchers: the game's languages, which are ready, and adding a translation patch the player owns. The game applies it.</Description>
+diff --git a/src/Companion.Launcher.Music/Companion.Launcher.Music.csproj b/src/Companion.Launcher.Music/Companion.Launcher.Music.csproj
+index cd21cba..ed6837a 100644
+--- a/src/Companion.Launcher.Music/Companion.Launcher.Music.csproj
++++ b/src/Companion.Launcher.Music/Companion.Launcher.Music.csproj
+@@ -3,7 +3,7 @@
+     <TargetFramework>net8.0</TargetFramework>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Music</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>MSU-1 music packs for Companion launchers: import a ZIP or folder whatever its files are called, check it against the game's track list, and list known packs by their download pages. Playback stays in the game.</Description>
+diff --git a/src/Companion.Launcher.RetroAchievements/Companion.Launcher.RetroAchievements.csproj b/src/Companion.Launcher.RetroAchievements/Companion.Launcher.RetroAchievements.csproj
+index 1fbbfdd..b148775 100644
+--- a/src/Companion.Launcher.RetroAchievements/Companion.Launcher.RetroAchievements.csproj
++++ b/src/Companion.Launcher.RetroAchievements/Companion.Launcher.RetroAchievements.csproj
+@@ -3,7 +3,7 @@
+     <TargetFramework>net8.0</TargetFramework>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.RetroAchievements</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>RetroAchievements sign-in, token handoff and read-only progress for Companion launchers. Awarding stays in the game's rcheevos runtime.</Description>
+diff --git a/src/Companion.Launcher.Updates/Companion.Launcher.Updates.csproj b/src/Companion.Launcher.Updates/Companion.Launcher.Updates.csproj
+index ff533c0..04d5248 100644
+--- a/src/Companion.Launcher.Updates/Companion.Launcher.Updates.csproj
++++ b/src/Companion.Launcher.Updates/Companion.Launcher.Updates.csproj
+@@ -3,7 +3,7 @@
+     <TargetFramework>net8.0</TargetFramework>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <PackageId>Companion.Launcher.Updates</PackageId>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>Game-independent, verified, side-by-side self-update for Companion launchers (GitHub releases).</Description>
+diff --git a/src/Companion.Launcher.Windows/Companion.Launcher.Windows.csproj b/src/Companion.Launcher.Windows/Companion.Launcher.Windows.csproj
+index 7d0b270..9f8d783 100644
+--- a/src/Companion.Launcher.Windows/Companion.Launcher.Windows.csproj
++++ b/src/Companion.Launcher.Windows/Companion.Launcher.Windows.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
+     <PackageId>Companion.Launcher.Windows</PackageId>
+-    <Version>0.17.1</Version>
++    <Version>0.18.0-credits.1</Version>
+     <Authors>Carl Prewitt Jr.</Authors>
+     <Description>Reusable Windows Companion launcher shell with per-game adapters.</Description>
+     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+diff --git a/src/Companion.Launcher.Windows/LauncherForm.Credits.cs b/src/Companion.Launcher.Windows/LauncherForm.Credits.cs
+new file mode 100644
+index 0000000..a7308f2
+--- /dev/null
++++ b/src/Companion.Launcher.Windows/LauncherForm.Credits.cs
+@@ -0,0 +1,107 @@
++using Companion.Launcher.Core;
++using Companion.Launcher.Input;
++
++namespace Companion.Launcher.Windows;
++
++/// <summary>The Credits page (<see cref="IGameCredits"/>): who made the game, and links to their site.</summary>
++public sealed partial class LauncherForm
++{
++    private void BuildCreditsPage()
++    {
++        var credits = ((IGameCredits)controller.Adapter).Credits.Validated();
++        Heading("Credits", "");
++        var intro = palette.Label(credits.Intro, 11);
++        intro.Name = "credits.intro";
++        page.Controls.Add(intro);
++        if (credits.Links.Count > 0)
++        {
++            var actions = Actions();
++            for (var i = 0; i < credits.Links.Count; i++)
++            {
++                var link = credits.Links[i];
++                var width = TextRenderer.MeasureText(link.Label, LauncherPalette.Font(11, FontStyle.Bold)).Width + 48;
++                var open = palette.Button(link.Label, () => OpenPage(link.Address), primary: i == 0, width: Math.Max(170, width));
++                open.Name = "credits.link:" + i;
++                open.AccessibleDescription = "Opens " + link.Address.AbsoluteUri + " in your browser";
++                actions.Controls.Add(open);
++            }
++        }
++        foreach (var group in credits.Groups) page.Controls.Add(CreditCard(group));
++        if (!string.IsNullOrWhiteSpace(credits.Closing))
++        {
++            var closing = palette.Label(credits.Closing, 12, palette.Title);
++            closing.Name = "credits.closing";
++            closing.Margin = new Padding(0, 8, 0, 8);
++            page.Controls.Add(closing);
++        }
++    }
++
++    /// <summary>Title, note, then the names read down each column. Heights come from the font, so any display scale fits.</summary>
++    private Control CreditCard(CreditGroup group)
++    {
++        var roles = group.Entries.Any(entry => entry.Role is not null);
++        var columns = roles ? 2 : 3;
++        var rows = roles ? group.Entries.Count : (group.Entries.Count + columns - 1) / columns;
++        using var bodyFont = LauncherPalette.Font(11);
++        var line = (int)Math.Ceiling(bodyFont.Height * 1.35);
++        var titleHeight = (int)Math.Ceiling(line * 1.45);
++        var noteHeight = string.IsNullOrWhiteSpace(group.Note) ? 0 : line * 2;
++        var card = new TableLayoutPanel
++        {
++            Name = "credits.group:" + group.Title, ColumnCount = columns, RowCount = rows + 2, BackColor = palette.Surface,
++            Padding = new Padding(18, 12, 18, 12), Margin = new Padding(0, 0, 0, 10), Height = titleHeight + noteHeight + rows * line + 26
++        };
++        for (var i = 0; i < columns; i++) card.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
++        card.RowStyles.Add(new RowStyle(SizeType.Absolute, titleHeight));
++        card.RowStyles.Add(new RowStyle(SizeType.Absolute, noteHeight));
++        for (var i = 0; i < rows; i++) card.RowStyles.Add(new RowStyle(SizeType.Absolute, line));
++        void Add(string text, int column, int row, Color? color, FontStyle style = FontStyle.Regular, float size = 11, bool wide = false)
++        {
++            var label = palette.Label(text, size, color);
++            label.Font = LauncherPalette.Font(size, style);
++            label.AutoSize = false;
++            label.Dock = DockStyle.Fill;
++            label.Margin = Padding.Empty;
++            label.AutoEllipsis = true;
++            card.Controls.Add(label, column, row);
++            if (wide) card.SetColumnSpan(label, columns);
++        }
++        Add(group.Title, 0, 0, palette.Accent, FontStyle.Bold, 12, wide: true);
++        if (noteHeight > 0) Add(group.Note!, 0, 1, palette.Muted, size: 10, wide: true);
++        for (var i = 0; i < group.Entries.Count; i++)
++        {
++            var entry = group.Entries[i];
++            if (roles)
++            {
++                Add(entry.Name, 0, i + 2, null);
++                if (entry.Role is { } role) Add(role, 1, i + 2, palette.Muted);
++            }
++            else Add(entry.Name, i / rows, i % rows + 2, null);
++        }
++        return card;
++    }
++
++    /// <summary>Credits are read, not chosen: up and down scroll the page. False at the end, or on another page.</summary>
++    private bool ScrollCredits(int direction, bool wholePage = false)
++    {
++        if (currentPage != "credits" || (ActiveControl is { } focus && IsRail(focus))) return false;
++        var before = -page.AutoScrollPosition.Y;
++        var step = wholePage ? page.ClientSize.Height - 60 : page.ClientSize.Height / 4;
++        page.AutoScrollPosition = new Point(0, Math.Max(0, before + direction * step));
++        return -page.AutoScrollPosition.Y != before;
++    }
++
++    private void CreditsKeys(object? sender, KeyEventArgs args)
++    {
++        if (currentPage != "credits") return;
++        switch (args.KeyCode)
++        {
++            case Keys.PageDown: ScrollCredits(1, wholePage: true); break;
++            case Keys.PageUp: ScrollCredits(-1, wholePage: true); break;
++            case Keys.Home: page.AutoScrollPosition = Point.Empty; break;
++            case Keys.End: page.AutoScrollPosition = new Point(0, page.DisplayRectangle.Height); break;
++            default: return;
++        }
++        args.Handled = true;
++    }
++}
+diff --git a/src/Companion.Launcher.Windows/LauncherForm.Pad.cs b/src/Companion.Launcher.Windows/LauncherForm.Pad.cs
+index 87eca0b..ebb7671 100644
+--- a/src/Companion.Launcher.Windows/LauncherForm.Pad.cs
++++ b/src/Companion.Launcher.Windows/LauncherForm.Pad.cs
+@@ -135,6 +135,7 @@ public sealed partial class LauncherForm
+     private void MoveFocus(UiCommand direction)
+     {
+         var focus = ActiveControl is { } active && Focusable(active) ? active : null;
++        if (direction is UiCommand.Up or UiCommand.Down && ScrollCredits(direction == UiCommand.Down ? 1 : -1)) { sounds.Play(UiSound.Move); return; }
+         if (focus is null) { FocusFirst(); sounds.Play(UiSound.Move); return; }
+         // Values change in place, like a console menu's  < VALUE >  rows.
+         if (direction is UiCommand.Left or UiCommand.Right)
+diff --git a/src/Companion.Launcher.Windows/LauncherForm.cs b/src/Companion.Launcher.Windows/LauncherForm.cs
+index 52a52a5..e7146d5 100644
+--- a/src/Companion.Launcher.Windows/LauncherForm.cs
++++ b/src/Companion.Launcher.Windows/LauncherForm.cs
+@@ -130,6 +130,7 @@ public sealed partial class LauncherForm : Form
+         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException) { library = Array.Empty<LibraryDocument>(); }
+         if (library.Count > 0) AddNavigation("library", "Manual & extras");
+         if (updates is not null) AddNavigation("updates", "Updates");
++        if (controller.Adapter is IGameCredits) AddNavigation("credits", "Credits");
+ 
+         var header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Padding = new Padding(32, 20, 28, 8), BackColor = palette.Background };
+         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60));
+@@ -213,6 +214,7 @@ public sealed partial class LauncherForm : Form
+         Activated += (_, _) => ReloadAfterExternalChange();
+         KeyPreview = true;
+         KeyDown += ReaderKeys;
++        KeyDown += CreditsKeys;
+         if (updates is not null) Shown += (_, _) => StartOnUi(StartUpdatesAsync);
+     }
+ 
+@@ -313,6 +315,7 @@ public sealed partial class LauncherForm : Form
+             else if (key == "jukebox") BuildJukeboxPage();
+             else if (key == "language") BuildLanguagePage();
+             else if (key == "library") BuildLibraryPage();
++            else if (key == "credits") BuildCreditsPage();
+             else if (key.StartsWith("document:", StringComparison.Ordinal)) BuildDocumentPage(key[9..]);
+             else BuildOptionsPage(key[8..]);
+         }
+-- 
+2.50.1.windows.1
+

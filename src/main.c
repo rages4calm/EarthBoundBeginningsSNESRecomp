@@ -13,20 +13,6 @@
 #define SNES_GAME_VERSION "dev"
 #endif
 
-static void AfterRunFrame(const SnesDesktopHostFrameStats *stats)
-{
-    (void)stats;
-    PortAfterFrame();
-}
-
-static void MachineReady(void)
-{
-    PortOnMachineReady();
-#ifdef EBBR_PLAYTEST
-    EbbrPlaytestStart();
-#endif
-}
-
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "EarthBound Beginnings remake (EBBR) 1.2",
     .window_title        = "EarthBound Beginnings remake (EBBR) 1.2 - unofficial port",
@@ -41,10 +27,8 @@ static const SnesDesktopHostGame kGameHost = {
     .sram_path           = "saves/save.srm",
     .default_config_ini  = kPortDefaultConfig,
     .after_config        = PortAfterConfig,
-    .on_machine_ready    = MachineReady,
-    .after_run_frame     = AfterRunFrame,
-    .on_state_loaded     = PortOnStateLoaded,
 #ifdef EBBR_PLAYTEST
+    .on_machine_ready    = EbbrPlaytestStart,
     .before_run_frame    = EbbrPlaytestBeforeFrame,
     .handle_event        = EbbrPlaytestEvent,
 #endif

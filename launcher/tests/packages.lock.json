@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0-windows7.0": {
+      "Companion.Launcher.Core": {
+        "type": "Direct",
+        "requested": "[0.18.0-credits.1, 0.18.0-credits.1]",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "s/klKSGSYt3M+qqwVrK6qvpeJeDCFaIZeJL4xHjH2Eiv9AA6tO+lbpmRNBnLNGWuvVrXEnT5bT2rhG7khXp5Hw=="
+      },
+      "Companion.Launcher.Windows": {
+        "type": "Direct",
+        "requested": "[0.18.0-credits.1, 0.18.0-credits.1]",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "AqTavUuPYh1u6blTuC4nPxR35eeGUl3WP73iEaECMHUHp1SSBbrUj0vWwVw1HpT497MVOwqUx88s8ysScQepgw==",
+        "dependencies": {
+          "Companion.Launcher.Core": "0.18.0-credits.1",
+          "Companion.Launcher.Input": "0.18.0-credits.1",
+          "Companion.Launcher.Languages": "0.18.0-credits.1",
+          "Companion.Launcher.Music": "0.18.0-credits.1",
+          "Companion.Launcher.RetroAchievements": "0.18.0-credits.1",
+          "Companion.Launcher.Updates": "0.18.0-credits.1"
+        }
+      },
+      "Companion.Launcher.Input": {
+        "type": "Transitive",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "zCfARtPrSEIOhfdEQeiG8J85k9JM85hXlbpiXIjWzYx2nIcvVydHniK8Urc22Pb3tDy+tET6ksExmu7BzHTdpw==",
+        "dependencies": {
+          "Companion.Launcher.Core": "0.18.0-credits.1"
+        }
+      },
+      "Companion.Launcher.Languages": {
+        "type": "Transitive",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "lvFRNR+KKGVixVTLSYFXSsnzrlTTd7hSGEXZ3lTYeaBQ4lKVnwg9OFGocd4ELWXjR6iV6e3R0Ddt3pWtOhJtcg==",
+        "dependencies": {
+          "Companion.Launcher.Core": "0.18.0-credits.1"
+        }
+      },
+      "Companion.Launcher.Music": {
+        "type": "Transitive",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "O/IMVnjcqDS5CmgqTRAMIm0kInoEf4kUsHr935yCeN+AOeQuX12CEgVPQYevCCWLupq15GghCxnairLfY/r9uQ==",
+        "dependencies": {
+          "Companion.Launcher.Core": "0.18.0-credits.1"
+        }
+      },
+      "Companion.Launcher.RetroAchievements": {
+        "type": "Transitive",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "6aTl8ds44hjbaFj+sAEptiXwr339RC3mokw6AGEWYoOR///RdgnuWTVPSOYHeGJ0P+tKt2YxLqUjZQENhDhJsw==",
+        "dependencies": {
+          "Companion.Launcher.Core": "0.18.0-credits.1"
+        }
+      },
+      "Companion.Launcher.Updates": {
+        "type": "Transitive",
+        "resolved": "0.18.0-credits.1",
+        "contentHash": "i6a6TPyQLR9hrLYNJcflRyV2fkLMdWvpEInMFrbKVLPzTAlOMjFtwubN21582zgtq4nCBGwxAFhUdDh8e/AxMg=="
+      }
+    }
+  }
+}

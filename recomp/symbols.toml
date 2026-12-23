@@ -20989,3 +20989,39 @@ entry_m = 0
 entry_x = 0
 emit = true
 note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AA98"
+addr = "aa98"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7AACF"
+addr = "aacf"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7EB2F"
+addr = "eb2f"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"
+
+[[func]]
+name = "stat_F7ED64"
+addr = "ed64"
+bank = 247
+entry_m = 0
+entry_x = 0
+emit = true
+note = "static_seed.py"

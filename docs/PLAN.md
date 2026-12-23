@@ -1,25 +1,34 @@
 # Plan
 
-Status 2026-12-23: steps 1 and 2 are done. Next is step 3, waiting for the owner's go-ahead.
+Status 2026-12-23: steps 1 and 2 are done, step 3 is under way. The launcher (step 7) has been started early: see [LAUNCHER.md](LAUNCHER.md).
 
 ## Measured so far
 
-Toolkit `774434f3`, 21,500 frames from power-on to the end of the first battle, both builds at once, hidden, unpaced.
+Toolkit `e26e56cb` (the first two columns: `774434f3`), 21,500 frames from power-on to the end of the first battle, both builds at once, hidden, unpaced.
 
-| | First build | Now | Reference |
-|---|---|---|---|
-| Main CPU work compiled | 94.66% | 96.38% | 0.015% |
-| Routine versions refused | 228 of 1,135 | 7 of 1,204 | |
+| | First build | After step 2 | Now | Reference |
+|---|---|---|---|---|
+| Main CPU work compiled | 94.66% | 96.38% | 97.59% | 0.015% |
+| Routine versions compiled | 907 | 1,197 | 2,439 | |
+| Routine versions refused | 228 | 7 | 41 | |
 
 - 42 checkpoints, 500 frames apart: live work memory, video memory, save memory, palettes, sprites and picture are the
-  same as the reference. 38 dead stack bytes differed.
+  same as the reference. 114 dead stack bytes differed.
 - The compare tool caught each of four planted one-byte changes.
 - A save is on disk even when the game is killed right after it. A save state brings the machine back exactly. A new
   player's settings have no mods, rewind or fast-forward.
-- Of the 3.62% still interpreted, half is code no list names yet (step 3) and nearly half is compiled code that was
-  interrupted and finished in the interpreter. Refused routines are 0.12% of all work.
+- `tools/entries.py` finds routines the game reaches only through stored pointers (battle actions, event scripts,
+  constants, captured runs). Most of the 41 refused are guesses of its that turned out to be data.
+- **Fights:** `tests/battle_sweep.py` puts each of the 174 different sets of enemies into the first battle. On the build
+  before this one, checked at single frames, 162 were the same and 12 had small differences in work memory. Those 12
+  were run again on this build, checked at three frames in a row: 8 are the same, 4 are not (groups 78, 236, 302, 454).
+  The other 162 have not been run again.
+- **Open: a small timing drift.** In those 4 fights the compiled game is briefly out of step with the same program
+  running interpreted (`tests/closeup.py`). In fight 78 a rolling HP digit runs one step apart for part of the fight,
+  and the end is the same. The interpreted runs agree with each other in every frame, so it is the compiled code's
+  clock. Reported to the toolkit session on 2026-12-23.
 
-Not tested: anything after the first battle, sound by ear, loading a battery save, long sessions, a real window, a real
+Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions, a real window, a real
 controller, speed.
 
 Repeat it:
@@ -27,6 +36,7 @@ Repeat it:
     tools/build.sh
     python -B tests/check_port.py
     python -B tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500
+    python -B tests/battle_sweep.py --spread 10
 
 ## Why routines were refused
 
@@ -34,10 +44,10 @@ A caller is compiled only when the register widths its callee returns with are k
 EBBR's patch jumps out of the middle of routines and back in, and calls routines in other banks with hand-pushed return
 addresses. `tools/exits.py` follows both and writes what it proves into `recomp/bank*.cfg`; it agrees with all 720
 returns the toolkit had proven itself. A jump through a pointer in memory is assumed to keep the widths, because every
-routine that would not is only ever called directly. **The compiled game does not check these facts while it runs**, so
-the comparison with the reference has to cover them. Reported to the toolkit.
+routine that would not is only ever called directly. The compiled game checks these facts while it runs and writes an
+`[exit_widths]` line when one is wrong. None has appeared so far.
 
-The 7 left are right to stay interpreted: the outermost game loop (4 entries), a jump back to a saved point (`C40085`)
+Seven are right to stay interpreted: the outermost game loop (4 entries), a jump back to a saved point (`C40085`)
 and two error screens that never return. `tools/analyze.py` lists them in seconds without building.
 
 ## Steps
@@ -57,7 +67,7 @@ and two error screens that never return. `tools/analyze.py` lists them in second
 ## Covering the whole game
 
 - **A recorded real playthrough is the backbone.** The port records only the buttons, from power-on. The recording is
-  then replayed on both builds, and compared all the way. It is also the only honest way to measure "100% native".
+  then replayed on both builds, and compared all the way ([MARKS.md](MARKS.md)). It is also the only honest way to measure "100% native".
 - **Scripted runs from saves** fill what one playthrough misses: each shop, PSI, status effect, vehicle, losing a
   battle, the optional Zoo, each party leader.
 - **A checklist** of places, enemies, PSI, items and scenes, made on this PC from the player's ROM, marks what has been
@@ -72,6 +82,7 @@ and two error screens that never return. `tools/analyze.py` lists them in second
 | A recording stops matching after a change | It has to be replayed from a save | Split recordings at each save |
 | Both builds share graphics and sound code | They could be wrong together | Snes9x and Mesen comparison |
 | A refusal needs a toolkit change | Waiting on the toolkit | Report it to the toolkit session |
+| Compiled code runs a few clocks off | A busy frame can end a step apart | Toolkit fix; repeat with `tests/closeup.py` |
 | Real window, controllers, screens and sound | Hidden runs cannot judge these | Short checks by the owner |
 
 ## Known issues in EBBR 1.2 that stay
