@@ -22,7 +22,8 @@ Nothing is stretched, zoomed or redrawn. The middle 256 columns are the original
   With widescreen on, both edges move out by the width of the sides. The console's own limits stay: 23 objects besides the
   party, 128 sprites. What only a side shows never takes the last places.
 - **Battles and the file screen:** the background is a repeating picture and goes on repeating. Text, enemies and
-  psychic effects are 256-pixel art and stay in the middle.
+  psychic effects are 256-pixel art and stay in the middle. An attack that fills the screen, such as the strongest PK Fire,
+  therefore has straight edges there.
 - **Title, menus that fill the screen, the town map:** 256 wide, as in the original.
 
 ## It changes the game a little
