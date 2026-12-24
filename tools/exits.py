@@ -1,6 +1,6 @@
 """Prove which register widths routines return with, where the toolkit's analyzer gives up, and declare them.
 
-    python -B tools/exits.py MANIFEST [--write]
+    python -B tools/exits.py MANIFEST [--write] [--edition redux]
 
 A caller is compiled only when the widths (M, X) its callee returns with are known. The analyzer gives up in this game
 for three reasons:
@@ -11,7 +11,8 @@ for three reasons:
   * A few places jump through a pointer in memory.
 This walks every path of the whole routine across those jumps with the bytes it pushed, so a return only counts with a
 balanced stack, and pushed addresses are followed when a return pops them. A jump through memory is taken to keep the widths it was entered with; every such place is listed, and
-the routines that could break that are reported, because the generated code does not check it while running.
+the routines that could break that are reported, because the generated code does not check it while running. Where this
+walk gets stuck but the analyzer has a proof of its own, the analyzer's is used.
 """
 import json
 import re
@@ -19,16 +20,20 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from edition import NAME, RECOMP, ROM as ROM_FILE, ROOT, offset
+
 sys.path.insert(0, str(ROOT / "snesrecomp" / "recompiler"))
 import snes65816 as cpu  # noqa: E402
 
-ROM = (ROOT / "EarthBound Beginnings (USA).sfc").read_bytes()
+ROM = ROM_FILE.read_bytes()
 BEGIN, END = "# >>> BEGIN proven exits (tools/exits.py)", "# <<< END proven exits"
 PUSH = {"PHB": 1, "PHK": 1, "PHP": 1, "PHD": 2, "PEA": 2, "PEI": 2, "PER": 2}
 PULL = {"PLB": 1, "PLP": 1, "PLD": 2}
 # $C0:8F68 restores the stack, D, P and return address that $C0:8F42 saved: it goes back there, never to its caller.
 NO_RETURN = {0xC08F68}
+# Redux unpacks graphics with a block move it writes into the registers of DMA channel 7 ($C4:FD56), followed by a jump
+# back to $C4:1AF4. That code in $00:4375 changes no widths.
+VIA_REGISTERS = {0x004375: 0xC41AF4} if NAME == "redux" else {}
 BRANCH = {"BPL", "BMI", "BVC", "BVS", "BCC", "BCS", "BNE", "BEQ"}
 
 
@@ -36,18 +41,23 @@ class Unknown(Exception):
     pass
 
 
+def at(pc):
+    return offset(pc, len(ROM))
+
+
 def insn(pc, m, x):
     bank, a = pc >> 16, pc & 0xFFFF
-    if bank in (0x7E, 0x7F) or not (bank >= 0xC0 or a >= 0x8000):
+    if bank in (0x7E, 0x7F) or not (bank & 0x40 or a >= 0x8000) or at(pc) >= len(ROM):
         raise Unknown(f"leaves the ROM at {pc:06X}")
-    i = cpu.decode_insn(ROM, pc & 0x3FFFFF, a, bank, m=m, x=x)
+    i = cpu.decode_insn(ROM, at(pc), a, bank, m=m, x=x)
     if i is None:
         raise Unknown(f"no instruction at {pc:06X}")
-    return i, ROM[pc & 0x3FFFFF]
+    return i, ROM[at(pc)]
 
 
 class Prover:
-    def __init__(self):
+    def __init__(self, analyzer):
+        self.analyzer, self.lent = analyzer, set()
         self.memo, self.dynamic = {}, defaultdict(set)
         self.changed = False
 
@@ -71,8 +81,12 @@ class Prover:
                 try:
                     got = self.walk(k)
                 except Unknown as why:
-                    self.memo[k], self.changed = str(why), True
-                    continue
+                    proof = self.analyzer.get(f"{k[0]:06X}:M{k[1]}X{k[2]}")
+                    if not proof:
+                        self.memo[k], self.changed = str(why), True
+                        continue
+                    self.lent.add(k)
+                    got = {(proof["m"], proof["x"])}
                 if got != self.memo[k]:
                     self.memo[k], self.changed = got, True
             if not self.changed:
@@ -119,17 +133,17 @@ class Prover:
             if op in (0x60, 0x6B):
                 back(op, stack)
             elif i.mnem in BRANCH:
-                rel = ROM[(pc & 0x3FFFFF) + 1]
+                rel = ROM[at(pc) + 1]
                 go(nxt)
                 go(bank << 16 | (pc + 2 + (rel ^ 0x80) - 0x80) & 0xFFFF)
             elif op == 0x80:
-                go(bank << 16 | (pc + 2 + (ROM[(pc & 0x3FFFFF) + 1] ^ 0x80) - 0x80) & 0xFFFF)
+                go(bank << 16 | (pc + 2 + (ROM[at(pc) + 1] ^ 0x80) - 0x80) & 0xFFFF)
             elif op == 0x82:
-                go(bank << 16 | (pc + 3 + int.from_bytes(ROM[(pc & 0x3FFFFF) + 1:(pc & 0x3FFFFF) + 3], "little")) & 0xFFFF)
+                go(bank << 16 | (pc + 3 + int.from_bytes(ROM[at(pc) + 1:at(pc) + 3], "little")) & 0xFFFF)
             elif op == 0x4C:
                 go(bank << 16 | arg & 0xFFFF)
             elif op == 0x5C:
-                go(arg)
+                go(VIA_REGISTERS.get(arg, arg))
             elif op in (0x20, 0x22):
                 got = self.exits((arg if op == 0x22 else bank << 16 | arg & 0xFFFF, m, x))
                 if isinstance(got, str):
@@ -154,7 +168,7 @@ class Prover:
                 elif i.mnem == "PHK":
                     data = (bank,)
                 elif i.mnem in ("PEA", "PER"):
-                    raw = int.from_bytes(ROM[(pc & 0x3FFFFF) + 1:(pc & 0x3FFFFF) + 3], "little")
+                    raw = int.from_bytes(ROM[at(pc) + 1:at(pc) + 3], "little")
                     raw = raw if i.mnem == "PEA" else (pc + 3 + raw) & 0xFFFF
                     data = (raw >> 8, raw & 0xFF)
                 if len(stack) > 200:
@@ -197,7 +211,7 @@ def main():
                     t = d["target"]
                     if man["exit_mode_sets"].get(f"{t['pc24']:06X}:M{t['m']}X{t['x']}") == []:
                         wanted.add((t["pc24"], t["m"], t["x"]))
-    p = Prover()
+    p = Prover(man["exit_modes"])
     p.solve(sorted(wanted))
     new, no, two = {}, {}, {}
     for k in sorted(wanted):
@@ -207,6 +221,7 @@ def main():
     same = sum(1 for k, v in p.memo.items() if (e := man["exit_modes"].get(f"{k[0]:06X}:M{k[1]}X{k[2]}")) and v == {(e["m"], e["x"])})
     differ = [(name(k), v, e) for k, v in p.memo.items() if (e := man["exit_modes"].get(f"{k[0]:06X}:M{k[1]}X{k[2]}")) and v != {(e["m"], e["x"])}]
     print(f"{len(new)} proven, {len(two)} with two widths, {len(no)} not; {same} agree with the analyzer's own proofs, {len(differ)} differ")
+    print("only the analyzer could follow:", [name(k) for k in sorted(p.lent)])
     for d in differ[:20]:
         print("  differs:", *d)
     for k, v in two.items():
@@ -220,7 +235,7 @@ def main():
         for (pc, m, x), v in new.items():
             em, ex = next(iter(v))
             rows[pc >> 16].add(f"exit_mx_variant {pc:06x} {m} {x} {em} {ex}")
-        for path in sorted((ROOT / "recomp").glob("bank*.cfg")):
+        for path in sorted(RECOMP.glob("bank*.cfg")):
             bank, text = int(path.stem[4:], 16), path.read_text(encoding="utf-8")
             old = re.search(re.escape(BEGIN) + "\n(.*?)" + re.escape(END), text, re.S)
             keep = rows.pop(bank, set()) | set(old[1].splitlines() if old else ())

@@ -1,8 +1,10 @@
 /* EarthBound Beginnings remake (EBBR) 1.2, unofficial native port: names the game to the shared desktop host.
  * The host (snesrecomp/runner/src/desktop) owns the window, sound, controllers, save states and crash reports. */
 #include "host_main.h"
+#include "config.h"
 #include "game_rtl.h"
 #include "port.h"
+#include "widescreen.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #define SDL_MAIN_HANDLED 1
@@ -13,9 +15,26 @@
 #define SNES_GAME_VERSION "dev"
 #endif
 
+/* Both editions can stand in one folder: each has its own saves, and Redux its own rom-redux.cfg (redux_paths.c). */
+#ifdef EBBR_REDUX
+#define EDITION_NAME "EarthBound Beginnings Redux"
+#define EDITION_SAVES "saves-redux/save.srm"
+#else
+#define EDITION_NAME "EarthBound Beginnings remake (EBBR) 1.2"
+#define EDITION_SAVES "saves/save.srm"
+#endif
+
+static void OnMachineReady(void)
+{
+    PortOnMachineReady();
+#ifdef EBBR_PLAYTEST
+    EbbrPlaytestStart();
+#endif
+}
+
 static const SnesDesktopHostGame kGameHost = {
-    .display_name        = "EarthBound Beginnings remake (EBBR) 1.2",
-    .window_title        = "EarthBound Beginnings remake (EBBR) 1.2 - unofficial port",
+    .display_name        = EDITION_NAME,
+    .window_title        = EDITION_NAME " - unofficial port",
     .region              = SNESRECOMP_ROM_REGION,
     .rom_file            = SNESRECOMP_ROM_FILE,
     .expected_sha256_hex = SNESRECOMP_ROM_EXPECTED_SHA256,
@@ -24,11 +43,17 @@ static const SnesDesktopHostGame kGameHost = {
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
     .num_players         = 1,
-    .sram_path           = "saves/save.srm",
+    .sram_path           = EDITION_SAVES,
     .default_config_ini  = kPortDefaultConfig,
     .after_config        = PortAfterConfig,
+    .on_machine_ready    = OnMachineReady,
+    .settings_menu       = 1,
+    .rewind_settings     = 1,
+    .shader_supported    = 1,
+    .native_widescreen   = 1,
+    .widescreen_mod      = WideMod,
+    .prepare_frame       = WidePrepareFrame,
 #ifdef EBBR_PLAYTEST
-    .on_machine_ready    = EbbrPlaytestStart,
     .before_run_frame    = EbbrPlaytestBeforeFrame,
     .handle_event        = EbbrPlaytestEvent,
 #endif
@@ -37,5 +62,8 @@ static const SnesDesktopHostGame kGameHost = {
 #undef main
 int main(int argc, char **argv)
 {
+    static SnesConfigBinding bindings[kWideBindingCount];
+    WideBindings(bindings);
+    ConfigSetBindings(bindings, kWideBindingCount);
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 }

@@ -1,6 +1,6 @@
 """Run the native and the interpreter-only build on the same input, hidden, and compare them.
 
-    python tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500 --every 500
+    python tools/compare_builds.py tests/inputs/first-battle.txt --frames 21500 --every 500 [--edition redux]
 
 Both builds run at the same time, unpaced, with no window, sound or controller, each in its own new folder under
 runs/. Every --every frames each one dumps its memory and picture. Exit code 0: the same game state everywhere.
@@ -13,13 +13,14 @@ palettes, sprites and picture must match in all three, the work RAM in at least 
 import argparse, csv, os, re, shutil, subprocess, sys, time, zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from edition import REFERENCE, ROM, ROOT, SUFFIX, TARGET  # noqa: E402
+
 BUILDS = {"native": {}, "reference": {"SNESRECOMP_PROGRAM_FALLBACK": "interpreter"}}
 # native: this repository, built by tools/build.sh. reference: the toolkit's build_rom.sh --interpreted in work/reference
 # EBBR_BUILD=work/build-release checks the release build instead.
-EXES = {"native": os.environ.get("EBBR_BUILD", "work/build") + "/EarthBoundBeginningsSNESRecomp",
-        "reference": "work/reference/projects/EbbrSNESRecomp/build/EbbrSNESRecomp"}
-ROM = ROOT / "EarthBound Beginnings (USA).sfc"
+EXES = {"native": os.environ.get("EBBR_BUILD", f"work/build{SUFFIX}") + "/" + TARGET, "reference": REFERENCE}
+SAVES = {"native": f"saves{SUFFIX}", "reference": "saves"}
 PARTS = ("wram.bin", "vram.bin", "sram.bin", "cgram.bin", "oam.bin", "fb.bgrx")
 HIDDEN = {"SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy", "SDL_XINPUT_ENABLED": "0"} | {
     f"SDL_JOYSTICK_{k}": "0" for k in ("HIDAPI", "RAWINPUT", "DIRECTINPUT", "WGI", "GAMEINPUT")}
@@ -32,8 +33,8 @@ def start(name, out, inputs, frames, every, srm=None, state=None, shift=0):
     (folder / "dumps").mkdir(parents=True)
     (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n")
     if srm:
-        (folder / "saves").mkdir()
-        shutil.copyfile(srm, folder / "saves" / "save.srm")
+        (folder / SAVES[name]).mkdir()
+        shutil.copyfile(srm, folder / SAVES[name] / "save.srm")
     marks = list(range(every - shift % every, frames - 2, every))
     script, last = [], 0
     for m in marks:

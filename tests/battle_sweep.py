@@ -3,7 +3,7 @@
     python -B tests/battle_sweep.py 5 40 120        these groups
     python -B tests/battle_sweep.py --spread 24     24 groups spread over all of them
 
-It plays tests/inputs/first-battle.txt to just before the first battle, saves there, and from that state swaps the enemies
+--edition redux fights in Redux. It plays tests/inputs/first-battle.txt to just before the first battle, saves there, and from that state swaps the enemies
 as the battle starts. The buttons are a plain A mash, so fights are won or lost as they come. With --capture the
 native build also records which code was still interpreted (tools/entries.py reads that).
 """
@@ -17,19 +17,20 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 from compare_builds import BUILDS, EXES, HIDDEN, LOW_PRIORITY, ROM, check  # noqa: E402
+from edition import INPUTS, NAME, ROOT, SUFFIX, offset  # noqa: E402
 
 GROUPS, LAST = 0x10C60D, 483                     # pointers to the enemy lists, 8 bytes a group
 GROUP, COUNT = 0x4A8C, 0x9F8A                    # the enemy ids follow the count
 FIGHTERS = 0x9FAC + 8 * 78                       # the first enemy in the fight; its id comes first
-BEFORE = 12400                                   # frame of the state; the battle starts between 12,500 and 13,000
-OUT = ROOT / "runs" / f"battles-{time.strftime('%Y%m%d-%H%M%S')}"
+BEFORE = {"ebbr": 12400, "redux": 15450}[NAME]    # frame of the state; the battle starts within the next 600
+OUT = ROOT / "runs" / f"battles{SUFFIX}-{time.strftime('%Y%m%d-%H%M%S')}"
 
 
 def enemies(rom, group):
-    at = int.from_bytes(rom[GROUPS + group * 8:][:3], "little") & 0x3FFFFF
+    at = int.from_bytes(rom[GROUPS + group * 8:][:3], "little")
+    at = offset(at, len(rom))
     ids = []
     while rom[at] != 0xFF and len(ids) < 16:
         ids += [int.from_bytes(rom[at + 1:at + 3], "little")] * rom[at]
@@ -69,9 +70,9 @@ def main():
     lists = list(lists.values())
     groups = a.groups or [lists[(a.offset + i * len(lists) // a.spread) % len(lists)] for i in range(a.spread)]
     print(f"{len(groups)} of {len(lists)} different groups")
-    first = (ROOT / "tests/inputs/first-battle.txt").read_text().splitlines()
+    first = INPUTS.read_text().splitlines()
     assert play("native", OUT / "start", [f"wait {BEFORE}", "savestate 9", "wait 30", "quit"], first, BEFORE + 100).wait(timeout=120) == 0
-    state = OUT / "start/saves/save9.sav"
+    state = OUT / f"start/saves{SUFFIX}/save9.sav"
     before = [f"{int(r.split()[0]) - BEFORE} {r.split()[1]}" for r in first if r[:1].isdigit() and BEFORE < int(r.split()[0]) < BEFORE + 700]
     mash = [f"{f + k} {b}" for f in range(710, a.frames, 16) for k, b in ((0, "A"), (5, "-"))]
     waiting, running, bad = list(groups), {}, []

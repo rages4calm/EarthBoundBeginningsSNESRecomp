@@ -1,52 +1,72 @@
+using System.Globalization;
 using Companion.Launcher.Core;
 
 /// <summary>
-/// The one game this port plays: EarthBound (USA) patched with EBBR 1.2. The numbers mirror rom_identity.txt. Only the
-/// player's own file is read; nothing is copied, changed or stored.
+/// Says which game a file is, and what to do when it is not the one the chosen edition plays. Only the player's own file
+/// is read; nothing is copied, changed or stored.
 /// </summary>
 public static class RomCheck
 {
-    public const string Sha256 = "e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c";
     public const string UnpatchedSha256 = "a8fe2226728002786d68c27ddddf0b90a894db52e4dfe268fdf72a68cae5f02e";
-    public const long Size = 4194304;
-    private const string HowTo = "EBBR's site can patch your own EarthBound (USA) ROM in the browser; then choose the file it gives you.";
+    public const long UnpatchedSize = 3145728;
 
-    public enum Kind { Missing, Ebbr12, Unpatched, Other, Unreadable }
-    public sealed record Result(Kind Kind, string Message);
+    public enum Kind { Missing, Ready, OtherEdition, Unpatched, Patch, Other, Unreadable }
+    /// <param name="Summary">Which file this is and what to choose. The Play page has room for two lines, so at most 115 characters.</param>
+    /// <param name="Detail">How to get the right one, for the Game page.</param>
+    public sealed record Result(Kind Kind, string Summary, string Detail);
+
+    private enum What { Edition, Unpatched, Unknown, WrongSize }
+    private sealed record Found(What What, Edition? Edition, bool Header, long Length);
 
     private static readonly object Gate = new();
-    private static (string Key, Result Value)? cache;
+    private static readonly Dictionary<string, Found> Known = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Checks a file. The answer is remembered until the file's path, size or time changes.</summary>
-    public static Result Check(string path)
+    public static Result Check(string path, Edition edition)
     {
-        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path) || !File.Exists(path))
-            return new(Kind.Missing, "Choose your patched game file (EBBR 1.2) to begin. " + HowTo);
-        try
-        {
-            var info = new FileInfo(path);
-            var key = info.FullName + "|" + info.Length + "|" + info.LastWriteTimeUtc.Ticks;
-            lock (Gate) if (cache is { } hit && hit.Key == key) return hit.Value;
-            var result = Judge(path, info);
-            lock (Gate) cache = (key, result);
-            return result;
-        }
+        var choose = $"Choose your own EarthBound (USA) with the {edition.Name} patch applied.";
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path) || !File.Exists(path)) return new(Kind.Missing, choose, edition.HowTo);
+        if (Path.GetExtension(path).ToLowerInvariant() is ".bps" or ".ips")
+            return new(Kind.Patch, "This is a patch, not the patched game. " + choose, edition.HowTo);
+        Found found;
+        try { found = Identify(path); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            return new(Kind.Unreadable, "Cannot read this file: " + error.Message);
+            return new(Kind.Unreadable, "This file cannot be read. " + choose, error.Message);
         }
+        return found switch
+        {
+            { What: What.Edition } when found.Edition == edition => new(Kind.Ready, $"{edition.Name} verified. Ready to play.",
+                found.Header ? "The file has an extra 512-byte header, which the game skips." : ""),
+            { What: What.Edition } => new(Kind.OtherEdition, $"This file is {found.Edition!.Name}, not {edition.Name}. Choose the {edition.Name} file, or pick {found.Edition.Name} at the top right.", edition.HowTo),
+            { What: What.Unpatched, Header: true } => new(Kind.Unpatched, "This is EarthBound (USA) with no patch, and with an extra 512-byte header.",
+                "The patch needs a copy without the header, so remove that first. " + edition.HowTo),
+            { What: What.Unpatched } => new(Kind.Unpatched, $"This is EarthBound (USA) with no patch. Choose the copy with the {edition.Name} patch applied.", edition.HowTo),
+            { What: What.WrongSize } => new(Kind.Other, $"This is not {edition.Name}. {choose}",
+                $"The right file is {Number(edition.Size)} bytes and this one is {Number(found.Length)}. {edition.HowTo}"),
+            _ => new(Kind.Other, $"This is not {edition.Name}. {choose}", "It may be another version, another region's ROM, or a ROM with a different patch."
+                + (found.Header ? " It also has an extra 512-byte header." : "") + $" {edition.HowTo}"),
+        };
     }
 
-    private static Result Judge(string path, FileInfo info)
+    /// <summary>The answer is remembered until the file's path, size or time changes.</summary>
+    private static Found Identify(string path)
     {
-        if (info.Extension.Equals(".bps", StringComparison.OrdinalIgnoreCase))
-            return new(Kind.Other, "This is the patch, not the patched game. " + HowTo);
-        if (info.Length is not (Size or Size + 512 or 3145728 or 3145728 + 512))
-            return new(Kind.Other, "This is not the EarthBound Beginnings remake 1.2: that file is 4,194,304 bytes and this one is " + info.Length.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + ".");
-        // A 512-byte copier header is skipped, as the game does.
-        var sha = RomIdentity.Compute(path, CopierHeaderRule.Snes512).Sha256;
-        if (sha == Sha256) return new(Kind.Ebbr12, "EBBR 1.2 verified. Ready to play.");
-        if (sha == UnpatchedSha256) return new(Kind.Unpatched, "This is EarthBound (USA) without the EBBR patch. " + HowTo);
-        return new(Kind.Other, "This is not EBBR 1.2. It may be another version of the remake, another region's ROM, or a ROM with a different patch. This port plays version 1.2 only.");
+        var info = new FileInfo(path);
+        var key = info.FullName + "|" + info.Length + "|" + info.LastWriteTimeUtc.Ticks;
+        lock (Gate) if (Known.TryGetValue(key, out var hit)) return hit;
+        var header = info.Length % 0x2000 == 512;
+        var size = info.Length - (header ? 512 : 0);
+        Found found;
+        if (size != UnpatchedSize && Edition.All.All(edition => edition.Size != size)) found = new(What.WrongSize, null, header, info.Length);
+        else
+        {
+            var sha = RomIdentity.Compute(path, CopierHeaderRule.Snes512).Sha256;   // without the header, as the game does
+            var edition = Edition.All.FirstOrDefault(edition => edition.Sha256 == sha);
+            found = new(edition is not null ? What.Edition : sha == UnpatchedSha256 ? What.Unpatched : What.Unknown, edition, header, info.Length);
+        }
+        lock (Gate) Known[key] = found;
+        return found;
     }
+
+    private static string Number(long value) => value.ToString("N0", CultureInfo.InvariantCulture);
 }

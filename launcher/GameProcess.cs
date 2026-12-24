@@ -3,24 +3,24 @@ using System.Runtime.InteropServices;
 using System.Text;
 
 /// <summary>
-/// Whether this copy of the game is running. The game rewrites config.ini itself, so the launcher
+/// Whether either edition in this folder is running. They share config.ini, and a game rewrites it itself, so the launcher
 /// does not write it while it plays. Each candidate's image path is read with the least access Windows offers;
 /// a process that cannot be opened at all counts as running, to stay safe.
 /// </summary>
 public static class GameProcess
 {
-    public const string ExeName = "EarthBoundBeginningsSNESRecomp.exe";
-
     [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern bool QueryFullProcessImageNameW(IntPtr process, int flags, StringBuilder name, ref int size);
     [DllImport("kernel32.dll")] private static extern bool GetExitCodeProcess(IntPtr process, out uint code);
     [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
 
-    public static bool IsRunning(string gameFolder)
+    public static bool IsRunning(string gameFolder) => Edition.All.Any(edition => IsRunning(gameFolder, edition.ExeName));
+
+    private static bool IsRunning(string gameFolder, string exeName)
     {
         if (!OperatingSystem.IsWindows() || string.IsNullOrEmpty(gameFolder)) return false;
-        var expected = Path.GetFullPath(Path.Combine(gameFolder, ExeName));
-        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(ExeName)))
+        var expected = Path.GetFullPath(Path.Combine(gameFolder, exeName));
+        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exeName)))
             using (process)
             {
                 var handle = OpenProcess(0x1000, false, process.Id);   // PROCESS_QUERY_LIMITED_INFORMATION

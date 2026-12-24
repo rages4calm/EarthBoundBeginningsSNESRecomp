@@ -3,6 +3,22 @@ project(EarthBoundBeginningsSNESRecomp C CXX)
 
 set(CMAKE_C_STANDARD 11)
 
+# Which game this build tree is for: EBBR 1.2, or ShadowOne333's Redux of it. Each is its own program.
+set(EBBR_EDITION "ebbr" CACHE STRING "ebbr or redux")
+if(EBBR_EDITION STREQUAL "ebbr")
+    set(GAME EarthBoundBeginningsSNESRecomp)
+    set(GAME_SUFFIX "")
+    set(GAME_IDENTITY rom_identity.txt)
+    set(GAME_TITLE "EarthBound Beginnings remake (EBBR)")
+elseif(EBBR_EDITION STREQUAL "redux")
+    set(GAME EarthBoundBeginningsReduxSNESRecomp)
+    set(GAME_SUFFIX "-redux")
+    set(GAME_IDENTITY rom_identity_redux.txt)
+    set(GAME_TITLE "EarthBound Beginnings Redux")
+else()
+    message(FATAL_ERROR "EBBR_EDITION is ebbr or redux, not ${EBBR_EDITION}")
+endif()
+
 # Release pin for lobby matching. Release builds stamp the VERSION file so two
 # peers can prove they are the same build; everything else stamps "dev".
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" _GAME_VER_RAW)
@@ -36,7 +52,7 @@ set(SNESRECOMP_ENABLE_MODS ON CACHE BOOL
     "Mod package loader + trusted plugins (required for every title)" FORCE)
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
-add_executable(EarthBoundBeginningsSNESRecomp
+add_executable(${GAME}
     ${SNESRECOMP_RUNNER_SOURCES}
     src/main.c
     src/host_contract.c
@@ -44,6 +60,16 @@ add_executable(EarthBoundBeginningsSNESRecomp
     src/port.c
     src/gen_stubs.c
 )
+file(GLOB WIDESCREEN_SOURCES CONFIGURE_DEPENDS src/widescreen*.c)
+target_sources(${GAME} PRIVATE ${WIDESCREEN_SOURCES})
+
+if(EBBR_EDITION STREQUAL "redux")
+    target_compile_definitions(${GAME} PRIVATE EBBR_REDUX=1)
+    # Its own rom-redux.cfg instead of rom.cfg (src/redux_paths.c).
+    target_sources(${GAME} PRIVATE src/redux_paths.c)
+    set_source_files_properties(${SNESRECOMP_RUNNER_ROOT}/src/launcher_cache.c PROPERTIES
+        COMPILE_DEFINITIONS snesrecomp_exe_dir_path=ReduxFilePath)
+endif()
 
 # The program's icon, the same as the launcher's.
 if(WIN32)
@@ -51,13 +77,13 @@ if(WIN32)
     file(WRITE "${CMAKE_BINARY_DIR}/icon.rc.in" "1 ICON \"${CMAKE_SOURCE_DIR}/assets/icon.ico\"\n")
     configure_file("${CMAKE_BINARY_DIR}/icon.rc.in" "${CMAKE_BINARY_DIR}/icon.rc" COPYONLY)
     set_source_files_properties("${CMAKE_BINARY_DIR}/icon.rc" PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURCE_DIR}/assets/icon.ico")
-    target_sources(EarthBoundBeginningsSNESRecomp PRIVATE "${CMAKE_BINARY_DIR}/icon.rc")
+    target_sources(${GAME} PRIVATE "${CMAKE_BINARY_DIR}/icon.rc")
 endif()
 
 # The owner's marking keys and play recorder (src/playtest.c). Local builds only: never set this for a release.
 option(EBBR_PLAYTEST "Local builds: marking keys and play recorder" OFF)
 if(EBBR_PLAYTEST)
-    target_sources(EarthBoundBeginningsSNESRecomp PRIVATE src/playtest.c)
+    target_sources(${GAME} PRIVATE src/playtest.c)
     set_source_files_properties(src/playtest.c src/main.c src/game_rtl.c PROPERTIES COMPILE_DEFINITIONS EBBR_PLAYTEST)
 endif()
 
@@ -65,7 +91,7 @@ endif()
 # turns it into snesrecomp_rom_identity.h (SNESRECOMP_ROM_EXPECTED_SHA256 and
 # friends) for src/main.c, and tools/regen.sh, scripts/package_release.sh and
 # the release workflow read the same file. A revision bump is one edit there.
-snesrecomp_rom_identity(EarthBoundBeginningsSNESRecomp ${CMAKE_SOURCE_DIR}/rom_identity.txt)
+snesrecomp_rom_identity(${GAME} ${CMAKE_SOURCE_DIR}/${GAME_IDENTITY})
 
 # Generated recompiler output. Not committed: it is derived from a copyrighted
 # ROM, so every developer regenerates it locally from their own copy -- and a
@@ -75,7 +101,7 @@ snesrecomp_rom_identity(EarthBoundBeginningsSNESRecomp ${CMAKE_SOURCE_DIR}/rom_i
 # That is what release zips contain; the player's machine produces the
 # playable binary from their own ROM. Without the option an empty src/gen/ is
 # still a hard error (the framework owns the message).
-snesrecomp_target_generated_code(EarthBoundBeginningsSNESRecomp ${CMAKE_SOURCE_DIR}/src/gen)
+snesrecomp_target_generated_code(${GAME} ${CMAKE_SOURCE_DIR}/src/gen${GAME_SUFFIX})
 
 # The mod catalog. This names WHERE the packages are; the framework owns the
 # layout they are staged into beside the executable, and stages them on every
@@ -86,24 +112,24 @@ snesrecomp_target_generated_code(EarthBoundBeginningsSNESRecomp ${CMAKE_SOURCE_D
 # snesrecomp/docs/MOD_PACKAGES.md.
 #
 # The framework insists on a catalog. This one stays empty, and src/main.c gives no game_id, so mods are off.
-snesrecomp_target_mod_catalog(EarthBoundBeginningsSNESRecomp ${CMAKE_SOURCE_DIR}/mods/preloaded)
+snesrecomp_target_mod_catalog(${GAME} ${CMAKE_SOURCE_DIR}/mods/preloaded)
 # Any other directory the game reads exe-relative (a translations/ table, ...)
 # is staged with snesrecomp_target_stage_dir, never with a separate ALL target.
 
-target_include_directories(EarthBoundBeginningsSNESRecomp PRIVATE
+target_include_directories(${GAME} PRIVATE
     ${SNESRECOMP_RUNNER_INCLUDE_DIRS}
     # common_rtl.c includes "config.h": the desktop key-map / Config contract
     # the framework host supplies (snesrecomp_target_desktop_host below).
     ${SNESRECOMP_ROOT}/runner/src/desktop
     ${CMAKE_SOURCE_DIR}/src
-    ${CMAKE_SOURCE_DIR}/recomp
+    ${CMAKE_SOURCE_DIR}/recomp${GAME_SUFFIX}
 )
-target_link_libraries(EarthBoundBeginningsSNESRecomp PRIVATE ${SNESRECOMP_RUNNER_LIBRARIES})
-target_compile_definitions(EarthBoundBeginningsSNESRecomp PRIVATE
+target_link_libraries(${GAME} PRIVATE ${SNESRECOMP_RUNNER_LIBRARIES})
+target_compile_definitions(${GAME} PRIVATE
     SNES_GAME_VERSION="${SNESRECOMP_BUILD_VERSION}"
-    SNES_GAME_TITLE="EarthBound Beginnings remake (EBBR)"
+    SNES_GAME_TITLE="${GAME_TITLE}"
 )
-snesrecomp_target_sdl(EarthBoundBeginningsSNESRecomp)
+snesrecomp_target_sdl(${GAME})
 
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and
@@ -111,11 +137,14 @@ snesrecomp_target_sdl(EarthBoundBeginningsSNESRecomp)
 # report. src/main.c is the shim that names this title and supplies its
 # hooks; the host is the framework's and improves on a submodule pull.
 # Add TIER2 once this port reads the interpreter-gap manifest after each run.
-snesrecomp_target_desktop_host(EarthBoundBeginningsSNESRecomp)
+snesrecomp_target_desktop_host(${GAME})
+snesrecomp_target_shader_presets(${GAME})
 # rom.cfg (the ROM the wizard set this project up from; git-ignored) is
 # staged beside the executable when none is there yet, so the first launch
 # opens on that dump rather than asking for one.
-snesrecomp_target_rom_cache(EarthBoundBeginningsSNESRecomp)
+if(EBBR_EDITION STREQUAL "ebbr")
+    snesrecomp_target_rom_cache(${GAME})
+endif()
 
 # No pre-boot launcher in the game itself: the Companion Launcher starts it. Never add recomp-ui.
 

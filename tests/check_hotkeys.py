@@ -49,6 +49,8 @@ def main():
     # pressed in tests/check_playtest_copy.py.
     d, log = run("menu", ["wait 300", "key F7 3"], limit=8)
     checks.append(("save-state browser OPEN" in log, "F7 opens the save-state menu"))
+    d, log = run("settings", ["wait 300", "key Escape 3"], limit=8)
+    checks.append(("settings menu OPEN" in log, "Esc opens the settings"))
     d, log = run("window", ["wait 200", "key Keypad_- 3", "wait 10", "key Keypad_- 3", "wait 10", "key Keypad_+ 3", "wait 10", "key ctrl+Down 3", "wait 10", "quit"])
     checks.append((setting(d, "Volume") == "95", f"keypad - twice and + once: volume {setting(d, 'Volume')}"))
     sizes = re.findall(r"window=(\d+x\d+)", log)
@@ -58,12 +60,12 @@ def main():
     d, log = run("reset", ["wait 900", "dump before", "key ctrl+r 3", "wait 30", "dump after", "quit"], {"SNESRECOMP_DUMP_DIR": str(OUT)})
     used = [sum(b != 0 for b in (OUT / f"{n}.wram.bin").read_bytes()) for n in ("before", "after")]
     checks.append(("eset" in log or used[0] != used[1], f"Ctrl+R resets (memory in use {used})"))
-    for key, wanted in (("Pause", "Shift+P"), ("Reset", "Ctrl+R"), ("SaveStateMenu", "F7"), ("Rewind", "(unbound"), ("SettingsMenu", "(unbound")):
+    for key, wanted in (("Pause", "Shift+P"), ("Reset", "Ctrl+R"), ("SaveStateMenu", "F7"), ("Rewind", "F8"), ("SettingsMenu", "Escape")):
         checks.append((f"[keymap] {key} = {wanted}" in log, f"{key}: {wanted.strip('(')}"))
     d, log = run("pad", ["wait 1500", "quit"], {"SNESRECOMP_OVERLAY_SELFTEST_PAD": "300"})
     said = [x for x in log.splitlines() if "selftest_pad" in x]
     # The toolkit's test goes on to rewind and reports that it never opened: right, rewind is switched off here.
-    checks.append(("save-state browser OPEN" in log and "rewind never opened" in log, "Select + R on a controller opens the menu, and rewind stays off"))
+    checks.append(("save-state browser OPEN" in log and "rewind never opened" in log, "Select + R on a controller opens the menu, and rewind stays shut while it is off"))
     for ok, what in checks:
         print("PASS " if ok else "FAIL ", what)
     print("\n".join(said[:14]))

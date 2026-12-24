@@ -1,6 +1,6 @@
-"""Make the download for players from work/build-release: dist/earthbound-beginnings-<VERSION>-windows-x64.zip. Local only.
+"""Make the download for players from work/build-release and work/build-redux-release: dist/earthbound-beginnings-<VERSION>-windows-x64.zip. Local only.
 
-    tools/build.sh --no-regen --release && python -B tools/package_release.py
+    tools/build.sh --no-regen --release && tools/build.sh --edition redux --no-regen --release && python -B tools/package_release.py
 
 Only the files named here go in. tests/check_release.py then refuses the zip if anything is missing or does not belong.
 Nothing is uploaded: publishing needs the owner's yes first (docs/RELEASE.md).
@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = (ROOT / "VERSION").read_text().strip()
 NAME = f"earthbound-beginnings-{VERSION}-windows-x64"
-GAME, LAUNCHER = "EarthBoundBeginningsSNESRecomp.exe", "EarthBound Beginnings Launcher.exe"
+LAUNCHER = "EarthBound Beginnings Launcher.exe"
+GAMES = {"EarthBoundBeginningsSNESRecomp.exe": "build-release", "EarthBoundBeginningsReduxSNESRecomp.exe": "build-redux-release"}
 KIT = ROOT.parent / "CompanionLauncher"
 
 
@@ -54,7 +55,9 @@ def main():
     stage = ROOT / "dist" / NAME
     shutil.rmtree(stage, ignore_errors=True)
     (stage / "licenses").mkdir(parents=True)
-    shutil.copyfile(ROOT / "work/build-release" / GAME, stage / GAME)
+    for game, build in GAMES.items():
+        shutil.copyfile(ROOT / "work" / build / game, stage / game)
+    shutil.copytree(ROOT / "snesrecomp/runner/assets/shaders", stage / "assets/shaders")
     launcher(stage)
     for f in ("README.md", "LICENSE", "THIRD-PARTY.md"):
         shutil.copyfile(ROOT / f, stage / f)

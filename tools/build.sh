@@ -2,17 +2,27 @@
 # Generate the C from the ROM and build the port into work/build. Low priority, 4 jobs, and only starts once the PC has
 # 10 GB of free memory and is under 60% CPU.
 #
-#   tools/build.sh [--no-regen] [--play] [--train] [--release]
+#   tools/build.sh [--edition redux] [--no-regen] [--play] [--train] [--release] [--reference]
+#     --edition   redux: ShadowOne333's Redux instead of EBBR 1.2. Its folders end in -redux: recomp-redux, src/gen-redux,
+#                 work/build-redux. EBBR_EDITION=redux does the same
 #     --no-regen  only the port's own code changed
 #     --play      also build work/build-play, the owner's own copy with the marking keys (never for a release)
 #     --train     build work/build-train, play it through known parts of the game and save which code is busy
 #                 (work/ebbr.profdata). Needed once after each regen, before --release
 #     --release   build work/build-release instead, with full optimization, for tools/package_release.py
+#     --reference make only work/reference, the toolkit's interpreter-only build that tools/compare_builds.py compares with
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ROM="EarthBound Beginnings (USA).sfc"
-WANT=e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c
-[ "$(sha256sum "$ROM" | cut -d' ' -f1)" = "$WANT" ] || { echo "$ROM is not EBBR 1.2" >&2; exit 1; }
+prev=; for a in "$@"; do [ "$prev" = --edition ] && EBBR_EDITION=$a; prev=$a; done
+export EBBR_EDITION=${EBBR_EDITION:-ebbr}
+case $EBBR_EDITION in
+    ebbr) S= IDENTITY=rom_identity.txt ROM="EarthBound Beginnings (USA).sfc";;
+    redux) S=-redux IDENTITY=rom_identity_redux.txt ROM="EarthBound Beginnings Redux (USA).sfc";;
+    *) echo "unknown edition $EBBR_EDITION: ebbr or redux" >&2; exit 1;;
+esac
+WANT=$(sed -n 's/^expected_sha256 *= *//p' $IDENTITY)
+[ "$(sha256sum "$ROM" | cut -d' ' -f1)" = "$WANT" ] || { echo "$ROM is not the ROM $IDENTITY names" >&2; exit 1; }
+GEN=src/gen$S PROFILE=work/ebbr$S.profdata
 export CMAKE_BUILD_PARALLEL_LEVEL=4 CARGO_BUILD_JOBS=4 PYTHONDONTWRITEBYTECODE=1
 PY=python3; command -v $PY >/dev/null || PY=python
 
@@ -27,13 +37,17 @@ trap 'rmdir work/build.lock' EXIT
 if command -v powershell.exe >/dev/null; then
     until room; do echo "waiting for room"; sleep 15; done
 fi
+if [[ " $* " == *" --reference "* ]]; then
+    nice -n 10 bash snesrecomp/tools/build_rom/build_rom.sh --interpreted --rom "$ROM" --name "ebbr$S" --work "work/reference$S"
+    exit 0
+fi
 if [[ " $* " != *" --no-regen "* ]]; then
-    nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage work/native_coverage.json
+    nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage "work/native_coverage$S.json"
     # Routines whose control flow depends on run-time data stay interpreted (toolkit docs/STACK_IDIOM_PASS.md).
     for pass in 1 2 3; do
-        out=$($PY -I snesrecomp/tools/compile_list/stack_idioms.py . "$ROM" --apply); tail -2 <<<"$out"
+        out=$($PY -B tools/idioms.py); tail -2 <<<"$out"
         grep -q '^0 routine(s) set to interpreted' <<<"$out" && break
-        nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage work/native_coverage.json
+        nice -n 10 bash tools/regen.sh --rom "$ROM" --native-coverage "work/native_coverage$S.json"
     done
 fi
 LAUNCH=()
@@ -42,19 +56,19 @@ if command -v ccache >/dev/null; then
     for l in C CXX; do LAUNCH+=("-DCMAKE_${l}_COMPILER_LAUNCHER=cmake;-E;env;CCACHE_BASEDIR=$BASE;ccache"); done
 fi
 build() {
-    nice -n 10 cmake -S . -B "$1" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}" "-DEBBR_PLAYTEST=$2" "-DSNESRECOMP_BUILD_PROFILE=${3:-quick}" "-DSNESRECOMP_PGO=${4:-}"
+    nice -n 10 cmake -S . -B "$1" -G Ninja "-DEBBR_EDITION=$EBBR_EDITION" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${LAUNCH[@]}" "-DEBBR_PLAYTEST=$2" "-DSNESRECOMP_BUILD_PROFILE=${3:-quick}" "-DSNESRECOMP_PGO=${4:-}"
     nice -n 10 cmake --build "$1"
     echo "built $1"
 }
 if [[ " $* " == *" --train "* ]]; then
-    build work/build-train OFF release GENERATE
+    build work/build$S-train OFF release GENERATE
     $PY -B tools/train.py
 fi
 if [[ " $* " == *" --release "* ]]; then
-    [ -f work/ebbr.profdata ] && [ -z "$(find src/gen -name '*.c' -newer work/ebbr.profdata -print -quit)" ] ||
-        { echo "the generated C is newer than work/ebbr.profdata: run with --train too" >&2; exit 1; }
-    build work/build-release OFF release "$PWD/work/ebbr.profdata"
+    [ -f $PROFILE ] && [ -z "$(find $GEN -name '*.c' -newer $PROFILE -print -quit)" ] ||
+        { echo "the generated C is newer than $PROFILE: run with --train too" >&2; exit 1; }
+    build work/build$S-release OFF release "$PWD/$PROFILE"
 fi
 [[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit 0
-build work/build OFF
-if [[ " $* " == *" --play "* ]]; then build work/build-play ON; fi
+build work/build$S OFF
+if [[ " $* " == *" --play "* ]]; then build work/build$S-play ON; fi

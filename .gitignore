@@ -9,6 +9,7 @@
 
 # C generated from the ROM is derived from it. Never commit it.
 gen/
+gen-redux/
 .gen*/
 funcs.h
 /work/
@@ -24,6 +25,7 @@ funcs.h
 /captures/
 /runs/
 /saves/
+/saves-redux/
 /screenshots/
 
 # Build trees and packages
@@ -38,6 +40,7 @@ __pycache__/
 
 # One machine's settings
 /rom.cfg
+/rom-redux.cfg
 /config.ini
 /keybinds.ini
 /input.ini

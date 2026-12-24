@@ -1,0 +1,13 @@
+# ROM identity for ShadowOne333's Redux of EBBR 1.2 — the single source of truth for this edition.
+# Same format and same readers as rom_identity.txt.
+
+display_name    = EarthBound Beginnings Redux
+rom_file        = ebbr-redux.sfc
+expected_crc32  = b4420418
+expected_md5    = 5c32c62f47f51713a71d0bfdf7bf3bf5
+expected_sha1   = 349ebbbd0e6baaac8a4837a17c4d02ecaf00c814
+expected_sha256 = 5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9
+rom_size        = 6291456
+mapping         = exhirom
+region          = USA
+game_id         = ebbr-redux-usa

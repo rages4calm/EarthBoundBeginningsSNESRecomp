@@ -1,6 +1,6 @@
 """Make or update "EarthBound Beginnings Playtest", the owner's own copy with the marking keys on. Never for anyone else.
 
-    tools/build.sh --play && python -B tools/play_copy.py
+    tools/build.sh --play && tools/build.sh --edition redux --play && python -B tools/play_copy.py
 
 The folder is beside this repository, never in it, and a desktop shortcut of the same name opens its launcher. Saves,
 settings and marks (diagnostics/) are never touched; the last exe stays as .bak. Close the game and the launcher first.
@@ -15,9 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_builds import ROM  # noqa: E402
+from package_release import GAMES  # noqa: E402
 
 NAME = "EarthBound Beginnings Playtest"
-FROM, TO = ROOT / "work/build-play", ROOT.parent / NAME
+FROM, TO = {g: ROOT / "work" / b.replace("release", "play") / g for g, b in GAMES.items()}, ROOT.parent / NAME
 
 
 def launcher():
@@ -42,11 +43,11 @@ def shortcut():
 
 
 def main():
-    exes = [f for f in FROM.glob("EarthBoundBeginningsSNESRecomp*") if f.suffix in (".exe", "")]
-    if not exes:
-        raise SystemExit("no build: tools/build.sh --play")
+    exes = [f for f in FROM.values() if f.exists()]
+    if len(exes) != len(FROM):
+        raise SystemExit("a build is missing: tools/build.sh --play, for each edition")
     TO.mkdir(exist_ok=True)
-    for f in exes + list(FROM.glob("*.dll")):
+    for f in exes:
         to = TO / f.name
         if to.exists():
             try:
@@ -61,10 +62,13 @@ def main():
     (TO / "diagnostics/on.txt").write_text("The marking keys are on while this file is here: B mark, N note, comma copy.\n")
     if not (TO / "rom.cfg").exists():
         (TO / "rom.cfg").write_text(str(ROM))
+    if not (TO / "rom-redux.cfg").exists():
+        (TO / "rom-redux.cfg").write_text(str(ROOT / "EarthBound Beginnings Redux (USA).sfc"))
+    shutil.copytree(ROOT / "snesrecomp/runner/assets/shaders", TO / "assets/shaders", dirs_exist_ok=True)
     launcher()
     if os.name == "nt":
         shortcut()
-    print("ready:", TO / exes[0].name)
+    print("ready:", TO)
 
 
 if __name__ == "__main__":

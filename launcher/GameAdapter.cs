@@ -1,17 +1,19 @@
-using System.Text;
 using System.Text.Json;
 using Companion.Launcher.Core;
 
 /// <summary>
-/// The EBBR port on the Companion Launcher. It has only what is needed to play: choose the game file, display and sound
-/// settings, saves, and credits. No mods, music packs, languages, achievements or extras.
+/// The port on the Companion Launcher, for both editions (Edition.cs). It has only what is needed to play: the edition and
+/// its game file, picture, sound, speed and rewind settings, keys and controller buttons, saves, and credits. No mods,
+/// cheats, music packs or achievements. config.ini and keybinds.ini are shared; the ROM file, saves and backups are each
+/// edition's own.
 /// </summary>
-public sealed class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion, IGameCredits
+public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion, IGameCredits, IOptionAvailability
 {
     public const string GameId = "earthbound-beginnings-ebbr", RomId = "rom.path";
-    public static readonly ProfileDescriptor Original = new("original", "EBBR 1.2", "ebbr-1.2");
     // Our own colours: nothing here comes from EBBR's logo or art.
     private static readonly LauncherTheme Theme = new("#111A22", "#1C2934", "#F0B45A", "#F3F1EA", "#A9B5BD") { Kicker = "Unofficial PC port" };
+
+    private string remembered;
 
     public string GameFolder { get; }
     public string DisplayVersion { get; } = typeof(GameAdapter).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "";
@@ -22,18 +24,58 @@ public sealed class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion,
     public GameAdapter(string? dataRoot = null, string? gameFolder = null)
         : this((FindGameFolder(gameFolder), Path.GetFullPath(dataRoot ?? Environment.GetEnvironmentVariable("COMPANION_DATA_ROOT") ?? CompanionDataPaths.DesktopRoot()))) { }
 
-    private GameAdapter((string Folder, string Root) start) : base(Define(start.Folder), new[] { Original }, start.Root) => GameFolder = start.Folder;
+    private GameAdapter((string Folder, string Root) start) : base(Define(start.Folder), Editions(start.Root), start.Root)
+    {
+        GameFolder = start.Folder;
+        remembered = Profiles[0].Id;
+    }
 
     private static GameDefinition Define(string folder)
     {
         var options = new List<OptionDefinition>
         {
-            OptionDefinition.FilePath(RomId, "Game", "Your game file", SuggestedRom(folder), PathPicker.File("SNES games", "sfc", "smc"),
-                "Your own EarthBound (USA) ROM with the EBBR 1.2 patch applied. Never copied or changed."),
+            OptionDefinition.FilePath(RomId, "Game", "Your game file", "", PathPicker.File("SNES games", "sfc", "smc"),
+                "It is only read, never copied or changed."),
         };
-        options.AddRange(NativeConfig.Options);
-        return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, version 1.2", options, Branding: Theme);
+        options.AddRange(NativeConfig.Options(folder));
+        return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, and Redux by ShadowOne333. Pick an edition at the top right.", options, Branding: Theme)
+        {
+            SectionIntros = new Dictionary<string, string>
+            {
+                ["Game"] = "Pick the edition at the top right. Each needs its own file, and each keeps its own saves.",
+                [NativeConfig.SpeedPage] = "The keys for these are on the Hotkeys page, and a controller button for each can be set on the Controller page.",
+                [NativeConfig.KeyboardPage] = "The keys that play the game. Click one, then press the new key. Delete clears it.",
+                [NativeConfig.HotkeysPage] = "Click a key, then press the new key or combination. Delete clears it.",
+                [NativeConfig.InputPage] = "The save-state menu always opens with Select + R. For buttons of your own, see the Controller page.",
+            },
+        };
     }
+
+    // ---- the chosen edition. The kit opens on the first profile, so the last one played comes first.
+
+    private static string EditionFile(string root) => Path.Combine(root, GameId, "edition.txt");
+
+    private static IReadOnlyList<ProfileDescriptor> Editions(string root)
+    {
+        var last = "";
+        try { if (File.Exists(EditionFile(root))) last = File.ReadAllText(EditionFile(root)).Trim(); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        return Edition.All.Select(edition => edition.Profile).OrderBy(profile => profile.Id == last ? 0 : 1).ToArray();
+    }
+
+    private void Remember(ProfileDescriptor profile)
+    {
+        if (profile.Id == remembered) return;
+        remembered = profile.Id;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(EditionFile(DataRoot))!);
+            File.WriteAllText(EditionFile(DataRoot), profile.Id);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }   // it opens on the other one next time
+    }
+
+    // ---- the game folder
 
     /// <summary>The requested folder, else the launcher's own folder or one above it that holds the game.</summary>
     public static string FindGameFolder(string? requested)
@@ -44,43 +86,48 @@ public sealed class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion,
         return Path.GetFullPath(AppContext.BaseDirectory);
     }
 
-    public static bool HoldsGame(string folder) => File.Exists(Path.Combine(folder, GameProcess.ExeName));
+    /// <summary>Whether either edition is there.</summary>
+    public static bool HoldsGame(string folder) => Edition.All.Any(edition => edition.IsIn(folder));
 
-    /// <summary>The file the game was last played with (rom.cfg), if it is still there.</summary>
-    private static string SuggestedRom(string folder)
+    /// <summary>The file this edition was last played with, if it is still there and has the right size.</summary>
+    private string SuggestedRom(Edition edition)
     {
         try
         {
-            var file = Path.Combine(folder, "rom.cfg");
+            var file = Path.Combine(GameFolder, edition.RomCache);
             if (File.Exists(file) && new FileInfo(file).Length < 8192
                 && File.ReadAllLines(file).Select(line => line.Trim().Trim('"')).FirstOrDefault(line => line.Length > 0) is { } path
-                && Path.IsPathFullyQualified(path) && File.Exists(path)) return path;
+                && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
         return "";
     }
 
+    // ---- settings
+
+    /// <summary>The kit calls this for the edition in use: at the start, after each change, and when the player picks another.</summary>
     public override SettingsSnapshot ReadSettings(ProfileDescriptor profile)
     {
         var stored = base.ReadSettings(profile);
         var values = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-        values[RomId] = stored.Values.TryGetValue(RomId, out var rom) ? rom.Clone() : Definition.Options.First(option => option.Id == RomId).DefaultValue.Clone();
-        var (native, revision) = NativeConfig.Read(GameFolder);
+        values[RomId] = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? rom.Clone() : OptionValue.From(SuggestedRom(Edition.Of(profile)));
+        var (native, revision) = NativeConfig.Read(GameFolder, Definition.Options.Where(option => option.Id != RomId));
         foreach (var pair in native) values[pair.Key] = pair.Value;
+        Remember(profile);
         return new(values, stored.Revision + "|" + revision);
     }
 
+    public override IReadOnlyList<string> ValidateCustom(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values) => NativeConfig.Problems(values).ToArray();
+
     public override void ApplySettings(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values, string expectedRevision)
     {
-        var errors = OptionValidation.Validate(Definition, values).ToArray();
+        var errors = OptionValidation.Validate(Definition, values).Concat(ValidateCustom(profile, values)).ToArray();
         if (errors.Length > 0) throw new SettingsValidationException(errors);
         var current = ReadSettings(profile);
         if (current.Revision != expectedRevision) throw new SettingsConflictException();
         if (NativeConfig.Differs(current.Values, values))
         {
-            if (!HoldsGame(GameFolder)) throw new InvalidOperationException(NoGame);
-            if (GameProcess.IsRunning(GameFolder))
-                throw new InvalidOperationException("Close the game before changing its settings here. It saves its own settings when it closes, which would undo these.");
+            CheckWritable();
             NativeConfig.Write(GameFolder, current.Values, values);
         }
         if (values[RomId].GetRawText() == current.Values[RomId].GetRawText()) return;
@@ -89,13 +136,34 @@ public sealed class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion,
         Store(profile).Write(stored.Values, stored.Revision);
     }
 
-    private string NoGame => "The game program (" + GameProcess.ExeName + ") is not in this launcher's folder. Unpack the whole download again.";
+    private void CheckWritable()
+    {
+        if (!HoldsGame(GameFolder)) throw new InvalidOperationException(NoGame);
+        if (GameProcess.IsRunning(GameFolder))
+            throw new InvalidOperationException("Close the game before changing its settings here. It saves its own settings when it closes, which would undo these.");
+    }
+
+    /// <summary>Rows with nothing to do are greyed out, and the game file's row says what was chosen.</summary>
+    public OptionAvailability CheckOptions(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values)
+    {
+        var answer = NativeConfig.Availability(GameFolder, values);
+        CheckGestures(answer, values);
+        var rom = RomCheck.Check(values[RomId].GetString() ?? "", Edition.Of(profile));
+        return answer.Note(RomId, (rom.Summary + "\n" + rom.Detail).Trim());
+    }
+
+    // ---- playing
+
+    private const string NoGame = "The game is not in this launcher's folder. Unpack the whole download again.";
 
     public override Readiness CheckReady(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values)
     {
+        var edition = Edition.Of(profile);
         if (!HoldsGame(GameFolder)) return new(false, NoGame);
-        var rom = RomCheck.Check(values[RomId].GetString() ?? "");
-        return rom.Kind == RomCheck.Kind.Ebbr12 ? new(true, rom.Message) : new(false, rom.Message) { Choose = new[] { RomId } };
+        if (!edition.IsIn(GameFolder))
+            return new(false, $"The {edition.Name} program is not in this folder. Unpack the whole download again, or pick {edition.Other.Name} at the top right.");
+        var rom = RomCheck.Check(values[RomId].GetString() ?? "", edition);
+        return rom.Kind == RomCheck.Kind.Ready ? new(true, rom.Summary) : new(false, rom.Summary) { Choose = new[] { RomId } };
     }
 
     public override LaunchPlan BuildLaunchPlan(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values, bool resume)
@@ -103,10 +171,10 @@ public sealed class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion,
         if (resume) throw new NotSupportedException("This game has no resume.");
         var ready = CheckReady(profile, values);
         if (!ready.Ready) throw new InvalidOperationException(ready.Summary);
-        return new(Path.Combine(GameFolder, GameProcess.ExeName), GameFolder, new[] { "--rom", values[RomId].GetString()! });
+        return new(Path.Combine(GameFolder, Edition.Of(profile).ExeName), GameFolder, new[] { "--rom", values[RomId].GetString()! });
     }
 
-    /// <summary>The cartridge save and the save states, beside the game.</summary>
-    public IReadOnlyList<string> SaveSources(ProfileDescriptor profile) => new[] { Path.Combine(GameFolder, "saves") };
-    public string BackupDirectory(ProfileDescriptor profile) => Path.Combine(DataRoot, GameId, "save-backups");
+    /// <summary>The edition's cartridge save and save states, beside the game.</summary>
+    public IReadOnlyList<string> SaveSources(ProfileDescriptor profile) => new[] { Path.Combine(GameFolder, Edition.Of(profile).SaveFolder) };
+    public string BackupDirectory(ProfileDescriptor profile) => Path.Combine(DataRoot, GameId, Edition.Of(profile).BackupFolder);
 }

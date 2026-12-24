@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from compare_builds import HIDDEN, LOW_PRIORITY, ROM, ROOT  # noqa: E402
+from edition import INPUTS  # noqa: E402
 
 
 def one(exe, extra, frames, unpaced, folder):
@@ -26,7 +27,7 @@ def one(exe, extra, frames, unpaced, folder):
     if unpaced:
         env = os.environ | HIDDEN
         extra = ["Graphics:OutputMethod=SDL-Software"]
-    args = [str(exe), "--rom", str(ROM), "--data-dir", str(folder), "--no-launcher", "--input-script", str(ROOT / "tests/inputs/first-battle.txt"),
+    args = [str(exe), "--rom", str(ROM), "--data-dir", str(folder), "--no-launcher", "--input-script", str(INPUTS),
             "--exit-at-frame", str(frames)] + (["--unpaced"] if unpaced else [])
     if extra:
         lines = []

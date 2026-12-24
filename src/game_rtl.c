@@ -34,6 +34,7 @@
 
 #include "game_rtl.h"
 #include "playtest.h"
+#include "widescreen.h"
 
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
@@ -46,7 +47,7 @@ void GameRunOneFrame(void)
 
 void GameDrawPpuFrame(void)
 {
-    snes_beam_frame_driver_draw_ppu_frame();
+    WideDrawPpuFrame();
 #ifdef EBBR_PLAYTEST
     EbbrPlaytestAfterDraw();
 #endif
@@ -76,7 +77,11 @@ void GameSessionReset(void)
 }
 
 const RtlGameInfo kGameInfo = {
+#ifdef EBBR_REDUX
+    .title = "ebbr-redux",
+#else
     .title = "ebbr",
+#endif
     .initialize = &GameInitialize,
     .run_frame = &GameRunOneFrame,
     .draw_ppu_frame = &GameDrawPpuFrame,

@@ -1,6 +1,8 @@
-"""Run only the analyzer on the current recomp/ settings and say what stays interpreted. Quick: no C is generated.
+"""Run only the analyzer on an edition's current recomp/ settings and say what stays interpreted. Quick: no C is generated.
 
-    python -B tools/analyze.py [OLD_MANIFEST]      writes work/manifest.json; compares with an earlier manifest if given
+    python -B tools/analyze.py [OLD_MANIFEST] [--edition redux]
+
+Writes work/manifest.json (work/manifest-redux.json) and compares with an earlier manifest if given.
 """
 import collections
 import json
@@ -8,7 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from edition import RECOMP, ROM, ROOT, SUFFIX
+
 sys.path[:0] = [str(ROOT / "snesrecomp/tools"), str(ROOT / "snesrecomp/recompiler")]
 from sync_symbols import sync_symbols  # noqa: E402
 
@@ -23,11 +26,11 @@ def tally(nodes):
     return dict(collections.Counter(v["disposition"] for v in nodes.values()))
 
 
-roots, out = ROOT / "work/roots.txt", ROOT / "work/manifest.json"
-listed = [s for s in sync_symbols(ROOT / "recomp") if s.emit]
+roots, out = ROOT / f"work/roots{SUFFIX}.txt", ROOT / f"work/manifest{SUFFIX}.json"
+listed = [s for s in sync_symbols(RECOMP) if s.emit]
 roots.write_text("".join(f"{s.pc24:06X}:{s.entry_m}:{s.entry_x}\n" for s in listed), newline="\n")
 low = {"creationflags": subprocess.IDLE_PRIORITY_CLASS} if sys.platform == "win32" else {}
-subprocess.run([EXE, "--rom", ROOT / "EarthBound Beginnings (USA).sfc", "--cfg-dir", ROOT / "recomp", "--manifest", out,
+subprocess.run([EXE, "--rom", ROM, "--cfg-dir", RECOMP, "--manifest", out,
                 "--max-insns", "4096", "--max-nodes", "100000", "--roots-file", roots], check=True, **low)
 new = load(out)
 print("now:", tally(new))

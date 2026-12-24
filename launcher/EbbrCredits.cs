@@ -71,10 +71,12 @@ public static class EbbrCredits
     };
 
     public static GameCredits Page { get; } = new(
-        "This game is the EBBR team's work, and all credit for it goes to them. The names below are the ones on their website.\n\n" +
-        "This PC port is unofficial. The EBBR team did not make, approve or endorse it, and is not responsible for it. " +
-        "It was made with AI assistance and static recompilation. No features will ever be added: only fixes to the port, and EBBR's own updates. " +
-        "Report problems to this port, never to the EBBR team.",
+        "This game is the EBBR team's work, and all credit for it goes to them. The names below are the ones on their website. " +
+        "EarthBound Beginnings Redux is ShadowOne333's version of it.\n\n" +
+        "This PC port is unofficial, for both editions. The EBBR team did not make, approve or endorse it, and is not responsible for it. " +
+        "Being named here does not mean that anyone supports it. " +
+        "It was made with AI assistance and static recompilation. Widescreen, shaders, fast-forward and rewind are the port's own additions, not the EBBR team's. " +
+        "Report problems to this port, never to the EBBR team or ShadowOne333.",
         new CreditLink[] { new("EBBR website: ebbr.neocities.org", Site), new("Credits on their website", CreditsPage) },
         new[]
         {
@@ -94,6 +96,7 @@ public static class EbbrCredits
                 ("MonkeyNess", "for helping us commission the box art"), ("OhmShironeko", "inspiration for PK Freeze Ω"),
                 ("PixelSprite", "inspiration for PK Beam")),
             CreditGroup.WithRoles("Project directors", ("Gabbi", "current director"), ("H.S", "before Gabbi"), ("Tomato", "before H.S")),
+            CreditGroup.Of("EarthBound Beginnings Redux", "ShadowOne333"),
             CreditGroup.WithRoles("Soundtrack arrangements", Soundtrack) with
                 { Note = "\"A tribute to the timeless work of Keiichi Suzuki and Hirokazu Tanaka\". Each song, and who arranged it:" },
             CreditGroup.WithRoles("Copyright",

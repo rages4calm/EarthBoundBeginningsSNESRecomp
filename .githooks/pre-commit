@@ -6,7 +6,7 @@ while IFS= read -r f; do
     [ -n "$f" ] || continue
     case "$f" in
         *.[sS][fF][cC]|*.[sS][mM][cC]|*.[bBiIuU][pP][sS]|*.srm|*.sav|*.state|*.spc|*.pcm|*.wav) refuse "$f" "game data"; continue;;
-        gen/*|*/gen/*|*funcs.h|work/*) refuse "$f" "generated from the ROM"; continue;;
+        gen/*|*/gen/*|gen-redux/*|*/gen-redux/*|*funcs.h|work/*) refuse "$f" "generated from the ROM"; continue;;
     esac
     mode=$(git ls-files -s -- "$f" | cut -c1-6)
     [ "$mode" = 160000 ] && continue
