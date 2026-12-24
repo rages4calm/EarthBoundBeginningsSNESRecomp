@@ -53,7 +53,7 @@ If it is empty, none has been published yet.
 1. Install Microsoft's [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) if you don't have it.
 2. Apply the patch of the edition you want to your own EarthBound (USA) ROM: EBBR 1.2's, which
    [EBBR's site](https://ebbr.neocities.org) explains, or ShadowOne333's Redux, from
-   [his Discord server](https://discord.gg/v7kyYrv).
+   [his Discord server](https://discord.gg/paPZES4cxC).
 3. Unpack the whole download into a folder of its own and open **EarthBound Beginnings Launcher**.
 4. Pick the edition at the top right, choose your patched game file on the Game page, then press Play. The launcher says so
    if a file belongs to the other edition. Your file is only read, never changed or copied.
