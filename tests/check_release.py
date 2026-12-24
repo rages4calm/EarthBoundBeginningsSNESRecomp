@@ -73,6 +73,8 @@ def main():
     checks.append((not any(found.values()), f"no private paths or names {[(f, v) for f, v in found.items() if v]}"))
     checks.append((not traces(folder), f"no marking keys {traces(folder)}"))
     programs = [(folder / g).read_bytes() for g in GAMES]
+    kind = [p[int.from_bytes(p[60:64], "little") + 92] for p in programs]                # 2 windowed, 3 console
+    checks.append((kind == [2] * len(programs), f"no console window beside the game {kind}"))
     checks.append((not any(w in p for p in programs for w in (b"recomp_ui", b"ImGui")), "no recomp-ui"))
     same = [x for source in GAMES.values() for program in (*GAMES, LAUNCHER) for x in from_rom(folder / program, source)]
     checks.append((not same, f"no data copied from either ROM {same[:5]}"))

@@ -73,6 +73,10 @@ endif()
 
 # The program's icon, the same as the launcher's.
 if(WIN32)
+    # A windowed program, as the toolkit's own project setup makes it. A console program opens a black window beside the game.
+    set_target_properties(${GAME} PROPERTIES WIN32_EXECUTABLE TRUE)
+    target_sources(${GAME} PRIVATE "${SNESRECOMP_RUNNER_ROOT}/src/desktop/winmain.c")
+    target_link_libraries(${GAME} PRIVATE shell32 user32)
     enable_language(RC)
     file(WRITE "${CMAKE_BINARY_DIR}/icon.rc.in" "1 ICON \"${CMAKE_SOURCE_DIR}/assets/icon.ico\"\n")
     configure_file("${CMAKE_BINARY_DIR}/icon.rc.in" "${CMAKE_BINARY_DIR}/icon.rc" COPYONLY)
