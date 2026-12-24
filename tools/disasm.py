@@ -1,4 +1,6 @@
-"""Disassemble a stretch of the ROM: python tools/disasm.py C09466 M0X0 [instructions]. Prints to the screen only."""
+"""Disassemble a stretch of the ROM: python tools/disasm.py C09466 M0X0 [instructions]. Prints to the screen only.
+EBBR_ROM names another ROM in this folder."""
+import os
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -7,7 +9,7 @@ sys.dont_write_bytecode = True
 import snes65816 as cpu
 
 def rom():
-    return (ROOT / "EarthBound Beginnings (USA).sfc").read_bytes()
+    return (ROOT / os.environ.get("EBBR_ROM", "EarthBound Beginnings (USA).sfc")).read_bytes()
 
 def main():
     data = rom(); a = int(sys.argv[1], 16); w = sys.argv[2] if len(sys.argv) > 2 else "M0X0"

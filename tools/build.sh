@@ -20,6 +20,10 @@ room() {
     # Not Win32_Processor.LoadPercentage: on this PC it says 100% while the counters say 10-30%.
     powershell.exe -NoProfile -Command '$c = ((Get-Counter "\Processor(_Total)\% Processor Time" -SampleInterval 1 -MaxSamples 5).CounterSamples | Measure-Object CookedValue -Average).Average; $m = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB; "{0:N0}% CPU, {1:N1} GB free" -f $c, $m; if ($c -lt 60 -and $m -ge 10) { exit 0 } else { exit 1 }'
 }
+# One heavy job at a time, also when several people or agents work in this folder.
+mkdir -p work
+until mkdir work/build.lock 2>/dev/null; do echo "waiting for another build (work/build.lock)"; sleep 15; done
+trap 'rmdir work/build.lock' EXIT
 if command -v powershell.exe >/dev/null; then
     until room; do echo "waiting for room"; sleep 15; done
 fi
@@ -51,6 +55,6 @@ if [[ " $* " == *" --release "* ]]; then
         { echo "the generated C is newer than work/ebbr.profdata: run with --train too" >&2; exit 1; }
     build work/build-release OFF release "$PWD/work/ebbr.profdata"
 fi
-[[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit
+[[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit 0
 build work/build OFF
 if [[ " $* " == *" --play "* ]]; then build work/build-play ON; fi
