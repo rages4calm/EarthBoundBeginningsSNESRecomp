@@ -1,6 +1,17 @@
 # Plan
 
-Status 2026-12-23: steps 1 and 2 are done, step 3 is under way. The launcher (step 7) has been started early: see [LAUNCHER.md](LAUNCHER.md).
+Status 2026-12-23: steps 1 and 2 are done, step 3 is under way, and the launcher (step 7) works: see [LAUNCHER.md](LAUNCHER.md).
+
+Since 0.1.1 the port is more than an exact copy, as the owner decided with a wider plan. All of it starts off:
+
+| What | State | Where |
+|---|---|---|
+| Redux, ShadowOne333's version, as a second program | native, checked like EBBR up to the first battle | [REDUX.md](REDUX.md) |
+| Widescreen in both editions | checked in 48 places in EBBR and 24 in Redux, and in battles | [WIDESCREEN.md](WIDESCREEN.md) |
+| Fast-forward, rewind, screen shaders, settings in the game | working | [CONTROLS.md](CONTROLS.md) |
+| Edition choice, keys, hotkeys and controller pages in the launcher | working | [LAUNCHER.md](LAUNCHER.md) |
+
+**Not tried yet:** a long session of real play with any of it, and the new launcher pages with a real controller.
 
 ## Measured so far
 

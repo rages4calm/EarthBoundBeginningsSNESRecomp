@@ -25,7 +25,7 @@ LAUNCHER = "EarthBound Beginnings Launcher.exe"
 GAMES = {"EarthBoundBeginningsSNESRecomp.exe": ROOT / "EarthBound Beginnings (USA).sfc",
          "EarthBoundBeginningsReduxSNESRecomp.exe": ROOT / "EarthBound Beginnings Redux (USA).sfc"}
 SHADERS = ROOT / "snesrecomp/runner/assets/shaders"
-TOP = {*GAMES, LAUNCHER, *(f"assets/shaders/{f.relative_to(SHADERS).as_posix()}" for f in SHADERS.rglob("*") if f.is_file()), "README.md", "LICENSE", "THIRD-PARTY.md", "docs/CONTROLS.md"}
+TOP = {*GAMES, LAUNCHER, "SDL3.dll", *(f"assets/shaders/{f.relative_to(SHADERS).as_posix()}" for f in SHADERS.rglob("*") if f.is_file()), "README.md", "LICENSE", "THIRD-PARTY.md", "docs/CONTROLS.md"}
 VERSION = (ROOT / "VERSION").read_text().strip()
 
 

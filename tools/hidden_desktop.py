@@ -40,8 +40,8 @@ def main():
         h = msvcrt.get_osfhandle(out.fileno())
         start = Startup(cb=c.sizeof(Startup), desktop="claude-hidden-tests", flags=0x100, stdin=msvcrt.get_osfhandle(none.fileno()), stdout=h, stderr=h)
         made = Process()
-        # suspended, below normal priority, its own (invisible) console
-        if not kernel.CreateProcessW(None, c.create_unicode_buffer(subprocess.list2cmdline(command)), None, None, True, 0x4 | (0x20 if normal else 0x4000) | 0x10, None, folder, c.byref(start), c.byref(made)):
+        # suspended, below normal priority, no console window: Windows 11 opens a new console (0x10) in Windows Terminal, on the desktop people see
+        if not kernel.CreateProcessW(None, c.create_unicode_buffer(subprocess.list2cmdline(command)), None, None, True, 0x4 | (0x20 if normal else 0x4000) | 0x08000000, None, folder, c.byref(start), c.byref(made)):
             raise c.WinError(c.get_last_error())
         if not normal:
             kernel.SetProcessAffinityMask(made.process, 0xF)

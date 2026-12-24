@@ -18,6 +18,7 @@ These are the defaults. A controller works as soon as it is plugged in; no setup
 | **Alt+Enter** | Fullscreen on or off |
 | **Ctrl+Up, Ctrl+Down** | Bigger or smaller window. Ctrl with the mouse wheel does the same |
 | **Keypad +, Keypad -** | Volume up or down |
+| **Print Screen** | Saves a picture to the `screenshots` folder |
 
 On a controller, **Select + R** opens the save-state menu, **Select + L** the settings, and **Select + right stick** rewind.
 

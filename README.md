@@ -1,21 +1,49 @@
 # EarthBound Beginnings remake (EBBR): unofficial native PC port
 
-**Status: early test build. Only the opening, the first battle and 153 of the 174 different sets of enemies have
-been checked against the original. The rest of the game has not been checked yet.**
+A native PC port of the EarthBound Beginnings remake (EBBR), the fan-made ROM hack that remakes Mother 1 inside EarthBound's
+engine. The game's own code is recompiled to run on your PC, with no emulator needed.
 
-This is a native PC port of the EarthBound Beginnings remake (EBBR), version 1.2. EBBR is a fan-made
-ROM hack that remakes Mother 1 inside EarthBound's engine.
+**Two editions, chosen in the launcher:**
+
+| Edition | Made by | Program |
+|---|---|---|
+| **EarthBound Beginnings (EBBR) 1.2** | the EBBR team | `EarthBoundBeginningsSNESRecomp.exe` |
+| **EarthBound Beginnings Redux** | ShadowOne333, building on EBBR 1.2 | `EarthBoundBeginningsReduxSNESRecomp.exe` |
+
+Each needs its own patched ROM and keeps its own saves.
+
+## Whose work this is
 
 - **The game is the EBBR team's work.** All credit goes to them: [their site](https://ebbr.neocities.org),
-  [their credits](https://ebbr.neocities.org/credits).
+  [their credits](https://ebbr.neocities.org/credits). The Redux version is by **ShadowOne333**.
 - **This port is unofficial.** The EBBR team did not make, approve or endorse it, and is not responsible for it.
 - **It is made with AI assistance and static recompilation.**
-- **No features will ever be added to the game.** Only fixes to the port itself, and EBBR's own updates.
-  Controllers and save states work, as they do when you play the ROM hack in an emulator.
 - **Report problems to this port, never to the EBBR team.** Check a bug against the original game in an
   emulator before calling it theirs.
-- **You need your own EarthBound (USA) ROM and the patch from EBBR's site.** Neither is included, and neither are any
-  graphics, text, music or maps. The game program in the download is compiled from the code of both.
+- **You need your own EarthBound (USA) ROM and the patch for the edition you want.** Neither is included, and neither are any
+  graphics, text, music or maps. The game programs in the download are compiled from the code of both.
+
+## What the port adds
+
+| | Starts |
+|---|---|
+| **Widescreen:** 16:9, 21:9, 32:9 or as wide as your window. The sides show the real map, people and enemies. Nothing is stretched. [How it works](docs/WIDESCREEN.md) | off |
+| **Rewind:** step back through the last seconds | off |
+| **Screen shaders:** an old TV, an LCD, or sharper and smoother pixels | off |
+| **Fast-forward** | only while you hold Tab |
+| Save states, controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | ready |
+
+**With the extras off, the game plays exactly like the ROM.** Story, text, balance and bugs are never changed. There are no cheats
+and no mods.
+
+## How far it has been checked
+
+This is a young port, so be ready for problems and tell me about them.
+
+- Both editions were compared with the original code running interpreted, from power-on to the end of the first battle:
+  the same memory and the same picture at every checkpoint. So were fights with 153 of the 174 sets of enemies in EBBR 1.2 and ten in Redux.
+- 97.6% of the main processor's work runs as compiled code in EBBR 1.2 and 96.9% in Redux. The rest runs interpreted.
+- **The rest of the story has not been checked yet.** Widescreen was checked in places all over the map, not in every scene.
 
 ## How to play (Windows, 64-bit)
 
@@ -23,16 +51,21 @@ Downloads will be on the [Releases page](https://github.com/rages4calm/EarthBoun
 If it is empty, none has been published yet.
 
 1. Install Microsoft's [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) if you don't have it.
-2. Apply EBBR 1.2's patch to your own EarthBound (USA) ROM. [EBBR's site](https://ebbr.neocities.org) explains how.
+2. Apply the patch of the edition you want to your own EarthBound (USA) ROM: EBBR 1.2's, which
+   [EBBR's site](https://ebbr.neocities.org) explains, or ShadowOne333's Redux.
 3. Unpack the whole download into a folder of its own and open **EarthBound Beginnings Launcher**.
-4. Choose your patched game file on the Game page, then press Play. Your file is only read, never changed or copied.
+4. Pick the edition at the top right, choose your patched game file on the Game page, then press Play. The launcher says so
+   if a file belongs to the other edition. Your file is only read, never changed or copied.
 
-Saves are in the `saves` folder beside the game. To update, unpack the new download over the old folder.
+Saves are in the `saves` folder beside the game, and Redux's in `saves-redux`. To update, unpack the new download over the old folder.
 
 ## Hotkeys
 
 | Keys | What it does |
 |---|---|
+| Esc, or Select + L on a controller | Settings |
+| Tab, held | Fast-forward |
+| F8, or Select + right stick | Rewind, once it is switched on |
 | Shift+F1 to F4 | Save a state to slot 1 to 4 |
 | F1 to F4 | Load the state in slot 1 to 4 |
 | F7, or Select + R on a controller | Save-state menu, with all 12 slots |

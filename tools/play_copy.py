@@ -47,7 +47,7 @@ def main():
     if len(exes) != len(FROM):
         raise SystemExit("a build is missing: tools/build.sh --play, for each edition")
     TO.mkdir(exist_ok=True)
-    for f in exes:
+    for f in exes + [exes[0].with_name("SDL3.dll")]:
         to = TO / f.name
         if to.exists():
             try:

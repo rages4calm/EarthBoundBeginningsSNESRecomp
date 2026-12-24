@@ -13,7 +13,9 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from edition import ROOT  # noqa: E402
+
 VERSION = (ROOT / "VERSION").read_text().strip()
 NAME = f"earthbound-beginnings-{VERSION}-windows-x64"
 LAUNCHER = "EarthBound Beginnings Launcher.exe"
@@ -57,6 +59,7 @@ def main():
     (stage / "licenses").mkdir(parents=True)
     for game, build in GAMES.items():
         shutil.copyfile(ROOT / "work" / build / game, stage / game)
+    shutil.copyfile(ROOT / "work/build-release/SDL3.dll", stage / "SDL3.dll")      # the launcher reads controllers with it
     shutil.copytree(ROOT / "snesrecomp/runner/assets/shaders", stage / "assets/shaders")
     launcher(stage)
     for f in ("README.md", "LICENSE", "THIRD-PARTY.md"):

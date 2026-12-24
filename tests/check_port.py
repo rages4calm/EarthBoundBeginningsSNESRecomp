@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_builds import EXES, HIDDEN, LOW_PRIORITY, ROM  # noqa: E402
+from edition import SUFFIX  # noqa: E402
 import os  # noqa: E402
 
 EXE = (ROOT / EXES["native"]).with_suffix(".exe" if os.name == "nt" else "")
@@ -66,7 +67,7 @@ def main():
     time.sleep(0.2)
     p1.kill()                                                  # like a crash or a power cut
     p1.wait()
-    disk = crash / "saves/save.srm"
+    disk = crash / f"saves{SUFFIX}/save.srm"
     memory = wanted.read_bytes() if wanted.exists() else b""
     results["crash"] = (disk.exists() and disk.read_bytes()[:len(memory)] == memory and any(memory),
                         f"save file {'exists' if disk.exists() else 'MISSING'}, {sum(1 for b in memory if b)} bytes set")

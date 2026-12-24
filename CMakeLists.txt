@@ -131,6 +131,20 @@ target_compile_definitions(${GAME} PRIVATE
 )
 snesrecomp_target_sdl(${GAME})
 
+# SDL3.dll for the launcher. The game links SDL3 statically; the launcher's controller page loads SDL3.dll from the game's
+# folder and would otherwise list no controller. This is the same static SDL3, linked again into a DLL beside the exe.
+if(WIN32 AND TARGET SDL3::SDL3-static AND NOT TARGET SDL3::SDL3-shared)
+    add_library(launcher_sdl3 SHARED ${CMAKE_SOURCE_DIR}/cmake/sdl3_dll.c)
+    # Spelled out: CMake's WHOLE_ARCHIVE feature emits --push-state, which this toolchain's lld does not take.
+    target_link_options(launcher_sdl3 PRIVATE -Wl,--whole-archive $<TARGET_FILE:SDL3::SDL3-static> -Wl,--no-whole-archive
+        -Wl,--export-all-symbols -s)
+    target_link_libraries(launcher_sdl3 PRIVATE SDL3::SDL3-static)
+    set_target_properties(launcher_sdl3 PROPERTIES OUTPUT_NAME SDL3 PREFIX ""
+        RUNTIME_OUTPUT_DIRECTORY $<TARGET_FILE_DIR:${GAME}>
+        ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/launcher_sdl3)
+    add_dependencies(${GAME} launcher_sdl3)
+endif()
+
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and
 # rewind filmstrip, the pacing clock, crash handlers and the post-mortem

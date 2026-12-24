@@ -67,6 +67,7 @@ def main():
     a.add_argument("--frames", type=int, default=21500)
     a.add_argument("--every", type=int, help="a picture every so many frames (850, with --at 80)")
     a.add_argument("--at", action="append", default=[])
+    a.add_argument("--spread", type=int, help="so many places all over the world, one line for each")
     a.add_argument("--by", default="0,0")
     a.add_argument("--steps", type=int, default=240)
     a.add_argument("--fight", type=int, help="swap the enemies of the first battle for this group, and mash A")
@@ -77,6 +78,14 @@ def main():
     a.add_argument("--env", action="append", default=[])
     o = a.parse_args()
     d = ROOT / "runs" / f"wide-{o.shape.replace(':', 'x')}-{time.strftime('%Y%m%d-%H%M%S')}"
+    if o.spread:
+        rom, places = ROM.read_bytes(), []
+        for i in range(32 * 80):                                    # sectors, 256x128 px, in an order that jumps about
+            x, y = (i * 1117 % 2560) % 32, (i * 1117 % 2560) // 32
+            blocks = [rom[0x160000 + (y >> 1 << 8) + x * 8 + k] for k in range(8)]
+            if len(set(blocks)) > 4:                                # something is there
+                places.append(f"{x * 256 + 128},{y * 128 + 64}")
+        o.at = places[:o.spread]
     if not o.at:
         return run(d, o)
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
@@ -149,6 +158,13 @@ def run(d, o, at=None):
         sheet(d / "sheet.png", shots)
     wide = [x for x in log.splitlines() if x.startswith("[wide]")]
     ends = [x for x in log.splitlines() if re.match(r"\[ws_(center|audit)\]", x)]
+    if o.spread:
+        late = [x for x in wide if int(x.split()[2][:-1]) > 1450]
+        judged = [re.search(r"([1-9]\d*) judged, (\d+) mismatched", x) for x in ends]
+        middle = [int(m[1]) for x in ends if (m := re.search(r"wide lines, (\d+) differ", x))]
+        print(f"exit {code}  {d.name:>10}  judged {sum(int(m[1]) for m in judged if m):5}  wrong {sum(int(m[2]) for m in judged if m)}"
+              f"  middle {middle}  refused {sum('differs from' in x for x in late)}  battles {sum(': battle' in x for x in late)}", flush=True)
+        return code
     print(f"exit {code}, pictures {len(shots)}, {d}")
     print("\n".join(wide[-12:]))
     print("\n".join(ends[-8:]))

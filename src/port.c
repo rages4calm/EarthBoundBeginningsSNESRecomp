@@ -56,6 +56,7 @@ const char kPortDefaultConfig[] =
     "Turbo = Tab\n"
     "# Only when [Rewind] Enabled = 1\n"
     "Rewind = F8\n"
+    "Screenshot = PrintScreen\n"
     "ToggleRenderer = None\n"
     "ToggleWidescreen = None\n"
     "DisplayPerf = None\n"
@@ -199,9 +200,9 @@ void PortOnMachineReady(void)
     static const SnesSettingItem kRows[] = {
         {.kind = kSnesSetting_Header, .label = "SPEED AND REWIND"},
         {.kind = kSnesSetting_Choice, .label = "FAST-FORWARD SPEED", .get = SpeedGet, .set = SpeedSet, .choices = kSpeedNames, .count = kSpeedCount,
-         .help = "How fast the game runs while you hold Tab."},
+         .help = "How fast the game runs while you hold the fast-forward key: Tab, unless you changed it."},
         {.kind = kSnesSetting_Toggle, .label = "REWIND", .get = RewindGet, .set = RewindSet,
-         .help = "Step back a few seconds with F8 or Select + right stick. Uses more memory."},
+         .help = "Step back a few seconds with the rewind key (F8, unless you changed it) or Select + right stick. Uses more memory."},
         {.kind = kSnesSetting_Choice, .label = "REWIND LENGTH", .indent = 1, .get = DepthGet, .set = DepthSet, .choices = kDepthNames, .count = kDepthCount,
          .dimmed = RewindOff, .help = "How far back you can go. Longer uses more memory."},
     };

@@ -3,10 +3,22 @@
 Every tool takes --edition redux (or EBBR_EDITION=redux in the environment). Without it a tool works on EBBR 1.2.
 """
 import os
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+class _Popen(subprocess.Popen):
+    """No program that a tool or test starts may open a console window on the owner's screen."""
+
+    def __init__(self, *args, creationflags=0, **more):
+        super().__init__(*args, creationflags=creationflags | getattr(subprocess, "CREATE_NO_WINDOW", 0), **more)
+
+
+subprocess.Popen = _Popen                                       # subprocess.run uses it too
+
 EDITIONS = {
     "ebbr": dict(rom="EarthBound Beginnings (USA).sfc", target="EarthBoundBeginningsSNESRecomp", suffix="",
                  reference="work/reference/projects/EbbrSNESRecomp/build/EbbrSNESRecomp"),

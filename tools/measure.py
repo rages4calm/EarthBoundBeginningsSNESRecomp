@@ -26,7 +26,7 @@ def one(exe, extra, frames, unpaced, folder):
     env = os.environ | {k: v for k, v in HIDDEN.items() if k != "SDL_VIDEODRIVER"} | {"SNESRECOMP_FRAME_TIMING": str(folder / "t.csv")}
     if unpaced:
         env = os.environ | HIDDEN
-        extra = ["Graphics:OutputMethod=SDL-Software"]
+        extra = ["Graphics:OutputMethod=SDL-Software"] + extra
     args = [str(exe), "--rom", str(ROM), "--data-dir", str(folder), "--no-launcher", "--input-script", str(INPUTS),
             "--exit-at-frame", str(frames)] + (["--unpaced"] if unpaced else [])
     if extra:

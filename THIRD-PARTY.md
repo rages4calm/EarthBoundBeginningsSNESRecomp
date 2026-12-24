@@ -1,8 +1,8 @@
 # Other people's work in the download
 
-**The game is the EBBR team's.** The port's program is built from EBBR 1.2 and from Nintendo's EarthBound, which it is
-made from. None of the licences below cover the game. Thank you to the EBBR team: [their site](https://ebbr.neocities.org),
-[their credits](https://ebbr.neocities.org/credits).
+**The game is the EBBR team's,** and the Redux version of it is ShadowOne333's. The port's programs are built from EBBR 1.2,
+from Redux and from Nintendo's EarthBound, which both are made from. None of the licences below cover the game. Thank you to the EBBR team: [their site](https://ebbr.neocities.org),
+[their credits](https://ebbr.neocities.org/credits). Thank you to ShadowOne333.
 
 The full texts are in the `licenses` folder.
 
@@ -13,11 +13,13 @@ The full texts are in the `licenses` folder.
 | [ares](https://github.com/ares-emulator/ares) | coprocessor code in the framework (this game has none) | ISC |
 | Recomp shared cores | sound, input, saves and picture in the framework | MIT; one file PolyForm Noncommercial 1.0.0 |
 | PSXRecomp screen colour models | part of the framework; not used by this port | MIT or Apache 2.0; PolyForm Noncommercial 1.0.0 |
-| [SDL3](https://github.com/libsdl-org/SDL) | window, controllers and sound | zlib |
+| [SDL3](https://github.com/libsdl-org/SDL) | window, controllers and sound; also `SDL3.dll` for the launcher | zlib |
 | [rcheevos](https://github.com/RetroAchievements/rcheevos) | part of the framework; not used by this port | MIT |
 | [zlib](https://zlib.net) | compression | zlib |
 | [stb_image](https://github.com/nothings/stb) | reading pictures | public domain or MIT |
 | [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) | compiler runtime | Apache 2.0 with LLVM exception, MIT, Zope and others |
 | Companion Launcher | the launcher | MIT |
+| Screen shaders in `assets/shaders`: xBRZ and HQ2x to HQ4x, unchanged from [glsl-shaders](https://github.com/libretro/glsl-shaders) | optional, shipped as source | GPL 3 with MIT, and LGPL 2.1 or later; stated in each file, full texts in `assets/shaders/_licenses` |
+| The other shaders in `assets/shaders` | optional | part of the framework |
 
 The launcher runs on Microsoft's .NET 8 Desktop Runtime, which is not in the download.
