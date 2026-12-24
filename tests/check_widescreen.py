@@ -70,6 +70,8 @@ def main():
     a.add_argument("--by", default="0,0")
     a.add_argument("--steps", type=int, default=240)
     a.add_argument("--fight", type=int, help="swap the enemies of the first battle for this group, and mash A")
+    a.add_argument("--psi", default="", help="with --fight: the hero uses these battle actions, 420 frames each, such as 10,14")
+    a.add_argument("--mash", action="store_true", help="press A all the time once the battle has started")
     a.add_argument("--after", type=int, default=0, help="no pictures before this frame")
     a.add_argument("--edition")   # read by tools/edition.py
     a.add_argument("--env", action="append", default=[])
@@ -117,10 +119,21 @@ def run(d, o, at=None):
             ids = enemies(ROM.read_bytes(), o.fight)
             script = [f"until16 {GROUP:x} == 1 14000", f"poke {GROUP:x} {o.fight.to_bytes(2, 'little').hex()}",
                       f"poke {COUNT:x} {b''.join(v.to_bytes(2, 'little') for v in [len(ids), *ids]).hex()}"]
+            hero, enemy, full = 0x9FAC, 0x9FAC + 8 * 78, "e703" * 6      # HP and PP that never run out
+            for n, action in enumerate(map(int, filter(None, o.psi.split(",")))):
+                if not n:
+                    script += ["wait 60", f"forcepoke {hero + 17:x} {full}", f"forcepoke {enemy + 17:x} {full}", f"forcepoke {hero + 42:x} ff00"]
+                script += [f"forcepoke {hero + 4:x} {action.to_bytes(2, 'little').hex()}",
+                           f"forcepoke {hero + 8:x} {action - 9:02x}", "wait 420"]            # which power: numbered like the actions
     (d / "script.txt").write_text("\n".join(script) + "\n")
+    played = o.inputs
+    if o.mash:
+        played = d / "inputs.txt"
+        rows = [r for r in o.inputs.read_text().splitlines() if r[:1].isdigit() and int(r.split()[0]) < 12900]
+        played.write_text("\n".join(rows + [f"{f + k} {b}" for f in range(12900, o.frames, 12) for k, b in ((0, "A"), (4, "-"))]) + "\n")
     exe = (ROOT / EXES["native"]).with_suffix(".exe" if os.name == "nt" else "")
     args = [str(exe), "--rom", str(ROM), "--data-dir", str(d), "--no-launcher", "--unpaced", "--script", str(d / "script.txt"),
-            "--exit-at-frame", str(frames)] + ([] if at or o.inputs.name == "none" else ["--input-script", str(o.inputs)])
+            "--exit-at-frame", str(frames)] + ([] if at or o.inputs.name == "none" else ["--input-script", str(played)])
     args += ["--load-state", str(o.state)] if o.state else []
     env = os.environ | HIDDEN | {"SNESRECOMP_WS_CENTER": "1", "SNESRECOMP_WS_AUDIT": "1", "EBBR_WS_LOG": "1",
                          "EBBR_WS_SHOTS": str(o.every or (80 if at else 850))}

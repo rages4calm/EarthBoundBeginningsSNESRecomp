@@ -1,0 +1,7 @@
+schema = 1
+identity_file = "rom_identity_redux.txt"
+out_dir = "src/gen-redux"
+# As in recomp/generate.toml.
+instruction_blocks = true
+region_paced = true
+aot_resume = true

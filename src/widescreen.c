@@ -491,11 +491,20 @@ static void Open(const Ppu *ppu, int field, uint8_t closed)
     s_pic.side = side;
 }
 
+/* All 256 colours are the same: a flash, or the white between a defeat and the next map. */
+static int OneColour(const Ppu *ppu)
+{
+    for (int i = 1; i < 256; i++) if (ppu->cgram[i] != ppu->cgram[0]) return 0;
+    return 1;
+}
+
 static void Field(const Ppu *ppu, unsigned on)
 {
     s_pic.show = "native";
     if (!World()) { s_pic.why = "no map in this ROM"; return; }
-    for (int i = 0; i < 2; i++) if (!s_guard[i] && !(s_guard[i] = WsGuardCreate(&(WsGuardConfig){23, 46, 1, false}))) return;
+    /* A settled map has no cell that differs. After a defeat the game puts the next map together in full light, behind
+     * white, and what is left of the last one must not be taken for something it drew into this one. */
+    for (int i = 0; i < 2; i++) if (!s_guard[i] && !(s_guard[i] = WsGuardCreate(&(WsGuardConfig){1, 4, 1, false}))) return;
     Camera(ppu, 0);
     Camera(ppu, 1);
     const uint32_t scene = W(kRam_MapTiles) | (uint32_t)(s_cam[0].rows & 0xFFF) << 16;
@@ -506,7 +515,10 @@ static void Field(const Ppu *ppu, unsigned on)
                                      (uint32_t)(s_cam[layer].y + s_cam[layer].rows * 8), scene, Provide, (void *)(intptr_t)layer);
         WsGuardGetStats(s_guard[layer], &st);
         s_pic.misses[layer] = st.misses;
-        if (!ok && st.misses && (on >> layer & 1)) { s_pic.why = "picture differs from the map"; return; }
+        if (ok || !st.misses || !(on >> layer & 1)) continue;
+        s_pic.why = "picture differs from the map";
+        if (OneColour(ppu)) { s_pic.why = "one colour"; Open(ppu, 0, 0x0F); }
+        return;
     }
     for (int layer = 0; layer < 2; layer++) {
         WsShadowSetWorld(layer, (uint32_t)(s_cam[layer].x + kColumns * 8), (uint32_t)(s_cam[layer].y + s_cam[layer].rows * 8));
