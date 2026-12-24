@@ -14,6 +14,9 @@ class _Popen(subprocess.Popen):
     """No program that a tool or test starts may open a console window on the owner's screen."""
 
     def __init__(self, *args, creationflags=0, **more):
+        for name in ("stdout", "stderr"):                       # without a window, what it says is lost unless it is handed over
+            if more.get(name) is None and getattr(sys, name) is not None:
+                more[name] = getattr(sys, name)
         super().__init__(*args, creationflags=creationflags | getattr(subprocess, "CREATE_NO_WINDOW", 0), **more)
 
 

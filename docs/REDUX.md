@@ -62,7 +62,7 @@ the interpreter while the game runs:
 | Part of the 3.15% | |
 |---|---|
 | The picture interrupt at `$C0:8170`. It runs interpreted from its first instruction, as in EBBR; the reason was not looked into | 39% |
-| Sprite drawing behind the jump at `$80:A0F6`. The toolkit does not time a jump through a table in memory (`JMP (abs,X)`) itself | 19% |
+| Sprite drawing behind the jump at `$80:A0F6`. It is `JMP ($11E2,X)`: each object keeps the address of its drawing routine in work memory, so there is no fixed table to compile from | 19% |
 | The rewritten unpacker. Its block move runs from hardware registers, so there is nothing to compile | 10% |
 | The routine at `$F8:D9A0`. It uses `PEI`, which the toolkit does not time itself either | 8% |
 | The jump back to a saved point at `$C4:0085`, as in EBBR | 3% |
@@ -80,5 +80,5 @@ played: record a run with `tests/battle_sweep.py --capture`, give the files to `
 - Loading a battery save, long sessions, sound by ear, a real controller, a real window.
 - Comparison with another emulator or a console.
 - The ExHiROM support the toolkit calls experimental, beyond what these runs use.
-- Fast-forward, rewind, shaders and widescreen in this edition.
+- Screen shaders in this edition. Widescreen was checked in 24 places ([WIDESCREEN.md](WIDESCREEN.md)); save states and rewind with `tests/check_port.py --edition redux`.
 - An optimised or profile-trained release build of Redux, macOS and Linux.

@@ -67,7 +67,13 @@ fi
 if [[ " $* " == *" --release "* ]]; then
     [ -f $PROFILE ] && [ -z "$(find $GEN -name '*.c' -newer $PROFILE -print -quit)" ] ||
         { echo "the generated C is newer than $PROFILE: run with --train too" >&2; exit 1; }
+    # Parts compiled with an older profile do not link with new ones, and ninja does not see that the profile changed.
+    USED=work/build$S-release/profile.sum
+    if [ -f work/build$S-release/build.ninja ] && ! sha256sum --status -c "$USED" 2>/dev/null; then
+        cmake --build work/build$S-release --target clean
+    fi
     build work/build$S-release OFF release "$PWD/$PROFILE"
+    sha256sum "$PROFILE" > "$USED"
 fi
 [[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit 0
 build work/build$S OFF
