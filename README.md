@@ -3,7 +3,50 @@
 A native PC port of the EarthBound Beginnings remake (EBBR), the fan-made ROM hack that remakes Mother 1 inside EarthBound's
 engine. The game's own code is recompiled to run on your PC, with no emulator needed.
 
-**Two editions, chosen in the launcher:**
+> [!IMPORTANT]
+> **Widescreen is 100% optional, and it is off until you turn it on.** You never need it. Out of the box you get the original 4:3
+> picture, exactly as the ROM draws it. The same goes for rewind and the screen shaders.
+
+## Screenshots
+
+The same moment in every shape. The middle is always the original picture; widescreen only shows more of the map around it.
+
+<p align="center">
+  <img src="docs/images/reindeer-4x3.png" alt="A street in Reindeer in the original 4:3 picture" width="42%">
+  <img src="docs/images/reindeer-16x9.png" alt="The same street in 16:9, with more of the town at both sides" width="56%"><br>
+  <b>Left: original 4:3, the default. Right: 16:9, optional.</b>
+</p>
+<p align="center">
+  <img src="docs/images/reindeer-21x9.png" alt="The same street in 21:9" width="98%"><br>
+  <b>21:9, optional</b>
+</p>
+<p align="center">
+  <img src="docs/images/reindeer-32x9.png" alt="The same street in 32:9, with the hospital in view" width="98%"><br>
+  <b>32:9, optional</b>
+</p>
+
+<details>
+<summary><b>More screenshots:</b> home, a battle and Snowman</summary>
+<p align="center">
+  <img src="docs/images/home-4x3.png" alt="Outside the hero's home in 4:3" width="42%">
+  <img src="docs/images/home-16x9.png" alt="Outside the hero's home in 16:9" width="56%"><br>
+  <b>Home: 4:3 and 16:9</b>
+</p>
+<p align="center">
+  <img src="docs/images/battle-4x3.png" alt="The first battle in 4:3" width="42%">
+  <img src="docs/images/battle-16x9.png" alt="The first battle in 16:9, the background continues at both sides" width="56%"><br>
+  <b>The first battle: 4:3 and 16:9</b>
+</p>
+<p align="center">
+  <img src="docs/images/snowman-32x9.png" alt="Snowman in 32:9" width="98%"><br>
+  <b>Snowman in 32:9</b>
+</p>
+</details>
+
+All pictures show EBBR 1.2 running in this port. To switch widescreen on or off, use the **Display** page in the launcher, or press Esc in
+the game.
+
+## Two editions, chosen in the launcher
 
 | Edition | Made by | Program |
 |---|---|---|

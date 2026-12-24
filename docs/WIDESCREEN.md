@@ -1,6 +1,6 @@
 # Widescreen
 
-Off until the player turns it on. It works the same in EBBR 1.2 and in Redux: `src/widescreen.c` reads tables and hooks
+**100% optional, and off until the player turns it on.** The original 4:3 picture is the default. It works the same in EBBR 1.2 and in Redux: `src/widescreen.c` reads tables and hooks
 places that have the same bytes at the same address in both ROMs.
 
 | Shape | Picture |

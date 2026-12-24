@@ -5,6 +5,7 @@
    port's bug. The port adds widescreen, turbo, rewind, optional shaders, controllers and save states (owner, 2026-12-23).
    New options start off. Cheats, mods, HD art and HD Mode 7 stay out unless the owner asks.
 2. **Never commit** or package a ROM, the EBBR or Redux patch, C generated from the ROM, or graphics, text, music or maps from either.
+   Screenshots of the running port that the owner asked for are fine, in `docs/images` (owner, 2026-12-24).
    `.gitignore` and `.githooks/pre-commit` guard this. After cloning: `git config core.hooksPath .githooks`.
 3. **This repository is public** (the owner made it so on 2026-12-23). Push tested work here as it progresses. Look at what a
    push contains first. A release, a post or a picture still needs the owner's yes each time.
