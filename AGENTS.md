@@ -1,13 +1,15 @@
 # Working rules
 
-1. **Exact replica of EBBR 1.2.** Add nothing to the game and fix none of its bugs. A difference that only
-   happens in this port is this port's bug. Controller support and save states are part of the port (owner,
-   2026-12-23): they are what a player of the ROM hack has anyway. Cheats and mods stay out.
-2. **Never commit** a ROM, the EBBR patch, C generated from the ROM, or graphics, text, music or maps from either.
+1. **Two editions, each faithful to its ROM:** EBBR 1.2 and ShadowOne333's Redux of it. With every option off, the game plays
+   exactly like the ROM. Change none of their story, text, balance or bugs. A difference that only happens in this port is this
+   port's bug. The port adds widescreen, turbo, rewind, optional shaders, controllers and save states (owner, 2026-12-23).
+   New options start off. Cheats, mods, HD art and HD Mode 7 stay out unless the owner asks.
+2. **Never commit** or package a ROM, the EBBR or Redux patch, C generated from the ROM, or graphics, text, music or maps from either.
    `.gitignore` and `.githooks/pre-commit` guard this. After cloning: `git config core.hooksPath .githooks`.
 3. **This repository is public** (the owner made it so on 2026-12-23). Push tested work here as it progresses. Look at what a
    push contains first. A release, a post or a picture still needs the owner's yes each time.
-4. Do not contact the EBBR team or imply that they support this port.
+4. Do not contact the EBBR team or imply that they made, approve or support this port. Do not quote private
+   talks with them in public.
 5. The launcher is the Companion Launcher. Never use, build, include or package recomp-ui.
 6. Do not change the snesrecomp toolkit from here. Report toolkit problems directly to the owner's snesrecomp
    session, with steps to repeat them, and tell the owner.
@@ -24,3 +26,5 @@
 | EarthBound (USA), 3 MB | `a8fe2226728002786d68c27ddddf0b90a894db52e4dfe268fdf72a68cae5f02e` |
 | EBBR 1.2 patch (`01 EBBR.bps`) | `ff819b755451dfdd1509bf048e1c9c7349cce93699e2ddbdc3f55a9314e41a79` |
 | Patched EBBR 1.2, 4 MB | `e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c` |
+| Redux patch (`Mother-Remake-Redux.bps`), for EarthBound (USA) | `b4260ad39c2e29474113295b676b30f7d777af039718914cda6ed62f0c836a32` |
+| Patched Redux, 6 MB (ExHiROM) | `5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9` |
