@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Companion.Launcher.Core;
+using Companion.Launcher.Updates;
 
 /// <summary>
 /// The port on the Companion Launcher, for both editions (Edition.cs). It has only what is needed to play: the edition and
@@ -7,7 +8,7 @@ using Companion.Launcher.Core;
 /// cheats, music packs or achievements. config.ini and keybinds.ini are shared; the ROM file, saves and backups are each
 /// edition's own.
 /// </summary>
-public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion, IGameCredits, IOptionAvailability
+public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGameVersion, IGameCredits, IOptionAvailability, IUpdatableGame
 {
     public const string GameId = "earthbound-beginnings-ebbr", RomId = "rom.path";
     // Our own colours: nothing here comes from EBBR's logo or art.
@@ -51,6 +52,23 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         };
     }
 
+    // ---- updates: GitHub releases of this repository. What the player has in the folder (saves, config.ini, keybinds.ini, rom.cfg,
+    // screenshots) goes along to the new version by itself, because no release ships such a file.
+
+    public UpdateSource UpdateSource { get; } = new("rages4calm", "EarthBoundBeginningsSNESRecomp",
+        new Dictionary<string, string> { ["windows-x64"] = "earthbound-beginnings-{version}-windows-x64.zip" }, "EarthBound Beginnings Launcher.exe")
+    {
+        // For the tests: a list of releases at another address.
+        FeedOverride = Environment.GetEnvironmentVariable("EBBR_UPDATE_FEED") is { Length: > 0 } feed ? new Uri(feed) : null,
+    };
+    public string UpdateDataDirectory => Path.Combine(DataRoot, GameId);
+
+    /// <summary>A game that is open would go on saving in the old folder. Throwing undoes the update.</summary>
+    public void MigrateInstall(UpdateMigrationContext context)
+    {
+        if (GameProcess.IsRunning(context.PreviousInstall)) throw new UpdateException("Close the game first, then update.");
+    }
+
     // ---- the chosen edition. The kit opens on the first profile, so the last one played comes first.
 
     private static string EditionFile(string root) => Path.Combine(root, GameId, "edition.txt");
@@ -89,6 +107,14 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     /// <summary>Whether either edition is there.</summary>
     public static bool HoldsGame(string folder) => Edition.All.Any(edition => edition.IsIn(folder));
 
+    /// <summary>A game file kept in the game's folder comes along with an update. Once the old folder is gone, the copy here is meant.</summary>
+    private string Here(string path)
+    {
+        if (path.Length == 0 || !Path.IsPathFullyQualified(path) || File.Exists(path)) return path;
+        var copy = Path.Combine(GameFolder, Path.GetFileName(path));
+        return File.Exists(copy) ? copy : path;
+    }
+
     /// <summary>The file this edition was last played with, if it is still there and has the right size.</summary>
     private string SuggestedRom(Edition edition)
     {
@@ -96,8 +122,8 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         {
             var file = Path.Combine(GameFolder, edition.RomCache);
             if (File.Exists(file) && new FileInfo(file).Length < 8192
-                && File.ReadAllLines(file).Select(line => line.Trim().Trim('"')).FirstOrDefault(line => line.Length > 0) is { } path
-                && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
+                && File.ReadAllLines(file).Select(line => line.Trim().Trim('"')).FirstOrDefault(line => line.Length > 0) is { } line
+                && Here(line) is var path && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
         return "";
@@ -110,7 +136,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var stored = base.ReadSettings(profile);
         var values = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-        values[RomId] = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? rom.Clone() : OptionValue.From(SuggestedRom(Edition.Of(profile)));
+        values[RomId] = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? OptionValue.From(Here(rom.GetString()!)) : OptionValue.From(SuggestedRom(Edition.Of(profile)));
         var (native, revision) = NativeConfig.Read(GameFolder, Definition.Options.Where(option => option.Id != RomId));
         foreach (var pair in native) values[pair.Key] = pair.Value;
         Remember(profile);

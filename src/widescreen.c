@@ -44,8 +44,10 @@ enum {
     kRam_OamEnd = 0x0005,        /* end of the sprite list being built: $0700 or $0A00 */
     kRam_Bg1X = 0x0031, kRam_Bg1Y = 0x0033, kRam_Bg2X = 0x0035, kRam_Bg2Y = 0x0037,
     kRam_EntityScript = 0x0A62,  /* 30 objects, 2 bytes each; FFFF: free */
+    kRam_ScreenX = 0x0B16, kRam_ScreenY = 0x0B52,   /* per object: where on the screen */
     kRam_EntityX = 0x0B8E, kRam_EntityY = 0x0BCA,
     kRam_CurrentEntity = 0x1A42,
+    kRam_AnchorX = 0x009B, kRam_AnchorY = 0x009D, kRam_PieceY = 0x009F,   /* of the sprite being put in the list */
     kRam_PsiFrames = 0x1B9E,     /* not 0: a psychic effect is playing */
     kRam_PathState = 0x2C5E,     /* per object: FFFF wants a path to the leader, 1 has none */
     kRam_MapTiles = 0x436E,      /* number of the tile set that is loaded */
@@ -273,17 +275,28 @@ static void Camera(const Ppu *ppu, int layer)
 /* ---- objects ---- */
 
 static int s_hooks;       /* armed */
+static int s_keep;        /* see WideKeepPieces */
 static int s_side;        /* px the sides are wide while widescreen is on, else 0 */
 static int s_npc_pass;    /* see WideNpcColumn */
 
 /* A sprite's X has nine bits: too few once the sides are wide. The game works out sixteen before it keeps nine, so they
  * are noted there and matched to the sprites a picture shows. */
-typedef struct { uint8_t n, lo[128]; int16_t x[128]; } Build;
+typedef struct { uint8_t n, lo[128], y[128], party[128]; int16_t x[128]; } Build;
 static Build s_builds[8];
 static unsigned s_build;
 static struct { int now, before; } s_pieces;   /* sprites of the original width */
 
 static int SideTiles(void) { return (s_side + 7) >> 3; }
+
+/* The sprite belongs to someone of the party (objects 24 to 29): a shadow, ripple or mushroom goes where its owner does. */
+static int OfParty(void)
+{
+    for (unsigned i = 48; i < 60; i += 2) {
+        const uint16_t down = (uint16_t)(W(kRam_AnchorY) - W(kRam_ScreenY + i));
+        if (W(kRam_EntityScript + i) != 0xFFFF && W(kRam_AnchorX) == W(kRam_ScreenX + i) && (down == 0 || down == 8 || down == 16)) return 1;
+    }
+    return 0;
+}
 
 /* $C0:8D44, X: where the sprite goes in the list, A: its X. The game drops a piece past x = 255 here. One that a side
  * shows is kept, by saying it is left of the screen: the nine bits are the same. */
@@ -302,28 +315,40 @@ uint32 WidePiece(CpuState *cpu, uint32 pc24)
     Build *b = &s_builds[s_build];
     b->lo[slot] = (uint8_t)x;
     b->x[slot] = (int16_t)x;
+    b->y[slot] = g_ram[kRam_PieceY];
+    b->party[slot] = (uint8_t)OfParty();
     b->n = (uint8_t)(slot + 1);
     if (x >= -256 && x < 256) { s_pieces.now++; return 0; }
     const int left = s_pieces.before - s_pieces.now;   /* the console shows 128: those of the original picture come first */
     if (x >= 256 && x < 256 + s_side && (int)slot + (left > 0 ? left : 0) < 126) cpu->A |= 0xFF00;
+    else b->n = (uint8_t)slot;                         /* dropped: the next piece gets this place, if there is one */
     return 0;
 }
 
-static const Build *BuildShown(void)
+static const Build *BuildShown(const uint16_t *oam)
 {
     for (unsigned k = 0; k < 8; k++) {
         const Build *b = &s_builds[(s_build - k) & 7];
         unsigned i = 0;
-        while (i < b->n && (uint8_t)g_ppu->oam[2 * i] == b->lo[i]) i++;
+        while (i < b->n && oam[2 * i] == (b->lo[i] | b->y[i] << 8)) i++;
         if (b->n && i == b->n) return b;
     }
     return NULL;
 }
 
+/* Which sprites of a shown picture are the party's. */
+int WideParty(const uint16_t *oam, uint8_t party[128])
+{
+    const Build *b = BuildShown(oam);
+    if (!b) return 0;
+    memcpy(party, b->party, b->n);
+    return 1;
+}
+
 static void SpriteSides(int field)
 {
     uint8_t rh[16] = {0}, lh[16] = {0};
-    const Build *b = BuildShown();
+    const Build *b = BuildShown(g_ppu->oam);
     for (unsigned s = 0; s < 128; s++) {
         const int x = (g_ppu->oam[2 * s] & 0xFF) | (g_ppu->highOam[s >> 2] >> ((s & 3) * 2) & 1) << 8;
         int t = b && s < b->n ? b->x[s] : x < 256 ? x : x - 512;
@@ -474,7 +499,16 @@ static void Hooks(int side)
     if (!side == !s_hooks) return;
     s_hooks = side != 0;
     s_npc_pass = 0;
-    for (unsigned i = 0; i < sizeof kPlaces / sizeof *kPlaces; i++) snes_mod_hook_arm(0xC00000u | kPlaces[i], s_hooks);
+    for (unsigned i = 1; i < sizeof kPlaces / sizeof *kPlaces; i++) snes_mod_hook_arm(0xC00000u | kPlaces[i], s_hooks);
+    snes_mod_hook_arm(0xC00000u | kPlaces[0], s_hooks || s_keep);
+}
+
+/* smooth.c wants WideParty in the original width too. The hook only notes things there. */
+void WideKeepPieces(int on)
+{
+    if (s_keep == on) return;
+    s_keep = on;
+    snes_mod_hook_arm(0xC08D44, s_hooks || s_keep);
 }
 
 /* ---- the picture ---- */

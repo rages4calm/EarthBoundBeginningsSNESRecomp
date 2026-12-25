@@ -8,6 +8,12 @@
         "resolved": "0.20.0",
         "contentHash": "lxV8XL4M5CcvtQeKBvLJehoTVhH7v230tPNXVz/hx29NuIg2gz/euaT5JjgQYhG8QIZJBNy8Lh96APin/bzcew=="
       },
+      "Companion.Launcher.Updates": {
+        "type": "Direct",
+        "requested": "[0.20.0, 0.20.0]",
+        "resolved": "0.20.0",
+        "contentHash": "bIQF4gsFQE7tgsHm76sav34ZsZmXE1Uwwo6ko1UXLxpF3cePNGAM1hRR4eo2jwZJoSK5kPVvoCPn4eBUfq2EMQ=="
+      },
       "Companion.Launcher.Windows": {
         "type": "Direct",
         "requested": "[0.20.0, 0.20.0]",
@@ -53,11 +59,6 @@
         "dependencies": {
           "Companion.Launcher.Core": "0.20.0"
         }
-      },
-      "Companion.Launcher.Updates": {
-        "type": "Transitive",
-        "resolved": "0.20.0",
-        "contentHash": "bIQF4gsFQE7tgsHm76sav34ZsZmXE1Uwwo6ko1UXLxpF3cePNGAM1hRR4eo2jwZJoSK5kPVvoCPn4eBUfq2EMQ=="
       }
     }
   }

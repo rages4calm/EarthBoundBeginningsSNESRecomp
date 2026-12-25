@@ -4,6 +4,7 @@
 #include "config.h"
 #include "game_rtl.h"
 #include "port.h"
+#include "smooth.h"
 #include "widescreen.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
@@ -53,6 +54,11 @@ static const SnesDesktopHostGame kGameHost = {
     .native_widescreen   = 1,
     .widescreen_mod      = WideMod,
     .prepare_frame       = WidePrepareFrame,
+    .motion_record       = SmoothRecord,
+    .motion_game_bytes   = kSmoothBytes,
+    .motion_capture      = SmoothCapture,
+    .present_scale       = SmoothScale,
+    .draw_frame_scaled   = SmoothDraw,
 #ifdef EBBR_PLAYTEST
     .before_run_frame    = EbbrPlaytestBeforeFrame,
     .handle_event        = EbbrPlaytestEvent,
@@ -62,8 +68,9 @@ static const SnesDesktopHostGame kGameHost = {
 #undef main
 int main(int argc, char **argv)
 {
-    static SnesConfigBinding bindings[kWideBindingCount];
+    static SnesConfigBinding bindings[kWideBindingCount + kSmoothBindingCount];
     WideBindings(bindings);
-    ConfigSetBindings(bindings, kWideBindingCount);
+    SmoothBindings(bindings + kWideBindingCount);
+    ConfigSetBindings(bindings, kWideBindingCount + kSmoothBindingCount);
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 }

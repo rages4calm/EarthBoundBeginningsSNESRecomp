@@ -73,10 +73,11 @@ Each needs its own patched ROM and keeps its own saves.
 | **Widescreen:** 16:9, 21:9, 32:9 or as wide as your window. The sides show the real map, people and enemies. Nothing is stretched. [How it works](docs/WIDESCREEN.md) | off |
 | **Rewind:** step back through the last seconds | off |
 | **Screen shaders:** an old TV, an LCD, or sharper and smoother pixels | off |
+| **Smooth walking:** takes out the uneven scroll and the slowdown the original has while you walk. Two switches. [What they do](docs/PERFORMANCE.md) | **on** |
 | **Fast-forward** | only while you hold Tab |
 | Save states, controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | ready |
 
-**With the extras off, the game plays exactly like the ROM.** Story, text, balance and bugs are never changed. There are no cheats
+**With all of these off, the game plays exactly like the ROM.** Story, text, balance and bugs are never changed. There are no cheats
 and no mods.
 
 ## How far it has been checked
@@ -101,7 +102,9 @@ If it is empty, none has been published yet.
 4. Pick the edition at the top right, choose your patched game file on the Game page, then press Play. The launcher says so
    if a file belongs to the other edition. Your file is only read, never changed or copied.
 
-Saves are in the `saves` folder beside the game, and Redux's in `saves-redux`. To update, unpack the new download over the old folder.
+Saves are in the `saves` folder beside the game, and Redux's in `saves-redux`. To update, press
+**Check for updates** in the launcher: the new version goes in its own folder beside the old one, and your saves, settings and
+screenshots come along. Version 0.2.0 and older don't have that button. From those, unpack the new download over the old folder.
 
 ## Hotkeys
 

@@ -6,7 +6,7 @@ The Companion Launcher, in `launcher/`. It has only what is needed to play, for 
 |---|---|
 | Edition | Picked in the list at the top right, on every page: EBBR 1.2 or Redux. The launcher opens on the one used last |
 | Play, Game | Takes the player's own patched file for that edition, checked by SHA-256. A wrong file is explained: the other edition, EarthBound without a patch, a 512-byte header, the patch itself, another version |
-| Display | Fullscreen, window size, widescreen and its shape, shader, whole-number scaling, vertical sync |
+| Display | Fullscreen, window size, widescreen and its shape, smooth walking, no slowdown, shader, whole-number scaling, vertical sync |
 | Sound | On or off, volume |
 | Speed and rewind | Fast-forward speed, rewind and its length |
 | Keyboard | The key for each SNES button |
@@ -15,7 +15,7 @@ The Companion Launcher, in `launcher/`. It has only what is needed to play, for 
 | Controller | The button for each SNES button, the stick's deadzone, and extra buttons for fast-forward, rewind, settings, the save-state menu, and saving and loading slot 1 |
 | Saves | Backed up before each session, and restorable. Each edition has its own |
 | Credits | Every name on EBBR's site, with buttons to the site and its credits page, and ShadowOne333 for Redux |
-| Updates | Not made yet |
+| Updates | Looks for a new version on GitHub, shows what is new, and installs it after a click. **Check for updates** is on every page |
 | Patching the ROM in the launcher | Not made. The owner decides first. EBBR's site patches EBBR 1.2 in the browser |
 
 **Editions.** `launcher/Edition.cs` lists both, each with its program, checksum, `rom.cfg`, save folder and backup folder.
@@ -24,7 +24,8 @@ in 0.1.1 is still chosen. The edition used last is in `edition.txt`, beside the 
 missing, the launcher says so and the other edition still plays.
 
 **Settings.** `launcher/NativeConfig.cs` lists every row and its `config.ini` key. Both editions share that file. Only
-changed keys are written; everything else in the file stays. Widescreen, the shader and rewind start off. The shader list
+changed keys are written; everything else in the file stays. Widescreen, the shader and rewind start off. Smooth walking
+and no slowdown start on; smooth walking is greyed out while a shader is chosen. The shader list
 is what is in `assets/shaders` beside the game. `launcher/config.default.ini` must equal `kPortDefaultConfig` in
 `src/port.c`; a test compares them. A file from 0.1.1 gets the fast-forward and rewind keys with the first change here,
 the same way the game itself does it.
@@ -39,6 +40,18 @@ deadzone. `config.ini` decides: buttons edited there by hand show up in the laun
 is fixed in the game. The page needs an `SDL3.dll` beside the game to see a plugged-in controller. The game has SDL3 built
 in, so there is none yet: buttons are picked from the lists instead of pressed.
 
+**Updates.** The shared launcher does the work; `launcher/GameAdapter.cs` only says where the releases are and what the zip
+is called (`earthbound-beginnings-VERSION-windows-x64.zip`, from `tools/package_release.py`; a test compares the two).
+- It looks once when it starts, which can be switched off on the page. Nothing is downloaded before the player clicks.
+- A download whose SHA-256 is not the published one is refused.
+- The new version goes in its own folder beside the old one. The old folder stays as it was.
+- Every file a release does not ship is copied along: both editions' saves, `config.ini`, `keybinds.ini`, `rom.cfg`,
+  screenshots, and anything the player put there. **So a release must never ship a file players change.**
+- Programs of the old version stay behind, and the new version's own files are never replaced.
+- It waits while the game is open. Shortcuts to the old launcher open the new one.
+- The chosen game files stay chosen. One that was in a deleted old folder is found in the new folder.
+- 0.2.0 and older have no updater: those players download one more time by hand.
+
 **Credits.** `launcher/EbbrCredits.cs` holds the names, checked line for line against the saved pages of
 <https://ebbr.neocities.org>. "Testers" is left out because the site itself hides that section. Check the list again
 for every new EBBR version. For Redux only ShadowOne333 is known to us; add no name without a source.
@@ -49,5 +62,6 @@ The packages of the shared Companion Launcher, 0.20.0, come from the sibling fol
     cd launcher/tests && dotnet run -c Release       hidden, opens no browser
     python -B tools/play_copy.py                     also puts the launcher beside the owner's copy
 
-The tests can also use `EBBR_ROM`, `EBBR_REDUX_ROM`, `EBBR_CLEAN_ROM`, `EBBR_SITE` (saved site pages) and `EBBR_SHOTS`
-(pictures of the pages). Without them those checks are skipped, and the output says which.
+The tests can also use `EBBR_ROM`, `EBBR_REDUX_ROM`, `EBBR_CLEAN_ROM`, `EBBR_SITE` (saved site pages), `EBBR_SHOTS`
+(pictures of the pages) and `EBBR_LIVE_FEED=1` (reads the published releases on GitHub). All other update tests use
+made-up releases in a temporary folder, through `EBBR_UPDATE_FEED`. Without them those checks are skipped, and the output says which.

@@ -1,7 +1,27 @@
 # Speed and smoothness
 
-Only what runs around the game is tuned: how the program is compiled, and when a finished picture is shown. The game's own
-speed, slowdown, loading and transitions are the original's and stay that way.
+How the program is compiled, and when a finished picture is shown, never change the game. Its loading, transitions, and the
+slowdown in battles and scenes are the original's and stay that way. Walking has two settings of its own:
+
+## Walking
+
+EarthBound has two stutters that EBBR and Redux inherited. The owner asked for both to be fixed, so both fixes start on.
+Switch them off in the settings menu (Esc) or on the launcher's Display page, and the picture and the timing are the console's again.
+
+| Setting | The original | With it on |
+|---|---|---|
+| **Smooth walking** | He walks 1.375 pixels a frame (0.972 each way on a diagonal), but the console scrolls whole pixels: 1, 1, 2, 1, 2 ... | The map is drawn at his exact place, to a quarter of a pixel: 1.25, 1.5, 1.25 ... |
+| **No slowdown** | In a busy place the console misses frames, and the map stands still: 56 of 326 frames in one town | None in that town. Only while he walks |
+
+- **Smooth walking changes only the picture.** After 4,000 frames of random walking in three places the game's memory was the
+  same with it on and off. The party stays where the game draws it. No pictures are made up in between. EarthBound Companion does the same.
+- **It does nothing while a screen shader is chosen.** The toolkit draws shaders from the console's own picture.
+- **No slowdown changes the game's timing a little,** as the console's late frames did, so chance can fall differently.
+- It costs 1 ms a frame in 4:3 and 2.5 ms at 32:9 on the PC below. A frame has 16.6 ms.
+
+`tests/check_smooth.py` walks in all eight directions and measures the pictures that go to the screen. The code is `src/smooth.c`.
+
+## Measurements
 
 Measured 2026-12-23 on one PC (Core Ultra 7 265F, RTX 5070), 0.1.1 against 0.1.0:
 

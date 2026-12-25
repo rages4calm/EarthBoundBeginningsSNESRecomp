@@ -15,6 +15,7 @@
 #include "snes_osd.h"
 #include "snes_rewind.h"
 #include "snes_settings_menu.h"
+#include "smooth.h"
 #include "widescreen.h"
 
 /* Written once, when the player has no config.ini. */
@@ -69,6 +70,10 @@ const char kPortDefaultConfig[] =
     "[Widescreen]\n"
     "Enabled = 0\n"
     "Shape = fit\n"
+    "\n"
+    "[Scrolling]\n"
+    "Smooth = 1\n"
+    "NoSlowdown = 1\n"
     "\n"
     "[GamepadMap]\n"
     "EnableGamepad1 = true\n"
@@ -205,6 +210,8 @@ void PortOnMachineReady(void)
          .help = "Step back a few seconds with the rewind key (F8, unless you changed it) or Select + right stick. Uses more memory."},
         {.kind = kSnesSetting_Choice, .label = "REWIND LENGTH", .indent = 1, .get = DepthGet, .set = DepthSet, .choices = kDepthNames, .count = kDepthCount,
          .dimmed = RewindOff, .help = "How far back you can go. Longer uses more memory."},
+        {.kind = kSnesSetting_Header, .label = "WALKING"},
     };
     for (unsigned i = 0; i < sizeof kRows / sizeof *kRows; i++) snes_settings_menu_add(&kRows[i]);
+    SmoothAddSetting();
 }

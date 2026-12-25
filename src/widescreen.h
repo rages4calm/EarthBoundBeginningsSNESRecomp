@@ -2,6 +2,8 @@
 #ifndef WIDESCREEN_H
 #define WIDESCREEN_H
 
+#include <stdint.h>
+
 #include "mod_hook.h"
 
 struct SnesWidescreenMod;
@@ -13,6 +15,8 @@ void WideAfterConfig(void);
 const struct SnesWidescreenMod *WideMod(void);
 void WidePrepareFrame(int drawable_w, int drawable_h, int *frame_w, int *frame_h);
 void WideDrawPpuFrame(void);
+void WideKeepPieces(int on);
+int WideParty(const uint16_t *oam, uint8_t party[128]);   /* 0: this picture is not one the game's list made */
 
 /* mod_hook callbacks, declared in recomp/bankc0.cfg and recomp-redux/bankc0.cfg. */
 uint32 WidePiece(CpuState *cpu, uint32 pc24);

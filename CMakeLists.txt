@@ -58,6 +58,7 @@ add_executable(${GAME}
     src/host_contract.c
     src/game_rtl.c
     src/port.c
+    src/smooth.c
     src/gen_stubs.c
 )
 file(GLOB WIDESCREEN_SOURCES CONFIGURE_DEPENDS src/widescreen*.c)

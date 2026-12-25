@@ -19,6 +19,7 @@
  *   check-<t>-<frame>.sav   every 10 minutes of play
  */
 #include "playtest.h"
+#include "smooth.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -267,6 +268,7 @@ static void SessionHeader(void) {
     if (s_start_srm >= 0) fprintf(s_log, "# start SRAM: start-%lld.srm (%ld bytes, saves/save.srm at launch)\n", s_session, s_start_srm);
     else fprintf(s_log, "# start SRAM: none (no saves/save.srm at launch)\n");
     HeaderFile("config.ini");
+    fprintf(s_log, "# without slowdown: %d\n", SmoothNoSlowdown());   /* tools/replay.py */
     fprintf(s_log, "# frame event party x y - [files] [#mark] (party $98A4, x $9877, y $987B)\n");
     fflush(s_log);
 }

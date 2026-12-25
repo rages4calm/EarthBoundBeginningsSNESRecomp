@@ -34,6 +34,7 @@
 
 #include "game_rtl.h"
 #include "playtest.h"
+#include "smooth.h"
 #include "widescreen.h"
 
 #include "beam_frame_driver.h"
@@ -43,6 +44,7 @@
 void GameRunOneFrame(void)
 {
     snes_beam_frame_driver_run_frame();
+    SmoothAfterRun();
 }
 
 void GameDrawPpuFrame(void)
@@ -76,6 +78,12 @@ void GameSessionReset(void)
     snes_beam_frame_driver_reset();
 }
 
+static void GameStateLoaded(uint32_t version)
+{
+    snes_beam_frame_driver_state_loaded(version);
+    SmoothStateLoaded();
+}
+
 const RtlGameInfo kGameInfo = {
 #ifdef EBBR_REDUX
     .title = "ebbr-redux",
@@ -90,7 +98,7 @@ const RtlGameInfo kGameInfo = {
     .hardware_reset = &GameSessionReset,
     .state_save_extra = &snes_beam_frame_driver_state_save,
     .state_load_extra = &snes_beam_frame_driver_state_load,
-    .on_state_loaded = &snes_beam_frame_driver_state_loaded,
+    .on_state_loaded = &GameStateLoaded,
     .snapshot_guard_identity = &snes_beam_frame_driver_state_identity,
     .snapshot_preflight = &snes_beam_frame_driver_state_preflight,
 };

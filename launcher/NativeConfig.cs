@@ -4,7 +4,7 @@ using Companion.Launcher.Core;
 
 /// <summary>
 /// The settings the launcher shares with both editions: keys of config.ini beside the game (read by the toolkit's
-/// runner/src/desktop/config.c, and [Widescreen] by the port itself), and keybinds.ini (runner/src/keybinds.c). Only
+/// runner/src/desktop/config.c, and [Widescreen] and [Scrolling] by the port itself), and keybinds.ini (runner/src/keybinds.c). Only
 /// changed keys are written; everything else in the files stays as it is. To add a row, add a line to <see cref="Fields"/>.
 /// The controller's buttons are in GameAdapter.Controller.cs.
 /// </summary>
@@ -12,7 +12,7 @@ public static class NativeConfig
 {
     public const string FileName = "config.ini", KeybindsName = "keybinds.ini";
     public const string SpeedPage = "Speed and rewind", KeyboardPage = "Keyboard", HotkeysPage = "Hotkeys", InputPage = "Input";
-    public const string WideId = "wide.enabled", ShapeId = "wide.shape", ShaderId = "video.shader";
+    public const string WideId = "wide.enabled", ShapeId = "wide.shape", ShaderId = "video.shader", SmoothId = "video.smooth_walking", NoSlowdownId = "video.no_slowdown";
     public const string TurboKeyId = "key.turbo", TurboSpeedId = "game.turbo_speed", RewindId = "game.rewind", RewindLengthId = "game.rewind_length", RewindKeyId = "key.rewind";
     public const string SettingsGestureId = "input.settings_gesture", RewindGestureId = "input.rewind_gesture";
 
@@ -48,6 +48,10 @@ public static class NativeConfig
         Choice("Widescreen", "Shape", ShapeId, "Display", "Widescreen shape", "fit",
             "How wide the picture gets.",
             ("fit", "Fit the screen"), ("16:9", "16:9"), ("21:9", "21:9"), ("32:9", "32:9")),
+        Bool("Scrolling", "Smooth", SmoothId, "Display", "Smooth walking", true,
+            "Takes out the original game's uneven scroll while you walk. Walking speed stays the same."),
+        Bool("Scrolling", "NoSlowdown", NoSlowdownId, "Display", "No slowdown", true,
+            "Takes out the original game's slowdown while you walk in busy places. Battles and scenes keep their timing."),
         Choice("Graphics", "Shader", ShaderId, "Display", "Shader", "",
             "A look for the picture, such as an old TV or smoother pixels.",
             ("", "None")) with { Open = true },
@@ -150,6 +154,7 @@ public static class NativeConfig
     {
         var answer = new OptionAvailability();
         if (!values[WideId].GetBoolean()) answer.Disable(ShapeId, "Only used with Widescreen on.");
+        if (values[ShaderId].GetString() is { Length: > 0 }) answer.Disable(SmoothId, "Does nothing while a shader is chosen.");
         if (!UsesOpenGl(folder)) answer.Disable(ShaderId, "Shaders need the OpenGL renderer. config.ini names another one: set Renderer = auto under [Graphics].");
         else if (!Directory.Exists(Path.Combine(folder, "assets", "shaders"))) answer.Note(ShaderId, "The assets/shaders folder is missing. Unpack the whole download again.");
         if (!values[RewindId].GetBoolean())

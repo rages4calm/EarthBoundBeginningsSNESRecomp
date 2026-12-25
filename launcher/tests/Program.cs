@@ -7,7 +7,7 @@ using Companion.Launcher.Core;
 using Companion.Launcher.Input;
 using Companion.Launcher.Windows;
 
-internal static class Tests
+internal static partial class Tests
 {
     private static int passed;
     private static void Check(bool ok, string what)
@@ -28,12 +28,15 @@ internal static class Tests
         try
         {
             foreach (var edition in Edition.All) File.WriteAllText(Path.Combine(game, edition.ExeName), "stand-in");
+            NoReleases = Feed(Path.Combine(work, "no-releases.json"));
+            Environment.SetEnvironmentVariable("EBBR_UPDATE_FEED", NoReleases);      // no launcher in here may ask GitHub
             Settings(work, game);
             Keys(work, game);
             Buttons(work, game);
             Editions(work, game);
             Roms(work, game);
             Pages(work, game);
+            Updates(work);
             SitePages();
             Console.WriteLine(passed + " checks passed");
             return 0;
@@ -97,6 +100,20 @@ internal static class Tests
         before = adapter.ReadSettings(Edition.Ebbr.Profile);
         adapter.ApplySettings(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.ShaderId, "")), before.Revision);
         Check(IniDocument.Parse(File.ReadAllText(ini)).Get("Graphics", "Shader") == "", "None empties the shader");
+
+        // Smooth walking: on from the start, also with a file from before it was there, and of no use with a shader.
+        before = adapter.ReadSettings(Edition.Ebbr.Profile);
+        Check(!File.ReadAllText(ini).Contains("[Scrolling]") && before.Values[NativeConfig.SmoothId].GetBoolean(), "smooth walking is on, also with an older config.ini");
+        adapter.ApplySettings(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.SmoothId, false)), before.Revision);
+        before = adapter.ReadSettings(Edition.Redux.Profile);
+        Check(IniDocument.Parse(File.ReadAllText(ini)).Get("Scrolling", "Smooth") == "0" && !before.Values[NativeConfig.SmoothId].GetBoolean(), "switching it off is written for both editions");
+        adapter.ApplySettings(Edition.Redux.Profile, With(before.Values, (NativeConfig.SmoothId, true)), before.Revision);
+        Check(IniDocument.Parse(File.ReadAllText(ini)).Get("Scrolling", "Smooth") == "1", "and on again");
+        Check(!adapter.CheckOptions(Edition.Ebbr.Profile, before.Values).Options.ContainsKey(NativeConfig.SmoothId)
+            && adapter.CheckOptions(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.ShaderId, "assets/shaders/crt-soft.glslp"))).Options.ContainsKey(NativeConfig.SmoothId), "it is greyed out only while a shader is chosen");
+        Check(Source("src", "smooth.c").Contains(".section = \"Scrolling\", .key = \"Smooth\""), "the game reads that key");
+        Check(before.Values[NativeConfig.NoSlowdownId].GetBoolean() && !adapter.CheckOptions(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.ShaderId, "assets/shaders/crt-soft.glslp"))).Options.ContainsKey(NativeConfig.NoSlowdownId)
+            && Source("src", "smooth.c").Contains(".section = \"Scrolling\", .key = \"NoSlowdown\""), "no slowdown is on, also with a shader, and the game reads its key");
 
         // A file from 0.1.1, opened in the launcher before the new game has run.
         const string old = "[KeyMap]\nTurbo = None\nRewind = None\n";
