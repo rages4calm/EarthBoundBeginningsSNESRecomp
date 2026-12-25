@@ -56,7 +56,7 @@ is called (`earthbound-beginnings-VERSION-windows-x64.zip`, from `tools/package_
 <https://ebbr.neocities.org>. "Testers" is left out because the site itself hides that section. Check the list again
 for every new EBBR version. For Redux only ShadowOne333 is known to us; add no name without a source.
 
-The packages of the shared Companion Launcher, 0.20.0, come from the sibling folder `CompanionLauncher/packages`.
+The packages of the shared Companion Launcher, 0.20.2, come from the sibling folder `CompanionLauncher/packages`.
 
     cd launcher && dotnet build -c Release
     cd launcher/tests && dotnet run -c Release       hidden, opens no browser
