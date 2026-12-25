@@ -10,6 +10,9 @@ places that have the same bytes at the same address in both ROMs.
 | 21:9 | 448 x 224, 96 more on each side |
 | 32:9 | 682 x 224, 213 more on each side |
 
+With whole-number scaling the picture is smaller than most windows. "Fit" then shows more at the sides instead of leaving them black:
+410 pixels instead of 342 in a 1920 x 1080 window. The fixed shapes keep their width.
+
 Nothing is stretched, zoomed or redrawn. The middle 256 columns are the original picture.
 
 ## What the sides show
@@ -38,10 +41,31 @@ With widescreen off, none of this code runs, and memory and picture are the orig
     python -B tests/check_widescreen.py                                     the recorded opening, up to and in the first battle
     python -B tests/check_widescreen.py --at 2688,2368 --by 3,1             start somewhere and glide
     python -B tests/check_widescreen.py --spread 48 --by 3,2                all over the world
+    python -B tests/check_widescreen.py --house                             the rooms upstairs in the first house
+    python -B tests/check_widescreen.py --rooms 12 --skip 0 --tour --twin   rooms behind the doors of the game
+    python -B tests/check_widescreen.py --spread 12 --skip 0 --tour --twin  the same, all over the world
     python -B tests/check_widescreen.py --mash --fight 78 --psi 14,18,22    psychic attacks
 
 `--shape 32:9` and `--edition redux` work with all of them. Each reports whether the middle is the original picture, and
 whether the tiles shown at the sides are the ones the game itself put there when they scrolled in.
+
+`--tour` moves the camera to all four sides and holds what a side showed against the original picture once it has got there: is a
+side black although the room goes on, or does it show something that is not connected to the room? `--twin` plays the same
+moments in 4:3 and compares who is there and how each sprite is drawn, with its priority. The first was tried on two builds that were broken on purpose, and caught both.
+
+## Measured 2026-12-24
+
+EBBR 1.2, 16:9, looking to all four sides: 72 rooms behind doors and 24 places all over the world. No side cut off, nothing from another
+room, no wrong tile, nobody missing, and the middle is the original in every line. The three places in the first house: the same at 16:9
+and 32:9. Redux, 16:9: the first house and 8 rooms, the same result.
+
+Fixed that day: a narrow strip of the next room could show at the far side of a room, such as the hallway beside the hero's room.
+
+The doll in the first house can lose its head in front of the bench. The map says there that the upper half of whoever stands on that spot is
+hidden. Put there with that mark, the doll is drawn without its head by the original in the reference emulator too, exactly as in
+the port in 4:3 and in widescreen, so it stays.
+
+If a script moves the camera through walls, the game can stop for half a second, with or without widescreen. The sides can be black that long.
 
 ## Measured 2026-12-23
 

@@ -140,8 +140,23 @@ void WidePrepareFrame(int drawable_w, int drawable_h, int *frame_w, int *frame_h
     if (s_set[kSet_Shape] == SNES_WIDESCREEN_FIT) ratio = drawable_w > 0 && drawable_h > 0 ? (double)drawable_w / drawable_h : 4.0 / 3.0;
     if (ratio > 32.0 / 9.0) ratio = 32.0 / 9.0;
     if (ratio < 4.0 / 3.0) ratio = 4.0 / 3.0;
-    *frame_w = SnesDisplayAspect_ComputeAdaptiveFrame(256, 224, kPpuMaxFrameWidth, ratio,
-                                                      SnesDisplayAspect_Clamp(g_config.display_aspect)).width;
+    const SnesDisplayAspect aspect = SnesDisplayAspect_Clamp(g_config.display_aspect);
+    int across, down, whole = 0;
+    SnesDisplayAspect_GetPixelAspect(aspect, &across, &down);
+    if (s_set[kSet_Shape] == SNES_WIDESCREEN_FIT && g_config.integer_scaling) {
+        /* Whole-number scaling makes the picture smaller than the window: show more at the sides instead of black. */
+        whole = drawable_h / 224;
+        while (whole > 1 && (int64_t)256 * across * whole > (int64_t)drawable_w * down) whole--;
+        if (whole && ratio > 4.0 / 3.0) ratio = (double)drawable_w / (whole * 224);
+        if (ratio > 32.0 / 9.0) ratio = 32.0 / 9.0;
+    }
+    *frame_w = SnesDisplayAspect_ComputeAdaptiveFrame(256, 224, kPpuMaxFrameWidth, ratio, aspect).width;
+    for (; whole && *frame_w > 256; *frame_w -= 2) {      /* a pixel too wide, and it would drop to the next smaller scale */
+        SnesDisplayViewport v;
+        SnesDisplayAspect_ComputeViewport(*frame_w, 224, drawable_w, drawable_h, aspect, false, false, &v);
+        SnesDisplayAspect_ApplyIntegerScaling(*frame_w, 224, aspect, &v);
+        if (v.height >= whole * 224) break;
+    }
 }
 
 /* ---- the map ---- */
@@ -200,7 +215,7 @@ static int Blank(const Ppu *ppu, int bx, int by);
 
 /* ---- rooms ---- */
 
-static struct { WsRegion *region; uint32_t scene; int have; int8_t blank[1024]; const Ppu *ppu; } s_rooms;
+static struct { WsRegion *region; uint32_t scene; int have; int8_t blank[1024]; } s_rooms;   /* blank: 1, 0, -1 not asked yet */
 
 /* A block that shows nothing: every pixel of both layers is see-through or one dark colour. */
 static int Dark(const Ppu *ppu, unsigned colour)
@@ -248,8 +263,8 @@ static void RoomsUpdate(const Ppu *ppu, uint32_t scene)
 /* Something that belongs to another room than the one in the original picture. */
 static int OtherRoom(int bx, int by)
 {
-    return s_rooms.have && bx >= 0 && by >= 0 && bx < kBlocksWide && by < kBlocksHigh && s_rooms.blank[BlockAt(bx * 4, by * 4) & 1023] == 0
-        && !WsRegionHas(s_rooms.region, bx, by);
+    return s_rooms.have && bx >= 0 && by >= 0 && bx < kBlocksWide && by < kBlocksHigh && !WsRegionHas(s_rooms.region, bx, by)
+        && !Blank(g_ppu, bx, by);
 }
 
 static WsShadowSource Provide(void *context, uint32_t tile_x, uint32_t tile_y, uint16_t *entry)
@@ -611,6 +626,7 @@ static void Shot(int width)
     snprintf(name, sizeof name, "shown/%06d.ppm", snes_frame_counter);
     FILE *f = fopen(name, "wb");
     if (!f) return;
+    fprintf(stderr, "[shot] %d camera %d %d %s\n", snes_frame_counter, s_cam[0].x, s_cam[0].y, s_pic.show);
     fprintf(f, "P6\n%d 224\n255\n", width);
     for (int y = 0; y < 224; y++)
         for (int x = 0; x < width; x++) {
