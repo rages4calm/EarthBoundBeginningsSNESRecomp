@@ -71,5 +71,6 @@ key. The files appear after the first start.
 ## What the port adds, and what it starts with
 
 Widescreen, rewind and the screen shader are **off** until you switch them on, in the launcher or with Esc in the game.
-Fast-forward only runs while its key is held. With all of that off, the game plays exactly like the ROM.
+Fast-forward only runs while its key is held. **Smooth walking** and **No slowdown** start on: they take out the original's stutter
+while you walk, and can be switched off in the same places. With all of that off, the game plays exactly like the ROM.
 There are no cheats and no mods.

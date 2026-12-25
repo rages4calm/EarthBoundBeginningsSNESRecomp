@@ -5,7 +5,8 @@ engine. The game's own code is recompiled to run on your PC, with no emulator ne
 
 > [!IMPORTANT]
 > **Widescreen is 100% optional, and it is off until you turn it on.** You never need it. Out of the box you get the original 4:3
-> picture, exactly as the ROM draws it. The same goes for rewind and the screen shaders.
+> picture. Rewind and the screen shaders are off too. The one thing that starts on is the fix for the original's stutter while you walk,
+> and you can switch that off as well.
 
 ## Screenshots
 
@@ -91,8 +92,7 @@ This is a young port, so be ready for problems and tell me about them.
 
 ## How to play (Windows, 64-bit)
 
-Downloads will be on the [Releases page](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/releases).
-If it is empty, none has been published yet.
+Download the newest version from the [Releases page](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/releases/latest).
 
 1. Install Microsoft's [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) if you don't have it.
 2. Apply the patch of the edition you want to your own EarthBound (USA) ROM: EBBR 1.2's, which
