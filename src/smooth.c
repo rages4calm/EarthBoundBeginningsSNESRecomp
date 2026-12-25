@@ -49,7 +49,15 @@ enum { kWalkingFor = 8 };
 static int s_walking, s_fresh = 1;
 
 void SmoothStateLoaded(void) { s_fresh = 1; }
-int SmoothNoSlowdown(void) { return s_no_slowdown; }
+
+/* Whether this session plays without slowdown: recorded buttons, for one, normally do not. */
+int SmoothNoSlowdown(void)
+{
+    snes_beam_frame_driver_set_native_pace(s_no_slowdown);
+    const int on = snes_beam_frame_driver_native_pace_active();
+    snes_beam_frame_driver_set_native_pace(false);
+    return on;
+}
 
 static void Slowdown(void)
 {
