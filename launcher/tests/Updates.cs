@@ -210,6 +210,24 @@ internal static partial class Tests
             Check(found is { IsNewer: true, PublishedReleases: >= 3, Latest: { } latest } && latest.Package.Name == $"earthbound-beginnings-{latest.Version}-windows-x64.zip" && latest.Package.Sha256 is { Length: 64 } && latest.ChecksumFile is not null && latest.Package.Url.Host == "github.com",
                 $"the published releases can be read: {found.Latest?.Tag}, {found.Latest?.Package.Name}, {found.Latest?.Package.Size} bytes, {found.Latest?.Package.Sha256}");
         }
+        // And installed for real, over a stand-in for 0.2.0 with the player's files.
+        var home = Path.Combine(Directory.CreateDirectory(Path.Combine(work, "live")).FullName, "earthbound-beginnings-0.2.0-windows-x64");
+        foreach (var (file, text) in Shipped("0.2.0").Concat(mine)) Put(home, file, text);
+        Environment.SetEnvironmentVariable("EBBR_UPDATE_FEED", null);
+        var player = new GameAdapter(data, home);
+        Environment.SetEnvironmentVariable("EBBR_UPDATE_FEED", NoReleases);
+        using (var service = Service(player, home, "0.2.0"))
+        {
+            var latest = service.CheckAsync().GetAwaiter().GetResult().Latest!;
+            var result = service.DownloadAndInstallAsync(latest).GetAwaiter().GetResult();
+            var now = Contents(result.NewDirectory);
+            Check(Path.GetFileName(result.NewDirectory) == $"earthbound-beginnings-{latest.Version}-windows-x64" && result.Warnings.Count == 0
+                && System.Diagnostics.FileVersionInfo.GetVersionInfo(Path.Combine(result.NewDirectory, Launcher)).ProductVersion == latest.Version.ToString()
+                && Edition.All.All(edition => new FileInfo(Path.Combine(result.NewDirectory, edition.ExeName)).Length > 50_000_000), $"{latest.Tag} is downloaded from GitHub and installed");
+            Check(mine.All(file => File.ReadAllText(Path.Combine(result.NewDirectory, file.Key)) == file.Value), "with the player's saves, settings and files in it");
+            var kept = Environment.GetEnvironmentVariable("EBBR_LIST");
+            if (kept is { Length: > 0 }) File.WriteAllLines(kept, now.Select(file => file.Value.ToLowerInvariant() + "  " + file.Key));
+        }
     }
 
     // ---- a launcher window nobody sees
