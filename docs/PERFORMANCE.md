@@ -19,6 +19,12 @@ Switch them off in the settings menu (Esc) or on the launcher's Display page, an
 - **No slowdown changes the game's timing a little,** as the console's late frames did, so chance can fall differently.
 - It costs 1 ms a frame in 4:3 and 2.5 ms at 32:9 on the PC below. A frame has 16.6 ms.
 
+- **Edges are softened by about one screen pixel** while smooth walking is on and no shader is chosen. A window is rarely a
+  multiple of the game's picture, and pixels that are 4 wide in one place and 5 in the next shimmer when the map moves over
+  them. This way an edge is within about 0.1 of a screen pixel of its place instead of up to 1. Off keeps every pixel hard.
+- **Things in front of the party cover it as in the original.** What covers is decided tile by tile, so between two tiles a
+  row of the party's shadow could show as a thin line. `tests/check_behind.py` walks behind things and looks for such lines.
+
 `tests/check_smooth.py` walks in all eight directions and measures the pictures that go to the screen. The code is `src/smooth.c`.
 
 ## Measurements
