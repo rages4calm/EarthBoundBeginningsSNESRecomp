@@ -53,12 +53,19 @@ Buttons go by where they are, as on a SNES pad: A is the right one, B the bottom
 
 ## Changing them
 
-Close the game, then open the launcher. A change is saved at once and counts for both editions.
+In the game or in the launcher; both change the same settings. A change is saved at once and counts for both editions.
+
+**In the game:** press **Esc** (Select + L on a controller) and choose **Controls**. Pick a row and the Key or Gamepad column,
+press **Enter** or **A**, then the new key or button. **Delete** or **X** takes it away. Fast-forward, rewind, the settings, save
+states, pause, fullscreen and the screenshot can also be on Shift, Ctrl or Alt with a key, or on two buttons held together.
+**Everything back to default** is at the end of the list.
+
+**In the launcher**, with the game closed:
 
 - **Keyboard**: the keys for the SNES buttons
 - **Hotkeys**: the keys in the first table
-- **Controller**: the controller's buttons, and extra ones for fast-forward, rewind, the settings and save states. Click
-  **Remap** first
+- **Controller**: the controller's buttons, and extra ones for fast-forward, rewind, the settings, save states, pause,
+  fullscreen and the screenshot. Click **Remap** first
 - **Input**: other button pairs for the settings and rewind. Select + R always opens the save-state menu
 
 Click a key and press the new one. **Delete** leaves it without a key. If two things use the same key, the launcher says so.

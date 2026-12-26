@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from compare_builds import EXES, HIDDEN, LOW_PRIORITY, ROM  # noqa: E402
+from compare_builds import EXES, HIDDEN, LOW_PRIORITY, ROM, SAVES  # noqa: E402
 
 EXE = (ROOT / EXES["native"]).with_suffix(".exe" if os.name == "nt" else "")
 OUT = ROOT / "runs" / f"check-hotkeys-{time.strftime('%Y%m%d-%H%M%S')}"
@@ -40,7 +40,7 @@ def setting(d, name):
 
 def main():
     def states(d):
-        return sorted(f.name for f in (d / "saves").glob("*.sav"))
+        return sorted(f.name for f in (d / SAVES["native"]).glob("*.sav"))
     checks = []
     d, log = run("slots", ["wait 300"] + [x for k in (1, 2, 3, 4) for x in (f"key shift+F{k} 3", "wait 20")] + ["key F1 3", "wait 20", "quit"])
     checks.append((states(d) == [f"save{i}.sav" for i in range(4)], f"Shift+F1 to F4 save slots 1 to 4 {states(d)}"))

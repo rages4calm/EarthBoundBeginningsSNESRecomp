@@ -205,6 +205,16 @@ internal static partial class Tests
         var made = IniDocument.Parse(File.ReadAllText(binds));
         Check(made.Get("player1", "y") == "J" && made.Get("player1", "select") == "Right Shift" && rows.Count(row => row.Section == "Keyboard" && made.Get("player1", row.Id[4..]) is not null) == 12, "without a keybinds.ini a whole one is made");
 
+        // Keys changed on the game's own Controls page (tests/check_controls_page.py leaves its files).
+        if (Environment.GetEnvironmentVariable("EBBR_PAGE_FILES") is { Length: > 0 } page)
+        {
+            File.Copy(Path.Combine(page, "config.ini"), ini, true); File.Copy(Path.Combine(page, "keybinds.ini"), binds, true);
+            var expected = new Dictionary<string, string> { ["pad.b"] = "G", ["key.turbo"] = "Shift+T", ["key.save1"] = "F9", ["key.load1"] = "None", ["key.screenshot"] = "F8", ["key.rewind"] = "None", ["key.pause_dimmed"] = "O", ["pad.up"] = "I", ["pad.down"] = "K", ["pad.left"] = "J", ["pad.right"] = "L", ["pad.start"] = "M" };
+            var off = rows.Where(row => Now()[row.Id].GetString() != (expected.TryGetValue(row.Id, out var key) ? key : row.DefaultValue.GetString())).Select(row => row.Id + "=" + Now()[row.Id].GetString()).ToArray();
+            Check(off.Length == 0, "every key changed in the game shows in the launcher, and no other key moved " + string.Join(" ", off));
+        }
+        else Console.WriteLine("--  not checked: the game's Controls page (EBBR_PAGE_FILES)");
+
         // The names the game reads.
         var config = Source("snesrecomp", "runner", "src", "desktop", "config.c");
         var names = new[] { "SettingsMenu", "Turbo", "Rewind", "SaveStateMenu", "PauseDimmed", "Pause", "Reset", "Fullscreen", "WindowBigger", "WindowSmaller", "VolumeUp", "VolumeDown", "Screenshot" };
@@ -228,7 +238,7 @@ internal static partial class Tests
         string Refused() { try { adapter.ExportToRuntime(profile, pad); } catch (InvalidOperationException error) { return error.Message; } return ""; }
 
         var fresh = ControllerConfiguration.CreateDefault(adapter.InputActions).DefaultProfile;
-        Check(adapter.InputActions.Count == 18 && adapter.InputActions.All(action => One(action.Id) == fresh.BindingsFor(action.Id).FirstOrDefault()?.ToString()), "the game's own buttons are the page's defaults, and the shortcuts start empty");
+        Check(adapter.InputActions.Count == 21 && adapter.InputActions.All(action => One(action.Id) == fresh.BindingsFor(action.Id).FirstOrDefault()?.ToString()), "the game's own buttons are the page's defaults, and the shortcuts start empty");
         adapter.ExportToRuntime(profile, pad);
         Check(File.ReadAllText(ini) == head + line + tail, "saving without a change writes nothing");
 
@@ -256,6 +266,18 @@ internal static partial class Tests
         pad = new ControllerConfigurationStore(adapter.ControllerConfigurationPath(profile)).Read().Item1!;
         Check(One("ebbr.pad.turbo") == new PadBinding(PhysicalControl.LeftTrigger).ToString() && Math.Abs(pad.DefaultProfile.LeftStick.InnerDeadzone - 0.25) < 0.001, "buttons and deadzone edited in config.ini show in the launcher");
         Check(adapter.ControllerConfigurationPath(Edition.Redux.Profile) == copy, "both editions share the buttons");
+
+        // Pause, Fullscreen and Screenshot can have a button too, as on the game's own Controls page. It writes an empty line
+        // for a button taken away, and "none" for a pair that another button replaced.
+        var earlier = File.ReadAllText(ini);
+        File.WriteAllText(ini, "[GamepadMap]\nControls = DpadUp, DpadDown, DpadLeft, DpadRight, Back, Start, A, B, Y, X, Lb, Rb\nTurbo = \nSettingsMenu = Start+L3\nPauseDimmed = Guide\nFullscreen = Back+Y\nScreenshot = L2\nSave = Back+L3, Back+R3\n[Controller]\nSettingsGesture = none\n");
+        pad = adapter.ImportExisting(profile)!;
+        Check(One("snes.a") == b && One("snes.b") == a && One("ebbr.pad.turbo") is null && One("ebbr.pad.pause") == new PadBinding(PhysicalControl.Guide).ToString() && One("ebbr.pad.fullscreen")!.StartsWith(select + "+")
+            && One("ebbr.pad.screenshot") == new PadBinding(PhysicalControl.LeftTrigger).ToString() && One("ebbr.pad.settings")!.Contains('+') && adapter.ReadSettings(profile).Values[NativeConfig.SettingsGestureId].GetString() == "none", "buttons changed in the game show in the launcher");
+        var page = File.ReadAllText(ini);
+        adapter.ExportToRuntime(profile, pad);
+        Check(File.ReadAllText(ini) == page, "and stay as the game wrote them");
+        File.WriteAllText(ini, earlier);
 
         // The Input page.
         var now = adapter.ReadSettings(profile);

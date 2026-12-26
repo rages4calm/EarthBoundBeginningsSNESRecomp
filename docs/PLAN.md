@@ -39,6 +39,8 @@ Toolkit `9d77f3b4` (the first two columns: `774434f3`), 21,500 frames from power
   4, 200 frames in a row now match exactly (`tests/closeup.py`).
 - The hotkeys in [CONTROLS.md](CONTROLS.md) were pressed and do what it says, except Pause, which was only read from the
   settings (`tests/check_hotkeys.py`, `tests/check_playtest_copy.py`).
+- Keys changed on the game's Controls page show in the launcher and the other way round (`tests/check_controls_page.py`, then the
+  launcher's tests with `EBBR_PAGE_FILES`). Controller buttons were checked through the settings file, not pressed on that page.
 
 Not tested: anything after the first battle except those fights, sound by ear, loading a battery save, long sessions. Speed: [PERFORMANCE.md](PERFORMANCE.md). The owner plays with a
 real controller in a real window, and it works.

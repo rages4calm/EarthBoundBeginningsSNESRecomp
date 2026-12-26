@@ -22,6 +22,9 @@ public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
         ("ebbr.pad.states", "Save-state menu", "SaveStateMenu"),
         ("ebbr.pad.save", "Save slot 1", "Save"),
         ("ebbr.pad.load", "Load slot 1", "Load"),
+        ("ebbr.pad.pause", "Pause", "PauseDimmed"),
+        ("ebbr.pad.fullscreen", "Fullscreen", "Fullscreen"),
+        ("ebbr.pad.screenshot", "Screenshot", "Screenshot"),
     };
     private static readonly IReadOnlyList<string> SnesIds = SnesRecompGamepadMap.SnesActionIds();
 

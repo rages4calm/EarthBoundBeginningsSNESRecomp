@@ -2,6 +2,7 @@
  * The host (snesrecomp/runner/src/desktop) owns the window, sound, controllers, save states and crash reports. */
 #include "host_main.h"
 #include "config.h"
+#include "controls_panel.h"
 #include "game_rtl.h"
 #include "port.h"
 #include "smooth.h"
@@ -49,6 +50,8 @@ static const SnesDesktopHostGame kGameHost = {
     .after_config        = PortAfterConfig,
     .on_machine_ready    = OnMachineReady,
     .settings_menu       = 1,
+    /* The Controls page, without the message at the first starts: the port adds nothing to the game's picture. */
+    .controls            = &(const SnesControlsTitle){.no_start_message = 1},
     .rewind_settings     = 1,
     .shader_supported    = 1,
     .native_widescreen   = 1,
