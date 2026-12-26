@@ -142,6 +142,7 @@ internal static partial class Tests
         // The whole way with the page's own buttons.
         var controller = new LauncherController(adapter);
         controller.Commit(GameAdapter.RomId, OptionValue.From(Path.Combine(old, "my ebbr.sfc")));
+        foreach (var edition in Edition.All) SaveBackups.Create(adapter.SaveSources(edition.Profile), adapter.BackupDirectory(edition.Profile), automatic: true);
         using (var service = Service(adapter, old, "0.2.0"))
         using (var form = Hidden(new LauncherForm(controller, service, new SimulatedControllerBackend())))
         {
@@ -170,6 +171,16 @@ internal static partial class Tests
         string Rom() => fresh.ReadSettings(Edition.Ebbr.Profile).Values[GameAdapter.RomId].GetString()!;
         Check(Rom() == Path.Combine(old, "my ebbr.sfc") && fresh.GameFolder == next && fresh.SaveSources(Edition.Ebbr.Profile).Single() == Path.Combine(next, "saves")
             && fresh.ReadSettings(Edition.Ebbr.Profile).Values["audio.volume"].GetRawText() == "40", "the new launcher has the player's choices and uses the new folder's saves");
+        foreach (var edition in Edition.All)
+        {
+            var save = Path.Combine(edition.SaveFolder, "save.srm");
+            Put(next, save, "a save the player wants to undo");
+            var backups = fresh.BackupDirectory(edition.Profile);
+            var why = "";
+            try { SaveBackups.Restore(SaveBackups.List(backups).Single(), fresh.SaveSources(edition.Profile), backups); } catch (InvalidDataException error) { why = error.Message; }
+            Check(File.ReadAllText(Path.Combine(next, save)) == mine[save.Replace('\\', '/')], edition.Name + ": a save backup made before the update can be restored after it. " + why);
+            Put(next, save, mine[save.Replace('\\', '/')]);
+        }
         using (var service = Service(With(feed, data, next), next, "9.8.7"))
             Check(service.FinishPending() is { Version: "9.8.7", PreviousStillPresent: true } && service.FinishPending() is null, "its first start says once that it was updated");
 

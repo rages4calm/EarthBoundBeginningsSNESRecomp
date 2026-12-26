@@ -15,9 +15,9 @@
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Companion.Launcher.Core" Version="[0.20.0]" />
-    <PackageReference Include="Companion.Launcher.Windows" Version="[0.20.0]" />
-    <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.0]" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.20.2]" />
+    <PackageReference Include="Companion.Launcher.Windows" Version="[0.20.2]" />
+    <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.2]" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="tests/**" />
