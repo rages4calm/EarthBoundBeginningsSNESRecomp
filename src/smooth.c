@@ -76,9 +76,20 @@ static void Slowdown(void)
     snes_beam_frame_driver_set_native_pace(s_no_slowdown && s_walking);
 }
 
+/* The window is rarely a multiple of the picture, and with TV-shaped pixels it never is one sideways. Taking the nearest
+ * pixel then makes a column of the map 4 or 5 screen pixels wide, another width each frame it moves: it shimmers. Blending
+ * where two of the 4 x 4 finer pixels meet keeps every width the same, and softens an edge by about one screen pixel. A
+ * shader does its own scaling. */
+static void Blend(void)
+{
+    const int on = s_on && !(g_config.shader && g_config.shader[0]);
+    if (snesrecomp_desktop_smoothing() != on) snesrecomp_desktop_set_smoothing(on, 0);
+}
+
 void SmoothAfterRun(void)
 {
     Slowdown();
+    Blend();
     const uint8_t ready = g_ram[kRam_Ready];
     s_stepped = ready && ready != s_ready;
     s_ready = ready;
@@ -153,6 +164,139 @@ static void Sprites(void *context, const SnesMotionRecord *r, const SnesMotionPh
     }
 }
 
+/* ---- the party behind things ----
+ *
+ * What stands in front of the party is so by the tile: the back of a couch covers the party's lower half, the seat does
+ * not, and the game stops the party where that cannot be seen. Moved by a part of a pixel, the last row of the party
+ * looked out below the last covering tile, as a thin line across the couch. So:
+ *   - where a covering tile ends at its lower edge, the row after it still covers;
+ *   - where a layer has a pixel both before and after the move, the whole-pixel picture decides who is in front.
+ * Any other edge is the outline of the thing, and moves with it. The party's upper half is in front of everything. */
+
+typedef struct { int x0, y0, x1, y1, front; } Box;
+enum { kMostBoxes = 32 };
+
+/* Row y, column x of the screen moved by dx, dy: 0 for nothing there, 1 for a pixel, 3 for one of a tile in front. */
+static int Pixel(const SnesMotionRecord *r, int layer, int x, int y, int dx, int dy)
+{
+    const SnesRenderRegisters *g = &r->regs[y];
+    const uint16_t *vram = r->vram[y];
+    const int big = g->bgmode >> (4 + layer) & 1, bits = 3 + big;
+    const unsigned px = (unsigned)(x + dx + g->hScroll[layer]), py = (unsigned)(y + 1 + dy + g->vScroll[layer]);
+    const unsigned tx = px >> bits, ty = py >> bits, wide = g->bgXsc[layer] & 1, high = g->bgXsc[layer] >> 1 & 1;
+    unsigned at = (g->bgXsc[layer] & 0xFCu) << 8;
+    at += (ty & 31) << 5 | (tx & 31);
+    if (wide && tx & 32) at += 0x400;
+    if (high && ty & 32) at += wide ? 0x800 : 0x400;
+    const uint16_t tile = vram[at & 0x7FFF];
+    const unsigned size = 8u << big;
+    unsigned cx = px & (size - 1), cy = py & (size - 1);
+    if (tile & 0x4000) cx = size - 1 - cx;
+    if (tile & 0x8000) cy = size - 1 - cy;
+    const unsigned name = (tile & 0x3FF) + (cx >> 3) + (cy >> 3) * 16;
+    const unsigned data = ((unsigned)(g->bgTileAdr >> 4 * layer & 15) << 12) + (name & 0x3FF) * 16 + (cy & 7);
+    if (!((vram[data & 0x7FFF] | vram[(data + 8) & 0x7FFF]) >> (7 - (cx & 7)) & 0x101)) return 0;
+    return 1 | (tile >> 12 & 2);
+}
+
+/* Who is in front at x, y, for a half that things can cover: as the moved picture has it, as the whole-pixel picture has
+ * it, or the thing. */
+enum { kMoved, kWhole, kThing };
+static int Front(const SnesMotionRecord *r, int x, int y, int dx, int dy)
+{
+    if (!dx && !dy) return kMoved;
+    int answer = kMoved;
+    for (int layer = 0; layer < 2; layer++) {
+        const int to = Pixel(r, layer, x, y, dx, dy);
+        if (dy && !to && (y + 1 + r->regs[y].vScroll[layer] & 7) == 7 && Pixel(r, layer, x, y, dx, 0) == 3) return kThing;
+        if (to) {
+            const int from = Pixel(r, layer, x, y, 0, 0);
+            if (from && from != to) answer = kWhole;
+        }
+    }
+    return answer;
+}
+
+static int PartyBoxes(const SnesMotionRecord *r, const Shown *s, Box out[kMostBoxes])
+{
+    static const uint8_t kWide[8][2] = {{8, 16}, {8, 32}, {8, 64}, {16, 32}, {16, 64}, {32, 64}, {16, 32}, {16, 32}};
+    static const uint8_t kHigh[8][2] = {{8, 16}, {8, 32}, {8, 64}, {16, 32}, {16, 64}, {32, 64}, {32, 64}, {32, 32}};
+    const uint16_t *oam = r->oam[100];
+    const uint8_t *high = r->high_oam[100];
+    const int size = r->regs[100].obsel >> 5;
+    int n = 0;
+    for (int i = 0; i < 128 && n < kMostBoxes; i++) {
+        const int y = oam[2 * i] >> 8, more = high[i >> 2] >> (i & 3) * 2, large = more >> 1 & 1;
+        if (!s->party[i] || y >= 224) continue;
+        const int x = (oam[2 * i] & 0xFF) - (more & 1) * 256;
+        const Box b = {.front = (oam[2 * i + 1] >> 12 & 3) == 3, .x0 = x < 0 ? 0 : x, .y0 = y, .x1 = x + kWide[size][large] > 256 ? 256 : x + kWide[size][large],
+                       .y1 = y + kHigh[size][large] > 224 ? 224 : y + kHigh[size][large]};
+        if (b.x0 < b.x1) out[n++] = b;
+    }
+    return n;
+}
+
+static void Nobody(const Shown *s, uint16_t oam[256])
+{
+    for (int i = 0; i < 128; i++) if (s->party[i]) oam[2 * i] = (uint16_t)((oam[2 * i] & 0xFF) | 0xE000);
+}
+static void WithoutParty(void *context, const SnesMotionRecord *r, const SnesMotionPhase *p, unsigned first_y, uint16_t oam[256], uint8_t high[32])
+{
+    (void)r; (void)p; (void)first_y; (void)high;
+    Nobody(context, oam);
+}
+static void SpritesWithoutParty(void *context, const SnesMotionRecord *r, const SnesMotionPhase *p, unsigned first_y, uint16_t oam[256], uint8_t high[32])
+{
+    Sprites(context, r, p, first_y, oam, high);
+    Nobody(context, oam);
+}
+
+static void Behind(const SnesMotionRecord *r, const Shown *s, uint8_t *dst, size_t pitch)
+{
+    static uint32_t *room;
+    static size_t held;
+    Box box[kMostBoxes];
+    const int n = PartyBoxes(r, s, box);
+    const int across = s->x >= 0.5f / kScale, down = s->y >= 0.5f / kScale;
+    int any = 0;
+    for (int i = 0; i < n && !any; i++)
+        for (int y = box[i].y0; y < box[i].y1 && !box[i].front && !any; y++)
+            for (int x = box[i].x0; x < box[i].x1 && !any; x++)
+                any = (across && Front(r, x, y, 1, 0)) || (down && Front(r, x, y, 0, 1)) || (across && down && Front(r, x, y, 1, 1));
+    if (!any) return;
+    const int w = r->width, h = r->height;
+    const size_t whole = (size_t)w * h, need = whole * (2 + kScale * kScale);
+    if (need > held) {
+        uint32_t *more = realloc(room, need * sizeof *more);
+        if (!more) return;
+        room = more;
+        held = need;
+    }
+    uint32_t *with = room, *without = room + whole, *map = room + 2 * whole;
+    const SnesMotionTransform still = {NULL, NULL, NULL}, empty = {NULL, WithoutParty, NULL}, moved = {Line, SpritesWithoutParty, NULL};
+    if (!SnesMotionRender(r, 1, &still, (void *)s, (uint8_t *)with, (size_t)w * 4, NULL) ||
+        !SnesMotionRender(r, 1, &empty, (void *)s, (uint8_t *)without, (size_t)w * 4, NULL) ||
+        !SnesMotionRender(r, kScale, &moved, (void *)s, (uint8_t *)map, (size_t)w * kScale * 4, NULL)) return;
+    const int left = r->frame_left;
+    for (int i = 0; i < n; i++)
+        for (int y = box[i].y0; y < box[i].y1 && !box[i].front; y++)
+            for (int x = box[i].x0; x < box[i].x1; x++) {
+                int upper = 0;                       /* somebody's upper half is here too */
+                for (int j = 0; j < n; j++) upper |= box[j].front && x >= box[j].x0 && x < box[j].x1 && y >= box[j].y0 && y < box[j].y1;
+                const size_t at = (size_t)y * w + left + x;
+                int front[2][2] = {{kMoved, across ? Front(r, x, y, 1, 0) : kMoved},
+                                   {down ? Front(r, x, y, 0, 1) : kMoved, across && down ? Front(r, x, y, 1, 1) : kMoved}};
+                for (int part = 0; part < kScale * kScale; part++) {
+                    const SnesMotionPhase p = {.k = kScale, .fx = (part % kScale) / (double)kScale, .fy = (part / kScale) / (double)kScale};
+                    const int who = front[StepY(s, &p)][StepX(s, &p)];
+                    if (who == kMoved) continue;
+                    const size_t X = (size_t)(left + x) * kScale + part % kScale, Y = (size_t)y * kScale + part / kScale;
+                    const int party = with[at] != without[at] && (who == kWhole || upper);
+                    ((uint32_t *)(dst + Y * pitch))[X] = party ? with[at] : map[Y * w * kScale + X];
+                }
+            }
+}
+
 int SmoothRecord(void)
 {
     WideKeepPieces(s_on);
@@ -169,7 +313,9 @@ int SmoothDraw(uint8_t *dst, size_t pitch, const uint8_t *field, int w, int h, i
     const Shown *s = r->game;
     if (!s->on || (s->x == 0 && s->y == 0)) return 0;
     const SnesMotionTransform move = {Line, Sprites, NULL};
-    return SnesMotionRender(r, (unsigned)k, &move, (void *)s, dst, pitch, NULL);
+    if (!SnesMotionRender(r, (unsigned)k, &move, (void *)s, dst, pitch, NULL)) return 0;
+    Behind(r, s, dst, pitch);
+    return 1;
 }
 
 /* ---- the setting ---- */
