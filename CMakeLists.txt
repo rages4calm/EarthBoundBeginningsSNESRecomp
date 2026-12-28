@@ -67,7 +67,7 @@ target_sources(${GAME} PRIVATE ${WIDESCREEN_SOURCES})
 if(EBBR_EDITION STREQUAL "redux")
     target_compile_definitions(${GAME} PRIVATE EBBR_REDUX=1)
     # Its own rom-redux.cfg instead of rom.cfg (src/redux_paths.c).
-    target_sources(${GAME} PRIVATE src/redux_paths.c)
+    target_sources(${GAME} PRIVATE src/redux_paths.c src/redux_bars.c)
     set_source_files_properties(${SNESRECOMP_RUNNER_ROOT}/src/launcher_cache.c PROPERTIES
         COMPILE_DEFINITIONS snesrecomp_exe_dir_path=ReduxFilePath)
 endif()

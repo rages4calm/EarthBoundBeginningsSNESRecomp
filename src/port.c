@@ -12,6 +12,7 @@
 
 #include "config.h"
 #include "host_main.h"
+#include "redux_bars.h"
 #include "snes_osd.h"
 #include "snes_rewind.h"
 #include "snes_settings_menu.h"
@@ -74,6 +75,9 @@ const char kPortDefaultConfig[] =
     "[Scrolling]\n"
     "Smooth = 1\n"
     "NoSlowdown = 1\n"
+    "\n"
+    "[Redux]\n"
+    "FixBars = 1\n"
     "\n"
     "[GamepadMap]\n"
     "EnableGamepad1 = true\n"
@@ -214,4 +218,7 @@ void PortOnMachineReady(void)
     };
     for (unsigned i = 0; i < sizeof kRows / sizeof *kRows; i++) snes_settings_menu_add(&kRows[i]);
     SmoothAddSetting();
+#ifdef EBBR_REDUX
+    ReduxBarsStart();
+#endif
 }

@@ -31,7 +31,7 @@ def start(name, out, inputs, frames, every, srm=None, state=None, shift=0):
     exe = (ROOT / EXES[name]).with_suffix(".exe" if os.name == "nt" else "")
     folder = out / name
     (folder / "dumps").mkdir(parents=True)
-    (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n")
+    (folder / "config.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n[General]\nDisableFrameDelay = 1\n[Redux]\nFixBars = 0\n")
     if srm:
         (folder / SAVES[name]).mkdir()
         shutil.copyfile(srm, folder / SAVES[name] / "save.srm")

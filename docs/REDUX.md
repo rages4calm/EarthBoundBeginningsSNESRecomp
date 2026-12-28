@@ -82,3 +82,25 @@ played: record a run with `tests/battle_sweep.py --capture`, give the files to `
 - The ExHiROM support the toolkit calls experimental, beyond what these runs use.
 - Screen shaders in this edition. Widescreen was checked in 24 places ([WIDESCREEN.md](WIDESCREEN.md)); save states and rewind with `tests/check_port.py --edition redux`.
 - An optimised or profile-trained release build of Redux, macOS and Linux.
+
+## The black bars
+
+Redux draws black bars above and below some scenes. In eight of them it leaves the bars on the screen after the talk, or shows
+them for a moment at the end of a talk that had none. The ROM does the same in an emulator. The owner asked for a fix, so this
+port has one, on from the start: **Fix black bars** in the game's settings, `FixBars` under `[Redux]` in `config.ini`.
+
+| Scene | On the ROM | With the fix |
+|---|---|---|
+| Pet shop: buy the bird with full bags | the bars stay | they close |
+| Pilot: buy a ticket with full bags | the bars stay | they close |
+| The $6 hotel: say yes without the money | the bars stay | they close |
+| Phone card survey: come back after full bags | they flash at the end | they open first |
+| Mouthwash: ask for more with full bags | they flash at the end | no bars, like the rest of that talk |
+| Pilot: use a ticket stub on him with ten in the bags | they flash at the end | they open first |
+| Dragon: the second talk, below level 25 | they flash at the end | they open first |
+| The house, with Teddy and somebody hurt | they open twice, close early and flash | they open once and close once |
+
+Texts, choices, prices and items stay the same. The code is `src/redux_bars.c`: it changes eleven jumps in the copy of the ROM in
+memory, never the file. It comes out when Redux closes the bars itself.
+
+    python -B tests/check_redux_bars.py            plays all eight with and without the fix, and the scenes beside them

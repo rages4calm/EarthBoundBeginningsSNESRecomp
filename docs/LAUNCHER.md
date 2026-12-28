@@ -6,7 +6,7 @@ The Companion Launcher, in `launcher/`. It has only what is needed to play, for 
 |---|---|
 | Edition | Picked in the list at the top right, on every page: EBBR 1.2 or Redux. The launcher opens on the one used last |
 | Play, Game | Takes the player's own patched file for that edition, checked by SHA-256. A wrong file is explained: the other edition, EarthBound without a patch, a 512-byte header, the patch itself, another version |
-| Display | Fullscreen, window size, widescreen and its shape, smooth walking, no slowdown, shader, whole-number scaling, vertical sync |
+| Display | Fullscreen, window size, widescreen and its shape, smooth walking, no slowdown, Redux's black bars, shader, whole-number scaling, vertical sync |
 | Sound | On or off, volume |
 | Speed and rewind | Fast-forward speed, rewind and its length |
 | Keyboard | The key for each SNES button |
@@ -25,7 +25,7 @@ missing, the launcher says so and the other edition still plays.
 
 **Settings.** `launcher/NativeConfig.cs` lists every row and its `config.ini` key. Both editions share that file. Only
 changed keys are written; everything else in the file stays. Widescreen, the shader and rewind start off. Smooth walking
-and no slowdown start on; smooth walking is greyed out while a shader is chosen. The shader list
+and no slowdown start on; smooth walking is greyed out while a shader is chosen. So does the fix for Redux's black bars, greyed out for EBBR 1.2. The shader list
 is what is in `assets/shaders` beside the game. `launcher/config.default.ini` must equal `kPortDefaultConfig` in
 `src/port.c`; a test compares them. A file from 0.1.1 gets the fast-forward and rewind keys with the first change here,
 the same way the game itself does it.

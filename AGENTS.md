@@ -3,7 +3,8 @@
 1. **Two editions, each faithful to its ROM:** EBBR 1.2 and ShadowOne333's Redux of it. With every option off, the game plays
    exactly like the ROM. Change none of their story, text, balance or bugs. A difference that only happens in this port is this
    port's bug. The port adds widescreen, turbo, rewind, optional shaders, controllers and save states (owner, 2026-12-23).
-   New options start off, except the two walking fixes: the owner asked for the stutter to be gone (2026-12-24). Cheats, mods, HD art and HD Mode 7 stay out unless the owner asks.
+   New options start off, except the two walking fixes: the owner asked for the stutter to be gone (2026-12-24), and the fix for Redux's black bars
+   (2026-12-28), which comes out again once Redux closes them itself. Cheats, mods, HD art and HD Mode 7 stay out unless the owner asks.
 2. **Never commit** or package a ROM, the EBBR or Redux patch, C generated from the ROM, or graphics, text, music or maps from either.
    Screenshots of the running port that the owner asked for are fine, in `docs/images` (owner, 2026-12-24).
    `.gitignore` and `.githooks/pre-commit` guard this. After cloning: `git config core.hooksPath .githooks`.

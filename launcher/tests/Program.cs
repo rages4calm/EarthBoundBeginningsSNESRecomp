@@ -114,6 +114,9 @@ internal static partial class Tests
         Check(Source("src", "smooth.c").Contains(".section = \"Scrolling\", .key = \"Smooth\""), "the game reads that key");
         Check(before.Values[NativeConfig.NoSlowdownId].GetBoolean() && !adapter.CheckOptions(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.ShaderId, "assets/shaders/crt-soft.glslp"))).Options.ContainsKey(NativeConfig.NoSlowdownId)
             && Source("src", "smooth.c").Contains(".section = \"Scrolling\", .key = \"NoSlowdown\""), "no slowdown is on, also with a shader, and the game reads its key");
+        Check(before.Values[NativeConfig.FixBarsId].GetBoolean() && !adapter.CheckOptions(Edition.Redux.Profile, before.Values).Options.ContainsKey(NativeConfig.FixBarsId)
+            && adapter.CheckOptions(Edition.Ebbr.Profile, before.Values).Options.ContainsKey(NativeConfig.FixBarsId)
+            && Source("src", "redux_bars.c").Contains(".section = \"Redux\", .key = \"FixBars\""), "Redux's black bars are put right from the start, the row is only for Redux, and the game reads its key");
 
         // A file from 0.1.1, opened in the launcher before the new game has run.
         const string old = "[KeyMap]\nTurbo = None\nRewind = None\n";
@@ -128,7 +131,7 @@ internal static partial class Tests
         Check(adapter.ReadSettings(Edition.Ebbr.Profile).Values[NativeConfig.TurboKeyId].GetString() == "None", "a key the player clears stays cleared");
 
         var off = adapter.CheckOptions(Edition.Ebbr.Profile, With(before.Values, (NativeConfig.WideId, false), (NativeConfig.RewindId, false), (NativeConfig.TurboKeyId, "None")));
-        Check(off.Options.Keys.Order().SequenceEqual(new[] { NativeConfig.RewindLengthId, NativeConfig.RewindGestureId, NativeConfig.ShapeId }.Order()), "rows with nothing to do are greyed out");
+        Check(off.Options.Keys.Order().SequenceEqual(new[] { NativeConfig.RewindLengthId, NativeConfig.RewindGestureId, NativeConfig.ShapeId, NativeConfig.FixBarsId }.Order()), "rows with nothing to do are greyed out");
         Check(off.Notes[NativeConfig.RewindKeyId].Contains("until Rewind is on"), "the rewind key says what it waits for");
         File.WriteAllText(ini, "[General]\nTurboSpeed = 16\n[Graphics]\nRenderer = vulkan\nShader = my/own.glslp\n[Rewind]\nEnabled = 0\n");
         adapter = Open();
