@@ -15,7 +15,7 @@ public static class RomCheck
     /// <param name="Detail">How to get the right one, for the Game page.</param>
     public sealed record Result(Kind Kind, string Summary, string Detail);
 
-    private enum What { Edition, Unpatched, Unknown, WrongSize }
+    private enum What { Edition, Older, Unpatched, Unknown, WrongSize }
     private sealed record Found(What What, Edition? Edition, bool Header, long Length);
 
     private static readonly object Gate = new();
@@ -37,7 +37,9 @@ public static class RomCheck
         {
             { What: What.Edition } when found.Edition == edition => new(Kind.Ready, $"{edition.Name} verified. Ready to play.",
                 found.Header ? "The file has an extra 512-byte header, which the game skips." : ""),
-            { What: What.Edition } => new(Kind.OtherEdition, $"This file is {found.Edition!.Name}, not {edition.Name}. Choose the {edition.Name} file, or pick {found.Edition.Name} at the top right.", edition.HowTo),
+            { What: What.Older } when found.Edition == edition => new(Kind.Other, $"This is an older {edition.Name}. Apply the newest patch to your EarthBound (USA), then choose that file.",
+                "This version of the port plays the newest one. Your saves carry over; save states made with the older one do not. " + edition.HowTo),
+            { What: What.Edition or What.Older } => new(Kind.OtherEdition, $"This file is {found.Edition!.Name}, not {edition.Name}. Choose the {edition.Name} file, or pick {found.Edition.Name} at the top right.", edition.HowTo),
             { What: What.Unpatched, Header: true } => new(Kind.Unpatched, "This is EarthBound (USA) with no patch, and with an extra 512-byte header.",
                 "The patch needs a copy without the header, so remove that first. " + edition.HowTo),
             { What: What.Unpatched } => new(Kind.Unpatched, $"This is EarthBound (USA) with no patch. Choose the copy with the {edition.Name} patch applied.", edition.HowTo),
@@ -62,7 +64,8 @@ public static class RomCheck
         {
             var sha = RomIdentity.Compute(path, CopierHeaderRule.Snes512).Sha256;   // without the header, as the game does
             var edition = Edition.All.FirstOrDefault(edition => edition.Sha256 == sha);
-            found = new(edition is not null ? What.Edition : sha == UnpatchedSha256 ? What.Unpatched : What.Unknown, edition, header, info.Length);
+            var older = Edition.All.FirstOrDefault(edition => edition.Older.Contains(sha));
+            found = older is not null ? new(What.Older, older, header, info.Length) : new(edition is not null ? What.Edition : sha == UnpatchedSha256 ? What.Unpatched : What.Unknown, edition, header, info.Length);
         }
         lock (Gate) Known[key] = found;
         return found;

@@ -33,6 +33,12 @@ ShadowOne333's Redux of EBBR is built from the same source as EBBR 1.2, as a sec
 Both programs can be in one folder. Redux keeps its battery save and save states in `saves-redux/` and remembers its ROM in
 `rom-redux.cfg`. EBBR keeps `saves/` and `rom.cfg`. `config.ini` is shared.
 
+## The Redux of 2026-12-29
+
+The port moved to it that day. 2,627 routine versions are compiled and 40 refused. Power-on to the end of the first battle and ten
+fights are the same as the reference, by the same measure as below. Two places in 16:9, save states, rewind and the battery save
+were checked too. The numbers below are from the Redux before it.
+
 ## Measured 2026-12-23
 
 Toolkit `7bb7c8bb`, widescreen off, 21,500 frames from power-on to the end of the first battle, hidden and unpaced. The same
@@ -85,22 +91,27 @@ played: record a run with `tests/battle_sweep.py --capture`, give the files to `
 
 ## The black bars
 
-Redux draws black bars above and below some scenes. In eight of them it leaves the bars on the screen after the talk, or shows
-them for a moment at the end of a talk that had none. The ROM does the same in an emulator. The owner asked for a fix, so this
-port has one, on from the start: **Fix black bars** in the game's settings, `FixBars` under `[Redux]` in `config.ini`.
+Redux draws black bars above and below some scenes. In two of them it closes the bars twice, so they show for a moment at the
+end. The owner asked for a fix, so this port has one, on from the start: **Fix black bars** in the game's settings, `FixBars`
+under `[Redux]` in `config.ini`.
 
 | Scene | On the ROM | With the fix |
 |---|---|---|
-| Pet shop: buy the bird with full bags | the bars stay | they close |
-| Pilot: buy a ticket with full bags | the bars stay | they close |
-| The $6 hotel: say yes without the money | the bars stay | they close |
-| Phone card survey: come back after full bags | they flash at the end | they open first |
-| Mouthwash: ask for more with full bags | they flash at the end | no bars, like the rest of that talk |
-| Pilot: use a ticket stub on him with ten in the bags | they flash at the end | they open first |
-| Dragon: the second talk, below level 25 | they flash at the end | they open first |
-| The house, with Teddy and somebody hurt | they open twice, close early and flash | they open once and close once |
+| Pet shop: turn down the price, then take the bird for nothing with full bags | they flash at the end | they close once |
+| Pilot: a flight for two or more people, with room for some of the ticket stubs but not all | they flash at the end | they close once |
 
-Texts, choices, prices and items stay the same. The code is `src/redux_bars.c`: it changes eleven jumps in the copy of the ROM in
-memory, never the file. It comes out when Redux closes the bars itself.
+Texts, choices, prices and items stay the same. The code is `src/redux_bars.c`: it changes four jumps in the copy of the ROM in
+memory, never the file. It comes out when Redux closes the bars once itself.
 
-    python -B tests/check_redux_bars.py            plays all eight with and without the fix, and the scenes beside them
+The Redux before this one went wrong in eight other scenes, which ports 0.3.3 and older put right. Redux does all eight itself now.
+
+    python -B tests/check_redux_bars.py            plays these with and without the fix, and the scenes beside them
+
+## When Redux changes
+
+Each new Redux has nearly all of its texts and added code at other addresses. The compiled C, the list of routines
+(`recomp-redux/`), the profile and the addresses in `src/redux_bars.c` belong to one version, so the port plays exactly one.
+
+- The launcher knows the older versions (`Edition.Older`) and tells the player to patch again.
+- In-game saves carry over. Save states do not: they remember addresses in the ROM. The version is in the state's name tag
+  (`src/game_rtl.c`), so the game refuses a state made with another one instead of going wrong.

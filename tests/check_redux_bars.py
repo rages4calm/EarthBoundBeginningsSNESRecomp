@@ -1,9 +1,9 @@
-"""Play the eight Redux scenes with black bars that src/redux_bars.c puts right, and some beside them that were always right.
+"""Play the Redux scenes with black bars that src/redux_bars.c puts right, and others with bars that Redux does right itself.
 
     python -B tests/check_redux_bars.py [scene ...] [--exe folder] [--pictures]
 
 Each scene is played with the fix and without. With it, the bars must grow from nothing, go away before the end, and never
-show for a moment only. Without it, the eight must go wrong as they do on the ROM. Needs work/wide.srm, a save of your own
+show for a moment only. Without it, the first four must go wrong as they do on the ROM. Needs work/wide.srm, a save of your own
 made in the game, and a build made with tools/build.sh --edition redux.
 """
 import argparse
@@ -25,7 +25,7 @@ FULL, STUBS = [0x59] * 14, [0x4D] * 10
 
 
 def save(x, y, items=(), money=200, flags=(), clear=(), level=None, party=(1,), hurt=None):
-    """The save with the leader at x, y, these goods and event flags, and the checksum put right."""
+    """The save with the leader at x, y, these goods (or for each person: goods) and event flags, and the checksum put right."""
     d = bytearray((ROOT / "work/wide.srm").read_bytes())
     b, game = d[:0x550], 0x20
     people, events = game + 473, game + 473 + 570
@@ -38,8 +38,8 @@ def save(x, y, items=(), money=200, flags=(), clear=(), level=None, party=(1,), 
         b[game + 156:game + 162] = six(p - 1 for p in party)
         b[game + 174] = b[game + 175] = n
     for p in party:
-        at = people + 95 * (p - 1)
-        b[at + 35:at + 49] = bytes(items[i] if i < len(items) else 0 for i in range(14))
+        at, own = people + 95 * (p - 1), items[p] if isinstance(items, dict) else items
+        b[at + 35:at + 49] = bytes(own[i] if i < len(own) else 0 for i in range(14))
         b[at + 49:at + 53] = bytes(4)
         if level:
             b[at + 5] = level
@@ -76,19 +76,23 @@ def talk(face, hold, presses, *after):
 LEAVE = ("wait 60", "press down 50", "wait 60")
 NO = ["wait 56", "press right 4", "wait 10", "press a 4"]
 HOUSE = dict(party=(1, 2, 4), clear=(935, 923))
-# name: (how Redux itself goes wrong, the save, the buttons)
+# name: (how Redux itself goes wrong: "twice" is a second close right behind the first, 13 frames more; the save, the buttons)
 SCENES = {
-    "bird": ("stay", save(8043, 9040, FULL), talk("up", 4, 7, *LEAVE)),
-    "ticket": ("stay", save(5344, 9264, FULL, 900, clear=(887, 921), flags=(861,)), talk("up", 4, 11, *LEAVE)),
-    "ticket-two": ("stay", save(5344, 9264, FULL, 900, clear=(887, 921), flags=(861,), party=(1, 2)), talk("up", 4, 11, *LEAVE)),
-    "hotel": ("stay", save(7088, 88, (), 3, clear=(879,)), talk("up", 4, 4, *LEAVE)),
-    "survey": ("flash", save(5970, 5630, (), 50, flags=(851,)), talk("up", 4, 8, "wait 100")),
-    "survey-full": ("flash", save(5970, 5630, FULL, 50, flags=(851,)), talk("up", 4, 5, "wait 100")),
-    "mouthwash": ("flash", save(7605, 6106, FULL, 900, flags=(878,)), talk("right", 20, 5, "wait 100")),
-    "stubs": ("flash", save(5344, 9290, STUBS, 900, clear=(887, 921, 895), flags=(861,)), ["press up 30", "wait 10", "press x 4", *more(8), "wait 100"]),
-    "stubs-tank": ("flash", save(5344, 9290, STUBS, 900, clear=(887, 895), flags=(861, 921)), ["press up 30", "wait 10", "press x 4", *more(5), "wait 100"]),
-    "dragon": ("flash", save(6784, 1272, (), 50, flags=(2,), clear=(187, 813), level=10), talk("up", 20, 2, "wait 100")),
-    "house": ("flash", save(7656, 744, (), 50, hurt=1, **HOUSE), ["press left 60", *more(18), "wait 50", "press a 4", "wait 58"]),
+    "bird-free": ("twice", save(8043, 9040, FULL), talk("up", 4, 4) + NO + more(4) + ["wait 100"]),
+    **{f"room-for-{n}": ("flash", save(5344, 9264, {p: FULL[:13] if p <= n else FULL for p in range(1, 5)}, 900, clear=(887, 921), flags=(861,), party=range(1, n + 2)),
+                         talk("up", 4, 14, "wait 160")) for n in (1, 2, 3)},
+    # Redux before 2026-12-29 went wrong in these
+    "bird": (None, save(8043, 9040, FULL), talk("up", 4, 7, *LEAVE)),
+    "ticket": (None, save(5344, 9264, FULL, 900, clear=(887, 921), flags=(861,)), talk("up", 4, 11, *LEAVE)),
+    "ticket-two": (None, save(5344, 9264, FULL, 900, clear=(887, 921), flags=(861,), party=(1, 2)), talk("up", 4, 11, *LEAVE)),
+    "hotel": (None, save(7088, 88, (), 3, clear=(879,)), talk("up", 4, 4, *LEAVE)),
+    "survey": (None, save(5970, 5630, (), 50, flags=(851,)), talk("up", 4, 8, "wait 100")),
+    "survey-full": (None, save(5970, 5630, FULL, 50, flags=(851,)), talk("up", 4, 5, "wait 100")),
+    "mouthwash": (None, save(7605, 6106, FULL, 900, flags=(878,)), talk("right", 20, 5, "wait 100")),
+    "stubs": (None, save(5344, 9290, STUBS, 900, clear=(887, 921, 895), flags=(861,)), ["press up 30", "wait 10", "press x 4", *more(8), "wait 100"]),
+    "stubs-tank": (None, save(5344, 9290, STUBS, 900, clear=(887, 895), flags=(861, 921)), ["press up 30", "wait 10", "press x 4", *more(6), "wait 100"]),
+    "dragon": (None, save(6784, 1272, (), 50, flags=(2,), clear=(187, 813), level=10), talk("up", 20, 2, "wait 100")),
+    "house": (None, save(7656, 744, (), 50, hurt=1, **HOUSE), ["press left 60", *more(18), "wait 50", "press a 4", "wait 58"]),
     # the ways beside them
     "ticket-room": (None, save(5344, 9264, (), 900, clear=(887, 921), flags=(861,)), talk("up", 4, 14, "wait 100")),
     "hotel-no": (None, save(7088, 88, (), 3, clear=(879,)), talk("up", 4, 2) + NO + more(4) + ["wait 100"]),
@@ -148,11 +152,15 @@ def main():
         name, fix = job
         return play(exe, RUNS / f"{name}-{fix}", *SCENES[name][1:], fix, o.pictures)
 
-    bad = 0
+    bad, closed = 0, {}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         for (name, fix), (code, changes, end) in zip(jobs, pool.map(run, jobs)):
             got, want = verdict(changes), None if fix else SCENES[name][0]
-            good = code == 0 and got == want and (changes or (name, fix) == ("mouthwash", 1))
+            if fix:
+                closed[name] = changes[-1:]
+            elif not got and changes and closed[name] and changes[-1][0] - closed[name][0][0] == 13:
+                got = "twice"
+            good = code == 0 and got == want and (changes or name == "mouthwash")
             bad += not good
             print("ok  " if good else "BAD ", f"{name:13} fix {'on ' if fix else 'off'} exit {code} bars", *[f"{'on' if on else 'off'}@{f}" for f, on in changes],
                   f"end@{end}", got or "right", flush=True)

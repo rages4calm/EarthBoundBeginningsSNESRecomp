@@ -53,7 +53,7 @@ public static class NativeConfig
         Bool("Scrolling", "NoSlowdown", NoSlowdownId, "Display", "No slowdown", true,
             "Takes out the original game's slowdown while you walk in busy places. Battles and scenes keep their timing."),
         Bool("Redux", "FixBars", FixBarsId, "Display", "Fix Redux's black bars", true,
-            "In eight scenes Redux leaves its black bars on the screen or flashes them at the end. This puts them right."),
+            "In two scenes Redux flashes its black bars at the end. This takes the flash out."),
         Choice("Graphics", "Shader", ShaderId, "Display", "Shader", "",
             "A look for the picture, such as an old TV or smoother pixels.",
             ("", "None")) with { Open = true },

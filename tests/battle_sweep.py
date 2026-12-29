@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -38,8 +39,20 @@ def enemies(rom, group):
     return ids
 
 
+def for_reference(state, folder):
+    """A copy of the port's save state with the toolkit's plain name tag: the reference does not know the ROM version in Redux's
+    (src/game_rtl.c). The tag is 32 bytes at 16, and a checksum closes the file."""
+    d = bytearray(state.read_bytes())
+    d[16:48] = bytes(d[16:48]).split(b"\0")[0].split(b" ")[0].ljust(32, b"\0")
+    d[-4:] = zlib.crc32(d[:-4]).to_bytes(4, "little")
+    (folder / "start.sav").write_bytes(d)
+    return folder / "start.sav"
+
+
 def play(name, folder, script, inputs, frames, state=None, env=None):
     folder.mkdir(parents=True)
+    if state and name == "reference":
+        state = for_reference(state, folder)
     (folder / "dumps").mkdir()
     (folder / "test.ini").write_text("[Graphics]\nOutputMethod = SDL-Software\n")
     (folder / "dumps.txt").write_text("\n".join(script) + "\n")

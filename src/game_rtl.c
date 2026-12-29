@@ -33,6 +33,7 @@
  */
 
 #include "game_rtl.h"
+#include "snesrecomp_rom_identity.h"
 #include "playtest.h"
 #include "smooth.h"
 #include "widescreen.h"
@@ -84,6 +85,19 @@ static void GameStateLoaded(uint32_t version)
     SmoothStateLoaded();
 }
 
+#ifdef EBBR_REDUX
+/* Redux is still being changed, and each version has its texts and scripts at other addresses. A save state remembers such
+ * addresses, so one made with another version is refused: this name is in the state's file. */
+static const char *StateIdentity(void)
+{
+    static char name[32];
+    snprintf(name, sizeof name, "%s %.8s", snes_beam_frame_driver_state_identity(), SNESRECOMP_ROM_EXPECTED_SHA256);
+    return name;
+}
+#else
+#define StateIdentity snes_beam_frame_driver_state_identity
+#endif
+
 const RtlGameInfo kGameInfo = {
 #ifdef EBBR_REDUX
     .title = "ebbr-redux",
@@ -99,6 +113,6 @@ const RtlGameInfo kGameInfo = {
     .state_save_extra = &snes_beam_frame_driver_state_save,
     .state_load_extra = &snes_beam_frame_driver_state_load,
     .on_state_loaded = &GameStateLoaded,
-    .snapshot_guard_identity = &snes_beam_frame_driver_state_identity,
+    .snapshot_guard_identity = &StateIdentity,
     .snapshot_preflight = &snes_beam_frame_driver_state_preflight,
 };

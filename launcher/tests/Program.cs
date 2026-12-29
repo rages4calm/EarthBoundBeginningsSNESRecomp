@@ -340,7 +340,7 @@ internal static partial class Tests
     {
         RomCheck.Result Ebbr(string path) => RomCheck.Check(path, Edition.Ebbr);
         RomCheck.Result Redux(string path) => RomCheck.Check(path, Edition.Redux);
-        Check(Ebbr("").Kind == RomCheck.Kind.Missing && Ebbr("").Summary.Contains("EBBR 1.2 patch") && Redux("").Detail.Contains("ShadowOne333's Redux patch"), "no file: asks for the edition's own");
+        Check(Ebbr("").Kind == RomCheck.Kind.Missing && Ebbr("").Summary.Contains("EBBR 1.2 patch") && Redux("").Detail.Contains("ShadowOne333's newest Redux patch"), "no file: asks for the edition's own");
         string Make(string name, long size) { var path = Path.Combine(work, name); File.WriteAllBytes(path, new byte[size]); return path; }
         Check(Ebbr(Make("patch.bps", 100)).Summary.StartsWith("This is a patch"), "the patch file is explained");
         Check(Ebbr(Make("small.sfc", 100)).Kind == RomCheck.Kind.Other && Redux(Path.Combine(work, "small.sfc")).Detail.Contains("6,291,456"), "a wrong size is refused");
@@ -364,6 +364,12 @@ internal static partial class Tests
             var headered = Ebbr(Headered(clean, "clean-headered.sfc"));
             Check(headered.Kind == RomCheck.Kind.Unpatched && headered.Summary.Contains("512-byte header") && headered.Detail.Contains("remove that first"), "and with a header, which the patch does not take");
         }
+        if (Environment.GetEnvironmentVariable("EBBR_OLD_REDUX_ROM") is { Length: > 0 } older)
+        {
+            Check(Redux(older).Kind == RomCheck.Kind.Other && Redux(older).Summary.StartsWith("This is an older Redux.") && Redux(older).Summary.Length <= 115, "an older Redux is recognised: patch again");
+            Check(Ebbr(older).Kind == RomCheck.Kind.OtherEdition, "and for EBBR 1.2 it is the other edition");
+        }
+        else Console.WriteLine("--  not checked: an older Redux (EBBR_OLD_REDUX_ROM)");
         foreach (var (edition, name) in new[] { (Edition.Ebbr, "EBBR_ROM"), (Edition.Redux, "EBBR_REDUX_ROM") })
         {
             if (Own(name, "the real " + edition.Name + " file") is not { } rom) continue;

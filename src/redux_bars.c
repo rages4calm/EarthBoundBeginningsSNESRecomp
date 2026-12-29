@@ -1,12 +1,12 @@
-/* Redux only: the black bars above and below a scene, put right in eight places where Redux leaves them on the screen
- * after a talk, or shows them for a moment at the end of one that never had them. docs/REDUX.md lists the places.
+/* Redux only: the black bars above and below a scene, put right in two places where Redux closes them twice, so that they show
+ * again for a moment at the end of the talk. docs/REDUX.md lists the places.
  *
- * Redux's texts are little programs in the ROM, which open and close the bars. Each fix sends one jump in such a text to a few
- * new instructions in an empty part of the cartridge. Only the copy of the ROM in memory changes. The new instructions are
- * always there, and nothing reads them while the setting is off; the setting moves the jumps. So a save state made in one of
- * these scenes loads with either setting. Texts and choices stay Redux's own.
+ * Redux's texts are little programs in the ROM, which open and close the bars. In both places a text closes them and then goes
+ * back to one that closes them too. The fix sends the first there to a copy of the same text without its close, in an empty
+ * part of the cartridge. Only the copy of the ROM in memory changes. The new texts are always there, and nothing reads them
+ * while the setting is off; the setting moves the jumps. So a save state made in one of these scenes loads with either setting.
  *
- * Take this out when Redux closes them itself: the check below then finds other jumps and changes nothing. */
+ * The addresses are those of the Redux of 2026-12-29. Take this out when Redux closes the bars once itself. */
 #include "redux_bars.h"
 
 #include <stdbool.h>
@@ -20,34 +20,14 @@
 #include "snes/snes.h"
 #include "snes_settings_menu.h"
 
-enum {
-    kRoom = 0x5FE000, kRoomSize = 0x400,         /* zeroes from $43:8FB4 to the end of the cartridge */
-    kHeal = 0xF6A972, kHealEnd = 0xF6AB0C,       /* the woman who heals you in the house */
-    kHealOpen = 0xF6AA16, kHealClose = 0xF6AB05,
-    kFull = 0xF64651, kFullClose = 0xF6467B,     /* "too much junk" */
-};
+enum { kRoom = 0x5FE000, kRoomSize = 0x400 };    /* zeroes near the end of the cartridge */
 
-typedef enum {
-    kOpenFirst,      /* open the bars, then go on as before */
-    kCloseAfter,     /* the same text, then close the bars */
-    kNoBars,         /* the same text, without the close at its end */
-    kInsideScene,    /* the same scene, without its own bars: the scene around it has them */
-} Kind;
-
-static const struct { uint32_t jump, to; Kind kind; } kFixes[] = {
-    {0xF766DD, 0xF7686B, kCloseAfter},           /* pet shop: the bird, with full bags */
-    {0xF75B4B, 0xF75D61, kCloseAfter},           /* pilot: a ticket with full bags, for one to four people */
-    {0xF75B8A, 0xF75D61, kCloseAfter},
-    {0xF75BBC, 0xF75D61, kCloseAfter},
-    {0xF75BE1, 0xF75D61, kCloseAfter},
-    {0xF69782, 0xF69866, kCloseAfter},           /* the $6 hotel, without the money */
-    {0xF4C52D, 0xF4C6C4, kOpenFirst},            /* survey: coming back for the phone card */
-    {0xF64828, kFull, kNoBars},                  /* mouthwash, with full bags: the rest of that talk has no bars */
-    {0xF7583D, 0xF75923, kOpenFirst},            /* pilot: a stub used on him, with ten in the bags */
-    {0xF927BF, 0xF92806, kOpenFirst},            /* dragon: from the second talk on */
-    {0xF6AB13, kHeal, kInsideScene},             /* the house, with Teddy */
+/* A text up to where it closes the bars, and the jumps to it from talks that close them as well. */
+static const struct { uint32_t text, close, jumps[3]; } kFixes[] = {
+    {0xF7687E, 0xF768AE, {0xF7685A}},                        /* pet shop: the bird for nothing, with full bags */
+    {0xF75E47, 0xF75F13, {0xF75DFD, 0xF75E12, 0xF75E2B}},    /* pilot: room for one, two or three of the ticket stubs, not for all */
 };
-enum { kFixCount = sizeof kFixes / sizeof *kFixes };
+enum { kFixCount = sizeof kFixes / sizeof *kFixes, kJumps = 3 };
 
 static bool s_on = true, s_ready;
 static uint32_t s_new[kFixCount];
@@ -56,56 +36,25 @@ static uint8_t *At(uint32_t address) { return cart_getRomPtr(g_snes->cart, (uint
 static void PutPointer(uint8_t *at, uint32_t to) { for (int i = 0; i < 4; i++) at[i] = (uint8_t)(to >> 8 * i); }
 static uint32_t Pointer(const uint8_t *at) { return at[0] | at[1] << 8 | at[2] << 16 | (uint32_t)at[3] << 24; }
 
-/* The text instructions used here. */
-enum { kEnd = 0x02, kCall = 0x08, kJump = 0x0A };
-static const uint8_t kOpenBars[6] = {0x1A, 0x0C, 0xF7, 0xFE, 0xF4, 0x00}, kCloseBars[6] = {0x1A, 0x0C, 0x59, 0xFF, 0xF4, 0x00};
-static int Go(uint8_t *out, int how, uint32_t to) { out[0] = (uint8_t)how; PutPointer(out + 1, to); return 5; }
-
-/* The new instructions for one fix, to stand at address `here`. */
-static int Write(uint8_t *out, uint32_t here, int fix)
-{
-    const uint32_t to = kFixes[fix].to;
-    int n = 0;
-    switch (kFixes[fix].kind) {
-    case kOpenFirst:
-        memcpy(out, kOpenBars, 6);
-        return 6 + Go(out + 6, kJump, to);
-    case kCloseAfter:
-        n = Go(out, kCall, to);
-        memcpy(out + n, kCloseBars, 6);
-        n += 6;
-        break;
-    case kNoBars:
-        n = kFullClose - kFull;
-        memcpy(out, At(to), (size_t)n);
-        break;
-    case kInsideScene:
-        n = kHealEnd - kHeal;
-        memcpy(out, At(to), (size_t)n);
-        for (int i = 0; i + 4 <= n; i++) {       /* its jumps within itself */
-            const uint32_t p = Pointer(out + i);
-            if (p >= kHeal && p < kHealEnd) PutPointer(out + i, p - kHeal + here);
-        }
-        Go(out + (kHealOpen - kHeal), kJump, here + (kHealOpen - kHeal) + 6);
-        Go(out + (kHealClose - kHeal), kJump, here + (kHealClose - kHeal) + 6);
-        return n;                                /* it has its own end */
-    }
-    out[n] = kEnd;
-    return n + 1;
-}
+static const uint8_t kCloseBars[6] = {0x1A, 0x0C, 0x55, 0x41, 0xF9, 0x00};
+enum { kEnd = 0x02 };
 
 /* The ROM is known by its checksum. This is for the day it is another one. */
 static bool AsExpected(void)
 {
     if (!g_snes || !g_snes->cart || !g_snes->cart->rom || g_snes->cart->romImageSize != 0x600000) return false;
-    for (int i = 0; i < kFixCount; i++) if (Pointer(At(kFixes[i].jump)) != kFixes[i].to) return false;
+    for (int i = 0; i < kFixCount; i++) {
+        if (memcmp(At(kFixes[i].close), kCloseBars, 6) || At(kFixes[i].close)[6] != kEnd) return false;
+        for (int j = 0; j < kJumps && kFixes[i].jumps[j]; j++) if (Pointer(At(kFixes[i].jumps[j])) != kFixes[i].text) return false;
+    }
     for (int i = 0; i < kRoomSize; i++) if (At(kRoom)[i]) return false;
-    return !memcmp(At(kHealOpen), kOpenBars, 6) && !memcmp(At(kHealClose), kCloseBars, 6) && !memcmp(At(kFullClose), kCloseBars, 6);
+    return true;
 }
 
 static void Apply(void)
 {
-    for (int i = 0; i < kFixCount && s_ready; i++) PutPointer(At(kFixes[i].jump), s_on ? s_new[i] : kFixes[i].to);
+    for (int i = 0; i < kFixCount && s_ready; i++)
+        for (int j = 0; j < kJumps && kFixes[i].jumps[j]; j++) PutPointer(At(kFixes[i].jumps[j]), s_on ? s_new[i] : kFixes[i].text);
 }
 
 static int Get(void *ud) { (void)ud; return s_on; }
@@ -127,15 +76,18 @@ void ReduxBarsStart(void)
     static const SnesSettingItem kHeader = {.kind = kSnesSetting_Header, .label = "REDUX"};
     static const SnesSettingItem kRow = {
         .kind = kSnesSetting_Toggle, .label = "FIX BLACK BARS", .get = Get, .set = Set,
-        .help = "In eight scenes Redux leaves its black bars on the screen or flashes them at the end. This puts them right."};
+        .help = "In two scenes Redux flashes its black bars at the end. This takes the flash out."};
     if (!AsExpected()) {
         fprintf(stderr, "[redux] the scenes with black bars are not as expected; they stay as they are\n");
         return;
     }
     uint32_t here = kRoom;
     for (int i = 0; i < kFixCount; i++) {
+        const uint32_t size = kFixes[i].close - kFixes[i].text;
+        memcpy(At(here), At(kFixes[i].text), size);
+        At(here)[size] = kEnd;
         s_new[i] = here;
-        here += (uint32_t)Write(At(here), here, i);
+        here += size + 1;
     }
     s_ready = true;
     Apply();

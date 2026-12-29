@@ -75,7 +75,7 @@ Each needs its own patched ROM and keeps its own saves.
 | **Rewind:** step back through the last seconds | off |
 | **Screen shaders:** an old TV, an LCD, or sharper and smoother pixels | off |
 | **Smooth walking:** takes out the uneven scroll and the slowdown the original has while you walk. Two switches. [What they do](docs/PERFORMANCE.md) | **on** |
-| **Fix black bars,** Redux only: in eight scenes Redux leaves its black bars on the screen or flashes them. [Which ones](docs/REDUX.md#the-black-bars) | **on** |
+| **Fix black bars,** Redux only: in two scenes Redux flashes its black bars at the end. [Which ones](docs/REDUX.md#the-black-bars) | **on** |
 | **Fast-forward** | only while you hold Tab |
 | Save states, controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | ready |
 

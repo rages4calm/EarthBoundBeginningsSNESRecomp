@@ -28,5 +28,5 @@
 | EarthBound (USA), 3 MB | `a8fe2226728002786d68c27ddddf0b90a894db52e4dfe268fdf72a68cae5f02e` |
 | EBBR 1.2 patch (`01 EBBR.bps`) | `ff819b755451dfdd1509bf048e1c9c7349cce93699e2ddbdc3f55a9314e41a79` |
 | Patched EBBR 1.2, 4 MB | `e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c` |
-| Redux patch (`Mother-Remake-Redux.bps`), for EarthBound (USA) | `b4260ad39c2e29474113295b676b30f7d777af039718914cda6ed62f0c836a32` |
-| Patched Redux, 6 MB (ExHiROM) | `5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9` |
+| Redux patch (`Mother-Remake-Redux.bps`), for EarthBound (USA) | `40a3659fb5fd64f8f81104f5617f7b20070508d1873ba95520e7d207184f4450` |
+| Patched Redux, 6 MB (ExHiROM) | `94ed848ef9427e90e841ec088feaed36854f15fe6e9c04394bd154c3105184f9` |
