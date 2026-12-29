@@ -54,7 +54,8 @@ the game.
 | **EarthBound Beginnings (EBBR) 1.2** | the EBBR team | `EarthBoundBeginningsSNESRecomp.exe` |
 | **EarthBound Beginnings Redux** | ShadowOne333, building on EBBR 1.2 | `EarthBoundBeginningsReduxSNESRecomp.exe` |
 
-Each needs its own patched ROM and keeps its own saves.
+Each needs its own patched ROM and keeps its own saves. The port plays ShadowOne333's Redux of 29 December 2026. With an older one, apply his newest patch to
+your EarthBound (USA) ROM again; your in-game saves stay.
 
 ## Whose work this is
 
