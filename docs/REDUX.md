@@ -35,9 +35,9 @@ Both programs can be in one folder. Redux keeps its battery save and save states
 
 ## The Redux of 2026-12-29
 
-The port moved to it that day. 2,627 routine versions are compiled and 40 refused. Power-on to the end of the first battle and ten
-fights are the same as the reference, by the same measure as below. Two places in 16:9, save states, rewind and the battery save
-were checked too. The numbers below are from the Redux before it.
+The port plays the second Redux of that day. 2,631 routine versions are compiled and 44 refused. Power-on to the end of the first
+battle and ten fights are the same as the reference, by the same measure as below. Save states, rewind and the battery save were
+checked too. Two places in 16:9 were checked with the first Redux of that day. The numbers below are from the Redux before both.
 
 ## Measured 2026-12-23
 
@@ -91,26 +91,15 @@ played: record a run with `tests/battle_sweep.py --capture`, give the files to `
 
 ## The black bars
 
-Redux draws black bars above and below some scenes. In two of them it closes the bars twice, so they show for a moment at the
-end. The owner asked for a fix, so this port has one, on from the start: **Fix black bars** in the game's settings, `FixBars`
-under `[Redux]` in `config.ini`.
+Redux draws black bars above and below some scenes. In ten of them the bars stayed on the screen or flashed at the end, and ports
+0.3.3 and 0.3.4 had a switch for it. ShadowOne333 has put all ten right in Redux itself, so the switch is gone.
 
-| Scene | On the ROM | With the fix |
-|---|---|---|
-| Pet shop: turn down the price, then take the bird for nothing with full bags | they flash at the end | they close once |
-| Pilot: a flight for two or more people, with room for some of the ticket stubs but not all | they flash at the end | they close once |
-
-Texts, choices, prices and items stay the same. The code is `src/redux_bars.c`: it changes four jumps in the copy of the ROM in
-memory, never the file. It comes out when Redux closes the bars once itself.
-
-The Redux before this one went wrong in eight other scenes, which ports 0.3.3 and older put right. Redux does all eight itself now.
-
-    python -B tests/check_redux_bars.py            plays these with and without the fix, and the scenes beside them
+    python -B tests/check_redux_bars.py            plays the ten and the scenes beside them
 
 ## When Redux changes
 
 Each new Redux has nearly all of its texts and added code at other addresses. The compiled C, the list of routines
-(`recomp-redux/`), the profile and the addresses in `src/redux_bars.c` belong to one version, so the port plays exactly one.
+(`recomp-redux/`) and the profile belong to one version, so the port plays exactly one.
 
 - The launcher knows the older versions (`Edition.Older`) and tells the player to patch again.
 - In-game saves carry over. Save states do not: they remember addresses in the ROM. The version is in the state's name tag

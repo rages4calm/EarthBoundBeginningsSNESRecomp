@@ -19,7 +19,8 @@ public sealed record Edition(ProfileDescriptor Profile, string Name, string ExeN
 
     public static readonly Edition Redux = new(new("redux", "EarthBound Beginnings Redux", "redux"), "Redux",
         "EarthBoundBeginningsReduxSNESRecomp.exe", "rom-redux.cfg", "saves-redux", "save-backups-redux",
-        "94ed848ef9427e90e841ec088feaed36854f15fe6e9c04394bd154c3105184f9", 6291456, ["5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9"],
+        "4f01361224d789af30db5359cd93620253cb8b60a5e3f544b7dd4f4d04980079", 6291456,
+        ["94ed848ef9427e90e841ec088feaed36854f15fe6e9c04394bd154c3105184f9", "5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9"],
         "Apply ShadowOne333's newest Redux patch to your own EarthBound (USA) ROM. Then choose the new file.");
 
     public static readonly IReadOnlyList<Edition> All = new[] { Ebbr, Redux };

@@ -54,7 +54,7 @@ the game.
 | **EarthBound Beginnings (EBBR) 1.2** | the EBBR team | `EarthBoundBeginningsSNESRecomp.exe` |
 | **EarthBound Beginnings Redux** | ShadowOne333, building on EBBR 1.2 | `EarthBoundBeginningsReduxSNESRecomp.exe` |
 
-Each needs its own patched ROM and keeps its own saves. The port plays ShadowOne333's Redux of 29 December 2026. With an older one, apply his newest patch to
+Each needs its own patched ROM and keeps its own saves. The port plays ShadowOne333's Redux of 29 December 2026, the second one of that day. With an older one, apply his newest patch to
 your EarthBound (USA) ROM again; your in-game saves stay.
 
 ## Whose work this is
@@ -76,7 +76,6 @@ your EarthBound (USA) ROM again; your in-game saves stay.
 | **Rewind:** step back through the last seconds | off |
 | **Screen shaders:** an old TV, an LCD, or sharper and smoother pixels | off |
 | **Smooth walking:** takes out the uneven scroll and the slowdown the original has while you walk. Two switches. [What they do](docs/PERFORMANCE.md) | **on** |
-| **Fix black bars,** Redux only: in two scenes Redux flashes its black bars at the end. [Which ones](docs/REDUX.md#the-black-bars) | **on** |
 | **Fast-forward** | only while you hold Tab |
 | Save states, controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | ready |
 

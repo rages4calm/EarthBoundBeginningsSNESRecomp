@@ -5,7 +5,6 @@
 #include "controls_panel.h"
 #include "game_rtl.h"
 #include "port.h"
-#include "redux_bars.h"
 #include "smooth.h"
 #include "widescreen.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
@@ -72,13 +71,9 @@ static const SnesDesktopHostGame kGameHost = {
 #undef main
 int main(int argc, char **argv)
 {
-    static SnesConfigBinding bindings[kWideBindingCount + kSmoothBindingCount + 1];
-    int count = kWideBindingCount + kSmoothBindingCount;
+    static SnesConfigBinding bindings[kWideBindingCount + kSmoothBindingCount];
     WideBindings(bindings);
     SmoothBindings(bindings + kWideBindingCount);
-#ifdef EBBR_REDUX
-    ReduxBarsBinding(bindings + count++);
-#endif
-    ConfigSetBindings(bindings, count);
+    ConfigSetBindings(bindings, kWideBindingCount + kSmoothBindingCount);
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 }

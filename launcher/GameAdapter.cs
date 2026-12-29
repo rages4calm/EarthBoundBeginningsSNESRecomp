@@ -174,7 +174,6 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var answer = NativeConfig.Availability(GameFolder, values);
         CheckGestures(answer, values);
-        if (Edition.Of(profile) != Edition.Redux) answer.Disable(NativeConfig.FixBarsId, "Only for the Redux edition. EBBR 1.2 has no such bars.");
         var rom = RomCheck.Check(values[RomId].GetString() ?? "", Edition.Of(profile));
         return answer.Note(RomId, (rom.Summary + "\n" + rom.Detail).Trim());
     }
