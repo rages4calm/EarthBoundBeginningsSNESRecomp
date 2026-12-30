@@ -1,12 +1,23 @@
 # EarthBound Beginnings remake (EBBR): unofficial native PC port
 
-A native PC port of the EarthBound Beginnings remake (EBBR), the fan-made ROM hack that remakes Mother 1 inside EarthBound's
-engine. The game's own code is recompiled to run on your PC, with no emulator needed.
+**EarthBound Beginnings Remake (EBBR)** is a fan-made remake of Mother 1 inside EarthBound's engine. A team of fans built it over
+**about nineteen years**, and it is finished, free and wonderful. **All credit for the game goes to them.**
+
+This is an unofficial way to play their game on a PC without an emulator. It also plays **ShadowOne333's Redux** of it.
+
+> [!TIP]
+> ### Play the original first
+> The EBBR team's own release is the real thing, and we recommend it. It runs in SNES emulators and on a real Super NES with a flashcart.
+> **Get it from the people who made it: [ebbr.neocities.org](https://ebbr.neocities.org)** ([download page](https://ebbr.neocities.org/downloads)).
+> You don't need this port to enjoy their game.
 
 > [!IMPORTANT]
-> **Widescreen is 100% optional, and it is off until you turn it on.** You never need it. Out of the box you get the original 4:3
-> picture. Rewind and the screen shaders are off too. The one thing that starts on is the fix for the original's stutter while you walk,
-> and you can switch that off as well.
+> ### Everything this port adds is 100% optional
+> **You never have to turn anything on, and you never have to use any of it.** Widescreen, rewind and the screen shaders are off until you
+> switch them on. Fast-forward and save states do nothing unless you press their keys.
+>
+> The only extras that start on are two fixes for the original's stutter while you walk. **Each has its own switch, so you can turn those off
+> too.** With everything off, each game plays exactly like its ROM. Its story, text and balance are never changed.
 
 ## Screenshots
 
@@ -47,6 +58,54 @@ The same moment in every shape. The middle is always the original picture; wides
 All pictures show EBBR 1.2 running in this port. To switch widescreen on or off, use the **Display** page in the launcher, or press Esc in
 the game.
 
+## The people who made this game
+
+EBBR's own [FAQ](https://ebbr.neocities.org/FAQ) says it has been in the works, in one form or another, for about nineteen years. In short:
+
+| When | What happened |
+|---|---|
+| **2007** | **Tomato** (Clyde Mandelin) works on an early version, until his project gets corrupted and much of the map work is lost. |
+| **2010 to 2020** | **H.S** starts again and works on it for almost ten years, then disappears from the community. His project files were never shared, and the remake seems lost. |
+| **2021** | Fans gather and archive every map, sprite and song they can still find. **Gabbi** begins a new version, using a few of H.S's maps as a starting point and making the rest from scratch with the **PK Hack community**. |
+| **June 2026** | **The remake is released.** The 1.0 patch is followed by 1.1 and, on 2 July 2026, by 1.2, the version this port plays. |
+
+Everything you see and hear in the game is that work: the maps, the sprites, the battles, the script and a full soundtrack arranged
+for the Super NES, with new songs of their own.
+
+**The team, as [their credits page](https://ebbr.neocities.org/credits) lists it:**
+
+- **Project directors:** Gabbi, and before her H.S and Tomato
+- **Graphics:** Tricimir, CoolMike, BigSharkZ, Gabbi, Akogiri, dart_nova, AvatarNeo, Zeta_Null, ShadowOne333, djont, chalkmuncher, stickychannel92, H.S
+- **Maps:** Tricimir, Gabbi, CoolMike, dweise1998, food_eater, ShadowOne333, H.S
+- **Programmers:** Gabbi, SupremeKirb, Tricimir, Catador, Vittorio, cooprocks123e, JTolmar, PhoenixBound, ShadowOne333, livvy94, D-Man, thekirby1, Herringway, H.S
+- **Music & sound:** livvy94, Pinci, MaryStrawberry, SupremeKirb, Gabbi, ShadowOne333, BlueStone, Snyderman
+- **Translation:** livvy94, Gabbi, Khaj and SupremeKirb, based on the work of Phil Sandhop, Marcus Lindblom and Clyde "Tomato" Mandelin
+- **Box art & logo:** BigSharkZ, MP64
+- **Player's guide:** The_Void, Khaj, GentleGhost, sooty, Tricimir, Ne0n, SupremeKirb, kenisu3000
+
+Their special thanks, who arranged each song, and everything else: **[full credits](docs/CREDITS.md)**. The launcher has them on its
+Credits page too.
+
+**See and hear their work where they put it:**
+[website](https://ebbr.neocities.org) ·
+[download](https://ebbr.neocities.org/downloads) ·
+[soundtrack](https://ebbr.neocities.org/soundtrack) ([free on Bandcamp](https://livvy94.bandcamp.com/album/the-earthbound-beginnings-remake-hack-sound-selection)) ·
+["Once in a Lifetime", their release trailer and credits](https://www.youtube.com/watch?v=_aYMQ-Mx3xo) ·
+[their "commercial" trailer](https://www.youtube.com/watch?v=0MjgPUsnTaU)
+
+And before all of them: **MOTHER** itself, by **Shigesato Itoi**, with music by **Keiichi Suzuki** and **Hirokazu Tanaka**.
+
+## ShadowOne333's Redux
+
+**EarthBound Beginnings Redux** is **ShadowOne333's** own version of the remake, building on EBBR 1.2. ShadowOne333 is part of the
+remake's story as well: the team credits him for graphics, maps, programming and sound.
+
+This port plays Redux as natively as EBBR 1.2. Get his patch from **[his Discord server](https://discord.gg/paPZES4cxC)**.
+
+> [!NOTE]
+> The port plays the Redux of **29 December 2026** (the second one of that day). If your game file was made with an older one, apply his
+> newest patch to your EarthBound (USA) ROM again; your in-game saves stay.
+
 ## Two editions, chosen in the launcher
 
 | Edition | Made by | Program |
@@ -54,33 +113,31 @@ the game.
 | **EarthBound Beginnings (EBBR) 1.2** | the EBBR team | `EarthBoundBeginningsSNESRecomp.exe` |
 | **EarthBound Beginnings Redux** | ShadowOne333, building on EBBR 1.2 | `EarthBoundBeginningsReduxSNESRecomp.exe` |
 
-Each needs its own patched ROM and keeps its own saves. The port plays ShadowOne333's Redux of 29 December 2026, the second one of that day. With an older one, apply his newest patch to
-your EarthBound (USA) ROM again; your in-game saves stay.
+Each needs its own patched ROM and keeps its own saves.
 
-## Whose work this is
+## What the port adds, all of it optional
 
-- **The game is the EBBR team's work.** All credit goes to them: [their site](https://ebbr.neocities.org),
-  [their credits](https://ebbr.neocities.org/credits). The Redux version is by **ShadowOne333**.
-- **This port is unofficial.** The EBBR team did not make, approve or endorse it, and is not responsible for it.
-- **It is made with AI assistance and static recompilation.**
-- **Report problems to this port, never to the EBBR team.** Check a bug against the original game in an
-  emulator before calling it theirs.
-- **You need your own EarthBound (USA) ROM and the patch for the edition you want.** Neither is included, and neither are any
-  graphics, text, music or maps. The game programs in the download are compiled from the code of both.
-
-## What the port adds
-
-| | Starts |
+| | How it starts |
 |---|---|
 | **Widescreen:** 16:9, 21:9, 32:9 or as wide as your window. The sides show the real map, people and enemies. Nothing is stretched. [How it works](docs/WIDESCREEN.md) | off |
 | **Rewind:** step back through the last seconds | off |
 | **Screen shaders:** an old TV, an LCD, or sharper and smoother pixels | off |
-| **Smooth walking:** takes out the uneven scroll and the slowdown the original has while you walk. Two switches. [What they do](docs/PERFORMANCE.md) | **on** |
 | **Fast-forward** | only while you hold Tab |
-| Save states, controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | ready |
+| **Save states,** 12 slots | only when you press their keys |
+| **Smooth walking** and **No slowdown:** they take out the uneven scroll and the hitches the original has while you walk. [What they do](docs/PERFORMANCE.md) | **on**, one switch each to turn them off |
+| Controllers, changeable keys, fullscreen, a settings menu in the game (Esc) | there if you want them |
 
-**With all of these off, the game plays exactly like the ROM.** Story, text and balance are never changed. There are no cheats
-and no mods.
+There are no cheats and no mods.
+
+## About this port
+
+- **It is unofficial.** The EBBR team did not make, approve or endorse it, and is not responsible for it. Being named here does not mean that
+  anyone supports it. The same goes for ShadowOne333.
+- **It is made with AI assistance and static recompilation:** the game's own code is translated so that it runs directly on your PC.
+- **Report problems to this port, never to the EBBR team or ShadowOne333.** Check a bug against the original game in an emulator
+  before calling it theirs.
+- **You need your own EarthBound (USA) ROM and the patch for the edition you want.** Neither is included, and neither are any
+  graphics, text, music or maps. The game programs in the download are compiled from the code of both.
 
 ## How far it has been checked
 
@@ -132,4 +189,5 @@ Port author, on Discord: **`chrono.trigger`**. Report problems with the port her
 The icon is the port author's own, from [EarthBound Companion](https://github.com/rages4calm/earthbound-companion), made with
 AI image generation. It is not the EBBR team's logo.
 
-Not affiliated with Nintendo, Shigesato Itoi or HOBONICHI.
+EarthBound/MOTHER games and scenario are copyright Shigesato Itoi/HOBONICHI and Nintendo. EarthBound/MOTHER music is copyright HAL Laboratory, Inc.
+and Nintendo. This project is not affiliated with any of them.
