@@ -67,7 +67,7 @@ EBBR's own [FAQ](https://ebbr.neocities.org/FAQ) says it has been in the works, 
 | **2007** | **Tomato** (Clyde Mandelin) works on an early version, until his project gets corrupted and much of the map work is lost. |
 | **2010 to 2020** | **H.S** starts again and works on it for almost ten years, then disappears from the community. His project files were never shared, and the remake seems lost. |
 | **2021** | Fans gather and archive every map, sprite and song they can still find. **Gabbi** begins a new version, using a few of H.S's maps as a starting point and making the rest from scratch with the **PK Hack community**. |
-| **June 2026** | **The remake is released.** The 1.0 patch is followed by 1.1 and, on 2 July 2026, by 1.2, the version this port plays. |
+| **June 2026** | **The remake is released.** That same week H.S comes back, after six years of silence, to [congratulate the team](https://ebbr.neocities.org/newsroom). Version 1.1 follows, and on 2 July 2026 version 1.2, the one this port plays. |
 
 Everything you see and hear in the game is that work: the maps, the sprites, the battles, the script and a full soundtrack arranged
 for the Super NES, with new songs of their own.
