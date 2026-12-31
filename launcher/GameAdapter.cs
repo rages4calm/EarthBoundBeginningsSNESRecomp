@@ -39,11 +39,11 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
                 "It is only read, never copied or changed.")),
         };
         options.AddRange(NativeConfig.Options(folder));
-        return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, and Redux by ShadowOne333. Pick an edition at the top right.", options, Branding: Theme)
+        return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, and Redux by ShadowOne333. Pick an edition " + HostPlatform.Top + ".", options, Branding: Theme)
         {
             SectionIntros = new Dictionary<string, string>
             {
-                ["Game"] = "Pick the edition at the top right. Each needs its own file, and each keeps its own saves.",
+                ["Game"] = "Pick the edition " + HostPlatform.Top + ". Each needs its own file, and each keeps its own saves.",
                 [NativeConfig.SpeedPage] = HostPlatform.Mobile ? "While you play, fast-forward has its own button, and rewind is in the menu behind the three dots." : "The keys for these are on the Hotkeys page, and a controller button for each can be set on the Controller page.",
                 [NativeConfig.KeyboardPage] = "The keys that play the game. Click one, then press the new key. Delete clears it.",
                 [NativeConfig.HotkeysPage] = "Click a key, then press the new key or combination. Delete clears it.",

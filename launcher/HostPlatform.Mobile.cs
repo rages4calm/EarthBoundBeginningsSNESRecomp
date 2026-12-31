@@ -13,6 +13,8 @@ public static partial class HostPlatform
 #else
         OperatingSystem.IsAndroid();
 #endif
+    /// <summary>Where the list of editions is.</summary>
+    public static string Top => Mobile ? "at the top" : "at the top right";
     /// <summary>In place of a program's path: which edition the app is to start.</summary>
     public static string Route(Edition edition) => "game:" + edition.Profile.Id;
     /// <summary>The file that says the app has laid out its data files in the game folder.</summary>
@@ -34,6 +36,7 @@ public static partial class HostPlatform
     public static OptionDefinition Worded(OptionDefinition option) => !Mobile ? option : option.Id switch
     {
         GameAdapter.RomId => option with { Help = "The app makes its own copy to play from. Your file is not changed." },
+        NativeConfig.TurboSpeedId => option with { Help = "Your device may not reach the higher speeds." },
         "audio.volume" => option with { Help = "Your phone's volume buttons work too." },
         _ => option,
     };

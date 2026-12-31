@@ -39,7 +39,7 @@ public static class RomCheck
                 found.Header ? "The file has an extra 512-byte header, which the game skips." : ""),
             { What: What.Older } when found.Edition == edition => new(Kind.Other, $"This is an older {edition.Name}. Apply the newest patch to your EarthBound (USA), then choose that file.",
                 "This version of the port plays the newest one. Your saves carry over; save states made with the older one do not. " + edition.HowTo),
-            { What: What.Edition or What.Older } => new(Kind.OtherEdition, $"This file is {found.Edition!.Name}, not {edition.Name}. Choose the {edition.Name} file, or pick {found.Edition.Name} at the top right.", edition.HowTo),
+            { What: What.Edition or What.Older } => new(Kind.OtherEdition, $"This file is {found.Edition!.Name}, not {edition.Name}. Choose the {edition.Name} file, or pick {found.Edition.Name} {HostPlatform.Top}.", edition.HowTo),
             { What: What.Unpatched, Header: true } => new(Kind.Unpatched, "This is EarthBound (USA) with no patch, and with an extra 512-byte header.",
                 "The patch needs a copy without the header, so remove that first. " + edition.HowTo),
             { What: What.Unpatched } => new(Kind.Unpatched, $"This is EarthBound (USA) with no patch. Choose the copy with the {edition.Name} patch applied.", edition.HowTo),
