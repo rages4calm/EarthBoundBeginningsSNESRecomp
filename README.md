@@ -184,9 +184,22 @@ Download the newest version from the [Releases page](https://github.com/rages4ca
 4. Pick the edition at the top right, choose your patched game file on the Game page, then press Play. The launcher says so
    if a file belongs to the other edition. Your file is only read, never changed or copied.
 
-Saves are in the `saves` folder beside the game, and Redux's in `saves-redux`. To update, press
+Saves are in the `saves` folder beside the game, and those of Mother Remake Redux in `saves-redux`. To update, press
 **Check for updates** in the launcher: the new version goes in its own folder beside the old one, and your saves, settings and
 screenshots come along. Version 0.2.0 and older don't have that button. From those, unpack the new download over the old folder.
+
+## Linux, Steam Deck and Android
+
+> [!NOTE]
+> **These two are new, and nobody has played them on a real Linux PC, Steam Deck, phone or tablet yet.** They were made and checked on a
+> Windows PC. Keep a copy of your saves, and [say how it goes](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/issues), good or bad.
+
+Both have the launcher and both editions, and need the same patched game file as Windows. Both are on the
+[Releases page](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/releases/latest).
+
+- **Linux and Steam Deck** (64-bit PC): an AppImage or a zip. Nothing has to be installed first. [How to play, and where your saves are](docs/LINUX.md)
+- **Android** 8 or newer (64-bit ARM): an APK with touch controls. It asks for no permission, not even the internet. Uninstalling it deletes
+  your saves, so copy them out first. [How to play, and how to keep your saves](docs/ANDROID.md)
 
 ## Hotkeys
 
