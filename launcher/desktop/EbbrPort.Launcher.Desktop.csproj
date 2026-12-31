@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Linux launcher (tools/package_linux.py): the code in the folder above on the kit's Avalonia window. It also builds on Windows, for launcher/tests/desktop. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- .NET is part of the program (self-contained). 10.0.15 is the first that takes OpenSSL 4, the only one Fedora 45 has;
+         with an older one, .NET 8 included, the launcher does not start there. -->
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <OutputType>WinExe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EarthBound Beginnings Launcher</AssemblyName>
+    <RootNamespace>EbbrPort.Launcher</RootNamespace>
+    <Version>$([System.IO.File]::ReadAllText($(MSBuildProjectDirectory)/../../VERSION).Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- SteamOS and small distributions come without ICU, which .NET otherwise refuses to start without. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No path of the PC it was built on in the program. -->
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))=/src</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../*.cs" Exclude="../Program.cs" Link="Shared/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../config.default.ini" LogicalName="config.default.ini" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Avalonia" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Input" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.4]" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+  </ItemGroup>
+</Project>

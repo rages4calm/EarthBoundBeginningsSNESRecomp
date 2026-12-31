@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=EarthBound Beginnings (EBBR port)
+Comment=Unofficial native port of the EBBR team's remake; needs your own patched ROM
+Exec=AppRun
+Icon=earthbound-beginnings
+Categories=Game;RolePlaying;
+Terminal=false

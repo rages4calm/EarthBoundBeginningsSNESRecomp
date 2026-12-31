@@ -1,0 +1,40 @@
+#!/bin/sh
+# EarthBound Beginnings AppImage. It opens the launcher. With --ebbr or --redux first it starts that edition's game instead;
+# whatever follows goes to the program.
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)/game"
+program="EarthBound Beginnings Launcher"
+case "$1" in
+    --ebbr) program=EarthBoundBeginningsSNESRecomp; shift ;;
+    --redux) program=EarthBoundBeginningsReduxSNESRecomp; shift ;;
+esac
+# With these the game would keep its files beside the AppImage and not see the launcher's settings.
+unset APPIMAGE APPDIR ARGV0 OWD
+
+# RecompLauncher unpacks the AppImage and names a folder for everything the player has. The programs run from right here;
+# the launcher finds that folder by itself (launcher/RecompLauncherHome.cs), a game has to be told.
+if [ "$RECOMPLAUNCHER" = 1 ]; then
+    case "$RECOMPLAUNCHER_DATA" in /*)
+        [ "$program" = "EarthBound Beginnings Launcher" ] || set -- --data-dir "$RECOMPLAUNCHER_DATA" "$@"
+        exec "$here/$program" "$@" ;;
+    esac
+fi
+
+# An AppImage cannot be written to, and saves and settings are kept beside the game. So the game goes into the player's own
+# data folder. A newer AppImage replaces the program files there and touches nothing else. The launcher's updater puts a
+# new version in a folder beside the old one, so the newest of those is the one to use.
+version() { cat "$1/VERSION" 2>/dev/null; }
+newest() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n 1)" = "$1" ]; }
+home="${XDG_DATA_HOME:-$HOME/.local/share}/earthbound-beginnings-recomp"
+for other in "$home v"*/; do
+    if [ -f "$other/VERSION" ] && newest "$(version "$other")" "$(version "$home")"; then home="${other%/}"; fi
+done
+if newest "$(version "$here")" "$(version "$home")"; then
+    # Old programs are removed first: one that still runs cannot be written over. VERSION goes last, so that a copy that was
+    # cut short starts over the next time.
+    mkdir -p "$home" && ( cd "$here" && for item in *; do
+        [ "$item" = VERSION ] && continue
+        [ -d "$item" ] || rm -f "$home/$item"
+        cp -R "$item" "$home/" || exit 1; done ) && cp "$here/VERSION" "$home/" || {
+        echo "EarthBound Beginnings: could not write to $home" >&2; exit 1; }
+fi
+exec "$home/$program" "$@"
