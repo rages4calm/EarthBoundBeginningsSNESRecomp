@@ -34,6 +34,9 @@ There are 12 slots and a quick slot.
 | Save | S | X |
 | Close | Esc or Backspace | B, or Select + R again |
 
+Loading a state, or saving over one, asks first: press the same button again, or **Close** to leave it. F1 to F4 and Shift + F1 to F4 act
+at once.
+
 A save state is separate from the game's own save. Saving in the game is written to disk at once.
 
 ## Playing

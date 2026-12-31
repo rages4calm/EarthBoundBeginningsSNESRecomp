@@ -30,7 +30,7 @@ final class TouchOverlay extends View {
     private static final int SURFACE = 0xFF1C2934, LINE = 0xFF43545F, ACCENT = 0xFFF0B45A, TEXT = 0xFFF3F1EA, MUTED = 0xFFA9B5BD;
     /** As in src/touch.c. */
     private static final int CMD_SETTINGS = 0, CMD_TURBO = 1, CMD_REWIND = 2, CMD_STATES = 3, CMD_BACK = 4;
-    private static final int CONTROLLER = 0x100, READY = 0x200, REWIND_ON = 0x400, SLOT_USED = 0x800;
+    private static final int CONTROLLER = 0x100, READY = 0x200, REWIND_ON = 0x400, ASK_LOAD = 0x800, ASK_SAVE = 0x1000;
     private static final int LIGHT = 1, FULL = 2;
     private static final int MIN_PRESS_MS = 50;      // three frames of the game: a quicker tap could fall between two of its looks at the pad
 
@@ -48,8 +48,7 @@ final class TouchOverlay extends View {
     private final boolean[] held = new boolean[TouchLayout.COUNT];
     private final long[] pressedAt = new long[TouchLayout.COUNT];
     private final Runnable send = this::send;
-    private final TouchLayout.Ask ask = new TouchLayout.Ask();
-    private int sent = -1, padDir, state;
+    private int sent = -1, padDir, state, asked = -1;
     private boolean ready, rewindOn, controller, turbo, turboNew;
     private float padCx, padCy, knobX, knobY, presence = 1;
     private long lastTouch, lastDraw, turboDown, padGraceUntil;
@@ -197,16 +196,12 @@ final class TouchOverlay extends View {
     private void steer(float x, float y) {
         final float dx = x - padCx, dy = y - padCy, far = (float) Math.hypot(dx, dy), max = layout.items[TouchLayout.PAD].hw * 0.42f;
         final int dir = TouchLayout.direction(dx, dy, 10 * dp, padDir);
-        if (dir != padDir) { padDir = dir; if (dir != 0) { ask.id = -1; tick(HapticFeedbackConstants.CLOCK_TICK, FULL); } }
+        if (dir != padDir) { padDir = dir; if (dir != 0) tick(HapticFeedbackConstants.CLOCK_TICK, FULL); }
         final float k = far > max ? max / far : 1;
         knobX = dx * k; knobY = dy * k;
     }
 
     private void press(int id, boolean down) {
-        if (down && state == TouchLayout.STATES && !ask.press(id, (GameActivity.nativeState() & SLOT_USED) != 0, SystemClock.uptimeMillis())) {
-            tick(HapticFeedbackConstants.VIRTUAL_KEY, LIGHT);
-            return;
-        }
         held[id] = down;
         if (down) { pressedAt[id] = SystemClock.uptimeMillis(); tick(HapticFeedbackConstants.VIRTUAL_KEY, LIGHT); }
         if (id == TouchLayout.FAST) {      // a tap keeps it on until the next, holding works as long as it lasts
@@ -255,8 +250,10 @@ final class TouchOverlay extends View {
             if ((s & READY) != 0 && !ready) { ready = true; send(); }
             if ((s & CONTROLLER) == 0 && controller) { controller = false; invalidate(); }
             rewindOn = (s & REWIND_ON) != 0;
+            final int ask = (s & ASK_LOAD) != 0 ? TouchLayout.A : (s & ASK_SAVE) != 0 ? TouchLayout.X : -1;
+            if (ask != asked) { asked = ask; invalidate(); }
             if ((s & 0xFF) != state) {
-                state = s & 0xFF; ask.id = -1;
+                state = s & 0xFF;
                 for (int i = 0; i < fingers.size(); i++) {      // a button that went away lets go
                     final Finger f = fingers.valueAt(i);
                     if (f.item == null || TouchLayout.shownIn(f.item.id, state)) continue;
@@ -432,7 +429,7 @@ final class TouchOverlay extends View {
             fill.setColor(ink);
             for (int k = -1; k <= 1; k++) c.drawCircle(i.cx + k * i.hh * 0.5f, i.cy, i.hh * 0.14f, fill);
         } else {
-            final String word = ask.label(i.id, state);
+            final String word = TouchLayout.label(i.id, state, asked);
             text.setTextAlign(Paint.Align.CENTER); text.setColor(ink); text.setTextSize(word.length() == 1 ? i.hh * 0.86f : i.hh * 0.62f);
             final float wide = text.measureText(word);
             if (wide > i.hw * 1.5f) text.setTextSize(text.getTextSize() * i.hw * 1.5f / wide);

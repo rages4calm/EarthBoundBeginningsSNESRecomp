@@ -57,7 +57,8 @@ A new version installed over the old one keeps everything.
 **Game** page, **Problem report**: it collects the last error, the end of the game's log, the version and the device model, and opens
 Android's share menu. You choose where it goes. Nothing is sent by itself.
 
-If the game says **No sound**, another app may be holding the sound output. Close the game and that app, and start again.
+If the game says **No sound**, it gives the reason and tries again by itself a few times, and once more each time you come back to it.
+Another app may be holding the sound output: close that app and return to the game. If it stays silent, a problem report has the reason.
 
 ## What is different from Windows
 

@@ -72,8 +72,9 @@ if [[ " $* " == *" --release "* ]]; then
     if [ -f work/build$S-release/build.ninja ] && ! sha256sum --status -c "$USED" 2>/dev/null; then
         cmake --build work/build$S-release --target clean
     fi
+    mkdir -p work/build$S-release
+    sha256sum "$PROFILE" > "$USED"      # before the build, so that one that was stopped goes on where it was
     build work/build$S-release OFF release "$PWD/$PROFILE"
-    sha256sum "$PROFILE" > "$USED"
 fi
 [[ " $* " == *" --train "* || " $* " == *" --release "* ]] && exit 0
 build work/build$S OFF

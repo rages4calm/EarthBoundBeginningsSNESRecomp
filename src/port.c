@@ -14,6 +14,7 @@
 #include "host_main.h"
 #include "snes_osd.h"
 #include "snes_rewind.h"
+#include "snes_savestate_menu.h"
 #include "snes_settings_menu.h"
 #include "smooth.h"
 #include "widescreen.h"
@@ -212,6 +213,8 @@ static void SpeedSet(void *ud, int i) { (void)ud; if (i >= 0 && i < kSpeedCount)
 
 void PortOnMachineReady(void)
 {
+    /* One wrong press in the save-state menu must not cost anyone their progress. F1 to F4 and Shift+F1 to F4 never ask. */
+    snes_savestate_menu_set_confirm(1);
     static const SnesSettingItem kRows[] = {
         {.kind = kSnesSetting_Header, .label = "SPEED AND REWIND"},
         {.kind = kSnesSetting_Choice, .label = "FAST-FORWARD SPEED", .get = SpeedGet, .set = SpeedSet, .choices = kSpeedNames, .count = kSpeedCount,

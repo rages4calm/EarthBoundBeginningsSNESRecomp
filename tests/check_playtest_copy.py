@@ -55,13 +55,17 @@ def key(window, code, scan):
     user.PostMessageW(window, 0x101, code, 1 | scan << 16 | 3 << 30)
 
 
-def main():
+def on_hidden_desktop():
     name = c.create_unicode_buffer(128)
     user.GetThreadDesktop.restype = w.HANDLE
     user.GetUserObjectInformationW.argtypes = [w.HANDLE, c.c_int, c.c_void_p, w.DWORD, c.c_void_p]
     user.GetUserObjectInformationW(user.GetThreadDesktop(c.WinDLL("kernel32").GetCurrentThreadId()), 2, name, 256, None)
     if name.value != "claude-hidden-tests":
         raise SystemExit("start it with tools/hidden_desktop.py: it opens windows")
+
+
+def main():
+    on_hidden_desktop()
     copy = OUT / "copy"
     (copy / "diagnostics").mkdir(parents=True)
     for f in (GAME, LAUNCHER, "rom.cfg", "diagnostics/on.txt"):

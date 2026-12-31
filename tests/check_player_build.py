@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TRACES = [b"EBBR_DIAG", b"diagnostics/on.txt", b"[playtest]", b"mark-%u", b"EbbrPlaytest"]
+TRACES = [b"EBBR_DIAG", b"diagnostics/on.txt", b"marking keys on", b"Note for MARK", b"[playtest]", b"mark-%u", b"EbbrPlaytest"]
 BINARY = {".exe", ".dll", ".so", ".dylib", ""}
 
 

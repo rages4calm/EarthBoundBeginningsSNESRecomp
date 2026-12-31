@@ -57,6 +57,8 @@ if(NOT WIN32)
     # libGL.so.1 is on every desktop; libOpenGL.so.0 is a package of its own that Debian and Ubuntu may lack.
     set(OpenGL_GL_PREFERENCE LEGACY)
 endif()
+# The toolkit's own marking keys stay out of every build: players must not get them, and the owner's copy has src/playtest.c.
+set(SNESRECOMP_ENABLE_MARKS OFF CACHE BOOL "The toolkit's marking keys (docs/PLAYTEST_MARKS.md)" FORCE)
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
 if(ANDROID)

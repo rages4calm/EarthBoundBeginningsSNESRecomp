@@ -13,7 +13,6 @@
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/stat.h>
 #include <unistd.h>
 
 #include "common_rtl.h"
@@ -30,7 +29,7 @@
 
 /* As in TouchLayout.java. */
 enum { kPlaying = 0, kPanel = 1, kStates = 2 };
-enum { kController = 0x100, kReady = 0x200, kRewindOn = 0x400, kSlotUsed = 0x800 };
+enum { kController = 0x100, kReady = 0x200, kRewindOn = 0x400, kAskLoad = 0x800, kAskSave = 0x1000 };
 enum { kSettings = 0, kTurbo, kRewind, kSaveStates, kBound, kBack = kBound, kCommands };
 
 static const struct { int command; const char *name, *key; } kHotkeys[kBound] = {
@@ -145,22 +144,16 @@ JAVA(void, nativeCommand)(JNIEnv *env, jclass cls, jint which, jboolean down)
     if (!down) held[which] = 0;
 }
 
-/* Whether the save-state menu's chosen slot holds a state: loading it, or saving over it, takes two taps. */
-static bool SlotUsed(void)
-{
-    char path[RTL_SAVE_PATH_MAX];
-    struct stat file;
-    RtlSaveSlotPath(snes_savestate_menu_selected(), path, sizeof path);
-    return path[0] && stat(path, &file) == 0 && file.st_size > 0;
-}
-
 /* While a panel is open the game thread stays in the panel's own loop and publishes nothing, so this asks. */
 JAVA(jint, nativeState)(JNIEnv *env, jclass cls)
 {
     (void)env; (void)cls;
     const uint32_t s = atomic_load(&s_state);
     if (!(s & kReady)) return 0;
-    if (snes_savestate_menu_is_open()) return (jint)(s | kStates | (SlotUsed() ? kSlotUsed : 0));
+    if (snes_savestate_menu_is_open()) {      /* its question goes on the buttons as well */
+        const int ask = snes_savestate_menu_confirming();
+        return (jint)(s | kStates | (ask == SNES_SAVESTATE_CONFIRM_LOAD ? kAskLoad : ask == SNES_SAVESTATE_CONFIRM_SAVE ? kAskSave : 0));
+    }
     return (jint)(s | (snes_settings_menu_is_open() || snes_rewind_is_open() ||
         snes_controls_panel_is_open() || snes_overlay_panel_active() >= 0 ? kPanel : kPlaying));
 }
