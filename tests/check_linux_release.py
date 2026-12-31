@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
-from check_player_build import traces  # noqa: E402
+from check_player_build import TRACES  # noqa: E402
 from check_release import SHADERS, from_rom, private  # noqa: E402
 from package_linux import GAMES, LAUNCHER, NAME, RUNTIME_SHA256, VERSION, is_program  # noqa: E402
 
@@ -64,7 +64,8 @@ def main():
     found = {f: private((folder / f).read_bytes()) for f in files}
     checks.append((not any(found.values()), f"no private paths or names {[(f, v) for f, v in found.items() if v]}"))
     data = {f: (folder / f).read_bytes() for f in programs}
-    checks.append((not traces(folder), f"no marking keys {traces(folder)}"))
+    marks = [(f, t) for f, d in data.items() for t in TRACES if t in d]
+    checks.append((not marks, f"no marking keys {marks}"))
     checks.append((not any(w in d for d in data.values() for w in (b"recomp_ui", b"ImGui", b"SNESRECOMP_LUA_PORT")), "no recomp-ui, no Lua"))
     same = [x for rom in ROMS for f in (*GAMES, LAUNCHER) for x in from_rom(folder / f, rom)]
     checks.append((not same, f"no data copied from either ROM {same[:5]}"))
@@ -99,7 +100,9 @@ def main():
     can = {name.strip('"').lstrip("/") for name, mode in re.findall(r'^file ("[^"]+"|\S+) (?:0?)(\d{3}) ', listing, re.M) if mode == "755"}
     checks.append((can == {"AppRun", *(f"game/{f}" for f in programs)}, f"its programs can be started {sorted(can ^ {'AppRun', *(f'game/{f}' for f in programs)})}"))
     checks.append((b"\r" not in inside["AppRun"].read_bytes() and not any(private(inside[f].read_bytes()) for f in own), "its own files are clean"))
-    start = json.loads((folder / "recomplauncher.json").read_text(encoding="utf-8"))["start"]["program"]
+    told = json.loads((folder / "recomplauncher.json").read_text(encoding="utf-8"))
+    start = told["start"]["program"]
+    checks.append((told["system"]["linux"]["glibc"] == ".".join(map(str, GLIBC)), f"recomplauncher.json asks for glibc {'.'.join(map(str, GLIBC))}"))
     checks.append((LAUNCHER in start and image.name.replace(f"-{VERSION}", "") in start, "recomplauncher.json names the launcher and the AppImage"))
     for f in (archive, image):
         checks.append((f.with_name(f.name + ".sha256").read_text() == f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n", f"{f.name}.sha256 is right"))
