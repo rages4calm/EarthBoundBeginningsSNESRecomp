@@ -1,3 +1,26 @@
+> [!CAUTION]
+> # NO GAME FILES. NO ROMS. NO ROM HACKS. NO ASSETS FROM ANY COMPANY.
+> **Nothing that belongs to Nintendo, Shigesato Itoi/HOBONICHI, HAL Laboratory, the EBBR team or ShadowOne333 is given out here.
+> Not in this repository, and not in the downloads.**
+>
+> | Not here, and never will be | |
+> |---|---|
+> | ❌ **ROMs** | No EarthBound, no MOTHER, no EarthBound Beginnings, patched or not, whole or in part |
+> | ❌ **ROM hacks and patches** | Not the EarthBound Beginnings Remake (EBBR), not ShadowOne333's Mother Remake Redux, no `.bps` or `.ips` file |
+> | ❌ **Graphics** | No sprites, tiles, backgrounds, maps, fonts, logos or box art taken from any game |
+> | ❌ **Music and sound** | No songs, samples or sound effects |
+> | ❌ **Text and story** | No script, dialogue or translation |
+> | ❌ **Code made from a ROM** | It is made on the author's own PC and kept out of this repository |
+> | ❌ **Links to ROMs** | Please don't ask for one. Nobody here will send you a ROM |
+>
+> **You bring everything yourself:** your own EarthBound (USA) ROM, and the patch from the people who made it. The port reads the graphics, music,
+> text and maps from **your** file while you play. **Without your file it does nothing.**
+>
+> **What is here:** the port's own source code, its launcher, its icon, open-source libraries and screen shaders, lists of code addresses, and notes.
+>
+> **To be completely open about two things:** the pictures on this page are screenshots of the port running, so they show the game. And the game programs in the
+> download are compiled from the game's program code, translated to run on a PC. They hold none of its graphics, music, text or maps.
+
 # EarthBound Beginnings remake (EBBR): unofficial native PC port
 
 **EarthBound Beginnings Remake (EBBR)** is a fan-made remake of Mother 1 inside EarthBound's engine. A team of fans built it over
@@ -137,7 +160,8 @@ There are no cheats and no mods.
 - **Report problems to this port, never to the EBBR team or ShadowOne333.** Check a bug against the original game in an emulator
   before calling it theirs.
 - **You need your own EarthBound (USA) ROM and the patch for the edition you want.** Neither is included, and neither are any
-  graphics, text, music or maps. The game programs in the download are compiled from the code of both.
+  graphics, text, music or maps. [The full list is at the top](#no-game-files-no-roms-no-rom-hacks-no-assets-from-any-company).
+  The game programs in the download are compiled from the code of both.
 
 ## How far it has been checked
 
