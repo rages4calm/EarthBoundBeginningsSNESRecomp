@@ -10,10 +10,10 @@
   <ItemGroup>
     <Compile Include="../../*.cs;../../desktop/AskWindow.cs" Exclude="../../Program.cs" Link="Shared/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../config.default.ini" LogicalName="config.default.ini" />
-    <PackageReference Include="Companion.Launcher.Core" Version="[0.20.4]" />
-    <PackageReference Include="Companion.Launcher.Avalonia" Version="[0.20.4]" />
-    <PackageReference Include="Companion.Launcher.Input" Version="[0.20.4]" />
-    <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.31.0]" />
+    <PackageReference Include="Companion.Launcher.Avalonia" Version="[0.31.0]" />
+    <PackageReference Include="Companion.Launcher.Input" Version="[0.31.0]" />
+    <PackageReference Include="Companion.Launcher.Updates" Version="[0.31.0]" />
     <PackageReference Include="Avalonia.Headless" Version="12.1.6" />
     <PackageReference Include="Avalonia.Skia" Version="12.1.6" />
   </ItemGroup>

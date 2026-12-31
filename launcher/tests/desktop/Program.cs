@@ -74,11 +74,12 @@ internal static class Program
 
             Check(Find("play") is { IsEnabled: false }, "no game file yet: Play waits");
             Look("first-start");
-            // Browse on the Game page keeps the file at the latest when the player goes on to Play (it did not everywhere: kit 0.20.5).
+            // Browse on the Game page saves the file at once, without leaving the page.
             view.PickPath = _ => roms[Edition.Ebbr];
             view.Navigate("section:Game"); Pump();
             window.GetVisualDescendants().OfType<Button>().First(button => button.Content as string == "Browse…").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             for (var i = 0; i < 20; i++) { Pump(); Thread.Sleep(10); }
+            Check(controller.Adapter.ReadSettings(controller.Profile).Values[GameAdapter.RomId].GetString() == roms[Edition.Ebbr], "the picked file is saved at once");
             view.Navigate("play");
             Wait(() => Find("play") is { IsEnabled: true });
             Check(Find("play") is { IsEnabled: true }, "with the right file Play is ready");

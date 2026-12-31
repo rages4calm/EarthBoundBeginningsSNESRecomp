@@ -114,8 +114,8 @@ internal static class Program
                 Press("browse:" + GameAdapter.RomId);
                 bool Says(string text) => window.GetVisualDescendants().OfType<TextBlock>().Any(block => block.Text?.StartsWith(text) == true);
                 Wait(() => Says("Copied "));
-                view.Navigate("play");                                          // kit 0.20.4 saves this pick when the page is left
-                Wait(() => Ready().Ready == ready);
+                Wait(() => Ready().Ready == ready);                              // saved at once, without leaving the page
+                view.Navigate("play"); Pump();
                 Check(controller.Profile.Id == Edition.Redux.Profile.Id && Ready().Ready == ready, ready ? "the right one can be picked again" : "the other edition's file is not taken for Redux: " + Ready().Summary);
             }
 

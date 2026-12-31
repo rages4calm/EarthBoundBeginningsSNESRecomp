@@ -62,10 +62,9 @@ sees that the game is open. Its updates take `earthbound-beginnings-VERSION-linu
 
 **Android.** `launcher/android/` is the same again, as an app (`docs/ANDROID.md`). `launcher/HostPlatform.Mobile.cs` has what differs there:
 no rows for windows and keyboards, and two buttons on the Game page, for the saves in the Files app and a problem report. Each edition
-is a library of its own, in a process of its own. Shared launcher 0.20.4 saves a file picked with **Browse** on the Game page when the
-page is left; 0.20.5 saves it at once.
+is a library of its own, in a process of its own.
 
-The packages of the shared Companion Launcher, 0.20.4, come from the sibling folder `CompanionLauncher/packages`.
+The packages of the shared Companion Launcher, 0.31.0, come from the sibling folder `CompanionLauncher/packages`.
 
     cd launcher && dotnet build -c Release
     cd launcher/tests && dotnet run -c Release       hidden, opens no browser
