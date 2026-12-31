@@ -59,7 +59,16 @@ if(NOT WIN32)
 endif()
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
-add_executable(${GAME}
+if(ANDROID)
+    # One app loads the library of the edition being played, each in a process of its own (launcher/android).
+    add_library(${GAME} SHARED src/touch.c)
+    set_target_properties(${GAME} PROPERTIES OUTPUT_NAME ebbr${GAME_SUFFIX})
+    # 16 KB memory pages (Android 15 and newer devices).
+    target_link_options(${GAME} PRIVATE -Wl,-z,max-page-size=16384)
+else()
+    add_executable(${GAME})
+endif()
+target_sources(${GAME} PRIVATE
     ${SNESRECOMP_RUNNER_SOURCES}
     src/main.c
     src/host_contract.c

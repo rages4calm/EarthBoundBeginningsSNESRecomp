@@ -138,11 +138,13 @@ void PortAfterConfig(void)
     g_config.retroachievements = false;
     g_config.run_ahead = 0;
     ReadOldFile();
+#ifndef __ANDROID__   /* there SDL draws, and the toolkit switches to OpenGL ES itself for a shader */
     /* "auto" means OpenGL here, as it did in 0.1.0, which also saved that word in players' config.ini. */
     if ((!g_config.renderer[0] && g_config.output_method == kOutputMethod_SDL) || !strcmp(g_config.renderer, "auto")) {
         g_config.renderer[0] = 0;
         g_config.output_method = kOutputMethod_OpenGL;
     }
+#endif
     LockTo60Hz();
     WideAfterConfig();
 }
@@ -167,6 +169,14 @@ static const char *const kDepthNames[] = {"6 SECONDS", "12 SECONDS", "24 SECONDS
 static const int kSpeeds[] = {0, 2, 3, 4, 6, 8};
 static const char *const kSpeedNames[] = {"NO LIMIT", "2X", "3X", "4X", "6X", "8X"};
 enum { kDepthCount = 3, kSpeedCount = 6 };
+
+#ifdef __ANDROID__
+#define TURBO_HELP "How fast the game runs with the fast-forward button on the screen."
+#define REWIND_HELP "Step back a few seconds: Rewind in the menu behind the three dots. Uses more memory."
+#else
+#define TURBO_HELP "How fast the game runs while you hold the fast-forward key: Tab, unless you changed it."
+#define REWIND_HELP "Step back a few seconds with the rewind key (F8, unless you changed it) or Select + right stick. Uses more memory."
+#endif
 
 static int RewindGet(void *ud) { (void)ud; return g_config.rewind_enabled; }
 
@@ -205,9 +215,9 @@ void PortOnMachineReady(void)
     static const SnesSettingItem kRows[] = {
         {.kind = kSnesSetting_Header, .label = "SPEED AND REWIND"},
         {.kind = kSnesSetting_Choice, .label = "FAST-FORWARD SPEED", .get = SpeedGet, .set = SpeedSet, .choices = kSpeedNames, .count = kSpeedCount,
-         .help = "How fast the game runs while you hold the fast-forward key: Tab, unless you changed it."},
+         .help = TURBO_HELP},
         {.kind = kSnesSetting_Toggle, .label = "REWIND", .get = RewindGet, .set = RewindSet,
-         .help = "Step back a few seconds with the rewind key (F8, unless you changed it) or Select + right stick. Uses more memory."},
+         .help = REWIND_HELP},
         {.kind = kSnesSetting_Choice, .label = "REWIND LENGTH", .indent = 1, .get = DepthGet, .set = DepthSet, .choices = kDepthNames, .count = kDepthCount,
          .dimmed = RewindOff, .help = "How far back you can go. Longer uses more memory."},
         {.kind = kSnesSetting_Header, .label = "WALKING"},
