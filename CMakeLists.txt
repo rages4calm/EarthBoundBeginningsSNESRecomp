@@ -50,6 +50,13 @@ endif()
 # Must precede the include: runner.cmake reads it to add the loader sources.
 set(SNESRECOMP_ENABLE_MODS ON CACHE BOOL
     "Mod package loader + trusted plugins (required for every title)" FORCE)
+if(NOT WIN32)
+    # What a player's system may lack is built in or not used. libcurl would only serve RetroAchievements, which this port has not.
+    include(cmake/portable_deps.cmake)
+    set(CMAKE_DISABLE_FIND_PACKAGE_CURL ON)
+    # libGL.so.1 is on every desktop; libOpenGL.so.0 is a package of its own that Debian and Ubuntu may lack.
+    set(OpenGL_GL_PREFERENCE LEGACY)
+endif()
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
 add_executable(${GAME}
@@ -147,6 +154,17 @@ if(WIN32 AND TARGET SDL3::SDL3-static AND NOT TARGET SDL3::SDL3-shared)
     set_target_properties(launcher_sdl3 PROPERTIES OUTPUT_NAME SDL3 PREFIX ""
         RUNTIME_OUTPUT_DIRECTORY $<TARGET_FILE_DIR:${GAME}>
         ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/launcher_sdl3)
+    add_dependencies(${GAME} launcher_sdl3)
+endif()
+# The same for Linux, where the launcher looks for libSDL3.so.0.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND TARGET SDL3::SDL3-static AND NOT TARGET SDL3::SDL3-shared)
+    add_library(launcher_sdl3 SHARED ${CMAKE_SOURCE_DIR}/cmake/sdl3_dll.c)
+    set_target_properties(SDL3-static PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    target_link_options(launcher_sdl3 PRIVATE -Wl,--whole-archive $<TARGET_FILE:SDL3::SDL3-static> -Wl,--no-whole-archive -s
+        -Wl,-soname,libSDL3.so.0)
+    target_link_libraries(launcher_sdl3 PRIVATE SDL3::SDL3-static)
+    set_target_properties(launcher_sdl3 PROPERTIES OUTPUT_NAME SDL3 SUFFIX .so.0 NO_SONAME ON
+        LIBRARY_OUTPUT_DIRECTORY $<TARGET_FILE_DIR:${GAME}>)
     add_dependencies(${GAME} launcher_sdl3)
 endif()
 

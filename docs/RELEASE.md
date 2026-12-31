@@ -5,9 +5,15 @@
                                                    (--train only after a regen or the first time; docs/PERFORMANCE.md)
     python -B tools/package_release.py         makes dist/*.zip and checks it
 
+For Linux (`docs/LINUX.md`):
+
+    LINUX_KIT=<folder> tools/build_linux.sh                    both editions, with the same profiles
+    LINUX_KIT=<folder> python -B tools/package_linux.py        makes the .zip and the .AppImage, each with a .sha256, and checks them
+    gh workflow run linux.yml -f tag=vVERSION                  after publishing: starts them on six distributions, without a ROM
+
 This stays on this PC. **Publishing it anywhere needs the owner's yes for that release.**
 
-## What the download contains
+## What the Windows download contains
 
 | File | What it is |
 |---|---|
@@ -21,4 +27,5 @@ This stays on this PC. **Publishing it anywhere needs the owner's yes for that r
 
 It does not contain a ROM, the patch, graphics, text, music, maps, saves, the marking keys, recomp-ui or anything private.
 `tests/check_release.py` looks for each of these. It also searches the program for data copied from the ROM; plain
-number and alphabet tables that any program has are allowed.
+number and alphabet tables that any program has are allowed. `tests/check_linux_release.py` does the same for Linux, whose exact
+list of files is at its top.

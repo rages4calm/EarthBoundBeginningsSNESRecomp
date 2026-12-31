@@ -1,3 +1,4 @@
+using System.Windows.Forms;
 using Companion.Launcher.Windows;
 
 internal static class Program
@@ -7,6 +8,8 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        HostPlatform.Ask = (_, title, question) => Task.FromResult(
+            MessageBox.Show(Form.ActiveForm, question, title, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK);
         string? game = null;
         var rest = new List<string>();
         for (var i = 0; i < args.Length; i++)

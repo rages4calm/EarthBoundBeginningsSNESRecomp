@@ -33,7 +33,9 @@
   ],
   "start": {
     "program": [
-      "EarthBound Beginnings Launcher.exe"
+      "EarthBound Beginnings Launcher.exe",
+      "earthbound-beginnings-linux-x86_64.AppImage",
+      "EarthBound Beginnings Launcher"
     ],
     "args": [
       "--rom",

@@ -56,10 +56,15 @@ is called (`earthbound-beginnings-VERSION-windows-x64.zip`, from `tools/package_
 <https://ebbr.neocities.org>. "Testers" is left out because the site itself hides that section. Check the list again
 for every new EBBR version. For Redux only ShadowOne333 is known to us; add no name without a source.
 
+**Linux.** `launcher/desktop/` is the same launcher on the shared launcher's Avalonia window. It compiles every file of
+`launcher/` but `Program.cs`. `launcher/HostPlatform.cs` holds what differs: file names, how it asks a question, and how it
+sees that the game is open. Its updates take `earthbound-beginnings-VERSION-linux-x64.zip` (`docs/LINUX.md`).
+
 The packages of the shared Companion Launcher, 0.20.4, come from the sibling folder `CompanionLauncher/packages`.
 
     cd launcher && dotnet build -c Release
     cd launcher/tests && dotnet run -c Release       hidden, opens no browser
+    cd launcher/tests/desktop && dotnet run -c Release   the Linux launcher's pages, also hidden and also on Windows
     python -B tools/play_copy.py                     also puts the launcher beside the owner's copy
 
 The tests can also use `EBBR_ROM`, `EBBR_REDUX_ROM`, `EBBR_CLEAN_ROM`, `EBBR_SITE` (saved site pages), `EBBR_SHOTS`

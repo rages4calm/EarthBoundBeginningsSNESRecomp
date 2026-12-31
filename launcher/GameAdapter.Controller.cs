@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using System.Windows.Forms;
 using Companion.Launcher.Core;
 using Companion.Launcher.Input;
 
@@ -180,19 +179,19 @@ public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
 
     // ---- back to the default keys. The Controller page has its own button for this.
 
-    /// <summary>Asks before a page's keys are replaced. The tests answer themselves.</summary>
-    public Func<string, bool> Confirm { get; set; } = question =>
-        MessageBox.Show(Form.ActiveForm, question, "Default keys", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK;
+    /// <summary>For the tests, which answer themselves. A player is asked by the system's own window (HostPlatform.Ask).</summary>
+    public Func<string, bool>? Confirm { get; set; }
 
     public IReadOnlyList<LauncherTool> Tools => new[] { DefaultKeys(NativeConfig.KeyboardPage), DefaultKeys(NativeConfig.HotkeysPage) };
 
-    private LauncherTool DefaultKeys(string page) => new("defaults." + page.ToLowerInvariant(), "Back to the default keys", "Puts every key on this page back.", context =>
+    private LauncherTool DefaultKeys(string page) => new("defaults." + page.ToLowerInvariant(), "Back to the default keys", "Puts every key on this page back.", async context =>
     {
-        if (!Confirm($"Put every key on the {page} page back to its default? This cannot be undone.")) return Task.FromResult(LauncherToolResult.Success("Nothing changed."));
+        var question = $"Put every key on the {page} page back to its default? This cannot be undone.";
+        if (!(Confirm?.Invoke(question) ?? await HostPlatform.Ask(context.Owner, "Default keys", question))) return LauncherToolResult.Success("Nothing changed.");
         var now = ReadSettings(context.Profile);
         var values = new Dictionary<string, JsonElement>(now.Values);
         foreach (var (id, value) in NativeConfig.DefaultKeys(page)) values[id] = value.Clone();
         ApplySettings(context.Profile, values, now.Revision);
-        return Task.FromResult(LauncherToolResult.Success("The default keys are back."));
+        return LauncherToolResult.Success("The default keys are back.");
     }, Section: page);
 }

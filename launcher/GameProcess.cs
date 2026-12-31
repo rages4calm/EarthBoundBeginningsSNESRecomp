@@ -18,8 +18,9 @@ public static class GameProcess
 
     private static bool IsRunning(string gameFolder, string exeName)
     {
-        if (!OperatingSystem.IsWindows() || string.IsNullOrEmpty(gameFolder)) return false;
+        if (string.IsNullOrEmpty(gameFolder)) return false;
         var expected = Path.GetFullPath(Path.Combine(gameFolder, exeName));
+        if (!OperatingSystem.IsWindows()) return OperatingSystem.IsLinux() && HostPlatform.RunsOnLinux(expected);
         foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exeName)))
             using (process)
             {

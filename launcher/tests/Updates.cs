@@ -86,8 +86,9 @@ internal static partial class Tests
         var script = Source("tools", "package_release.py");
         var source = With(NoReleases, data, games).UpdateSource;
         var pattern = Regex.Match(script, "NAME = f\"([^\"]+)\"").Groups[1].Value.Replace("{VERSION}", "{version}") + ".zip";
-        Check(source.AssetPatterns.Single() is { Key: "windows-x64" } asset && asset.Value == pattern && Regex.Match(script, "LAUNCHER = \"([^\"]+)\"").Groups[1].Value == source.LauncherPath && source.LauncherPath == Launcher,
+        Check(source.AssetPatterns["windows-x64"] == pattern && Regex.Match(script, "LAUNCHER = \"([^\"]+)\"").Groups[1].Value == source.LauncherPath && source.LauncherPath == Launcher,
             "the updater looks for the zip and the launcher that tools/package_release.py makes");
+        Check(source.AssetPatterns["linux-x64"] == Regex.Match(Source("tools", "package_linux.py"), "NAME = f\"([^\"]+)\"").Groups[1].Value.Replace("{VERSION}", "{version}") + ".zip", "on Linux for the zip that tools/package_linux.py makes");
         Check(source.Owner + "/" + source.Repository == "rages4calm/EarthBoundBeginningsSNESRecomp" && !source.IncludePrereleases, "in this project's releases");
         Environment.SetEnvironmentVariable("EBBR_UPDATE_FEED", null);
         var real = new GameAdapter(data, games);

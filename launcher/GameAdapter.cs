@@ -56,7 +56,8 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     // screenshots) goes along to the new version by itself, because no release ships such a file.
 
     public UpdateSource UpdateSource { get; } = new("rages4calm", "EarthBoundBeginningsSNESRecomp",
-        new Dictionary<string, string> { ["windows-x64"] = "earthbound-beginnings-{version}-windows-x64.zip" }, "EarthBound Beginnings Launcher.exe")
+        new Dictionary<string, string> { ["windows-x64"] = "earthbound-beginnings-{version}-windows-x64.zip", ["linux-x64"] = "earthbound-beginnings-{version}-linux-x64.zip" },
+        HostPlatform.Program("EarthBound Beginnings Launcher"))
     {
         // For the tests: a list of releases at another address.
         FeedOverride = Environment.GetEnvironmentVariable("EBBR_UPDATE_FEED") is { Length: > 0 } feed ? new Uri(feed) : null,

@@ -13,12 +13,12 @@ public sealed record Edition(ProfileDescriptor Profile, string Name, string ExeN
 {
     /// <summary>The IDs name the folder with the player's saved choices. Never change them.</summary>
     public static readonly Edition Ebbr = new(new("original", "EarthBound Beginnings (EBBR) 1.2", "ebbr-1.2"), "EBBR 1.2",
-        "EarthBoundBeginningsSNESRecomp.exe", "rom.cfg", "saves", "save-backups",
+        HostPlatform.Program("EarthBoundBeginningsSNESRecomp"), "rom.cfg", "saves", "save-backups",
         "e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c", 4194304, [],
         "EBBR's site can patch your own EarthBound (USA) ROM in the browser. Then choose the file it gives you.");
 
     public static readonly Edition Redux = new(new("redux", "EarthBound Beginnings Redux", "redux"), "Redux",
-        "EarthBoundBeginningsReduxSNESRecomp.exe", "rom-redux.cfg", "saves-redux", "save-backups-redux",
+        HostPlatform.Program("EarthBoundBeginningsReduxSNESRecomp"), "rom-redux.cfg", "saves-redux", "save-backups-redux",
         "4f01361224d789af30db5359cd93620253cb8b60a5e3f544b7dd4f4d04980079", 6291456,
         ["94ed848ef9427e90e841ec088feaed36854f15fe6e9c04394bd154c3105184f9", "5e1397fac0ddce06cc3b90c328c7d74aa6042d016aaf99f7d005468aeb5792a9"],
         "Apply ShadowOne333's newest Redux patch to your own EarthBound (USA) ROM. Then choose the new file.");

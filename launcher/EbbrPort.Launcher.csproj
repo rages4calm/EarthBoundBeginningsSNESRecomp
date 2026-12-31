@@ -20,7 +20,7 @@
     <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.4]" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Remove="tests/**" />
+    <Compile Remove="tests/**;desktop/**" />
     <EmbeddedResource Include="config.default.ini" LogicalName="config.default.ini" />
   </ItemGroup>
 </Project>
