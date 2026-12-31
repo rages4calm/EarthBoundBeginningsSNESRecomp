@@ -37,7 +37,7 @@ public static class NativeConfig
     /// <summary>keybinds.ini's section for the one player this game has.</summary>
     private const string Player = "player1";
 
-    private static readonly Field[] Fields =
+    private static readonly Field[] Fields = new[]
     {
         Bool("Graphics", "Fullscreen", "video.fullscreen", "Display", "Start in fullscreen", false,
             "Alt+Enter switches while you play."),
@@ -106,7 +106,7 @@ public static class NativeConfig
         Choice("Controller", "RewindGesture", RewindGestureId, InputPage, "Rewind from the controller", "Select+R3",
             "Hold these together to open the rewind strip, when Rewind is on.",
             ("Select+R3", "Select + R3"), ("Select+L3", "Select + L3"), ("L3+R3", "L3 + R3"), ("none", "None")) with { Open = true },
-    };
+    }.Where(field => HostPlatform.Offers(field.Option.Id, field.Option.Section)).Select(field => field with { Option = HostPlatform.Worded(field.Option) }).ToArray();
 
     /// <summary>Every row, in page order. The folder decides the list of shaders.</summary>
     public static IReadOnlyList<OptionDefinition> Options(string folder)

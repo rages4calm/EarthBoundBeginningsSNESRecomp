@@ -14,7 +14,8 @@ public static class GameProcess
     [DllImport("kernel32.dll")] private static extern bool GetExitCodeProcess(IntPtr process, out uint code);
     [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
 
-    public static bool IsRunning(string gameFolder) => Edition.All.Any(edition => IsRunning(gameFolder, edition.ExeName));
+    public static bool IsRunning(string gameFolder) =>
+        HostPlatform.Mobile ? HostPlatform.PackageGameRunning?.Invoke() == true : Edition.All.Any(edition => IsRunning(gameFolder, edition.ExeName));
 
     private static bool IsRunning(string gameFolder, string exeName)
     {

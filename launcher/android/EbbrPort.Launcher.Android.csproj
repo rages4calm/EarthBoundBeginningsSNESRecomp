@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Android app: the launcher in front, the game in a process of its own. tools/package_android.py prepares native/ (both
+       built games) and package/ (their data files) and builds the APK. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EbbrPort.Launcher.Android</AssemblyName>
+    <RootNamespace>EbbrPort.Launcher</RootNamespace>
+    <!-- Never change it after the first release: Android would take the next version for another app, without the saves. -->
+    <ApplicationId>org.earthboundbeginnings.port</ApplicationId>
+    <ApplicationTitle>EarthBound Beginnings</ApplicationTitle>
+    <Version>$([System.IO.File]::ReadAllText($(MSBuildProjectDirectory)/../../VERSION).Trim())</Version>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <!-- 0.3.6 becomes 306. Android only installs over an older version when this number rises. -->
+    <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Multiply($(Version.Split('.')[0]), 10000)), $([MSBuild]::Add($([MSBuild]::Multiply($(Version.Split('.')[1]), 100)), $(Version.Split('.')[2])))))</ApplicationVersion>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- No path of the PC it was built on in the app. -->
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))=/src</PathMap>
+    <EnableDefaultAndroidAssetItems>false</EnableDefaultAndroidAssetItems>
+    <SdlJava Condition="'$(SdlJava)'==''">$(MSBuildProjectDirectory)/../../work/build-android/_deps/sdl3-src/android-project/app/src/main/java</SdlJava>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../*.cs" Exclude="../Program.cs" Link="Shared/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../config.default.ini" LogicalName="config.default.ini" />
+    <PackageReference Include="Companion.Launcher.Core" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Avalonia" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Input" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Updates" Version="[0.20.4]" />
+    <PackageReference Include="Companion.Launcher.Android" Version="[0.20.4]" />
+    <PackageReference Include="Avalonia.Android" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidJavaSource Remove="**/*.java" />
+    <AndroidJavaSource Include="java/*.java" Bind="false" />
+    <AndroidJavaSource Include="$(SdlJava)/org/libsdl/app/*.java" Bind="false" />
+    <AndroidNativeLibrary Remove="native/**/*.so" />
+    <AndroidNativeLibrary Include="native/arm64-v8a/*.so" Abi="arm64-v8a" />
+    <AndroidAsset Include="package/**/*" Link="game/%(RecursiveDir)%(Filename)%(Extension)" LogicalName="game/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- The shared launcher's parts name their builder's .pdb files by full path; these copies do not. -->
+  <Target Name="CleanKitPaths" AfterTargets="ResolvePackageAssets" Condition="'$(Configuration)'=='Release'">
+    <PropertyGroup><CleanKit>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)kit/</CleanKit></PropertyGroup>
+    <ItemGroup><KitDll Include="@(RuntimeCopyLocalItems)" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Companion.Launcher.'))" /></ItemGroup>
+    <Exec Condition="'@(KitDll)'!=''" Command="python -I &quot;$(MSBuildProjectDirectory)/clean_kit_paths.py&quot; &quot;$(CleanKit)&quot; @(KitDll->'&quot;%(FullPath)&quot;', ' ')" />
+    <ItemGroup>
+      <RuntimeCopyLocalItems Remove="@(KitDll)" />
+      <RuntimeCopyLocalItems Include="@(KitDll->'$(CleanKit)%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>

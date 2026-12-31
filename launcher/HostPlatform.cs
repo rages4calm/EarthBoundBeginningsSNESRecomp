@@ -1,7 +1,8 @@
 using System.Diagnostics;
 
-/// <summary>What differs between the systems this one adapter serves: Windows (Program.cs) and Linux (desktop/Program.cs).</summary>
-public static class HostPlatform
+/// <summary>What differs between the systems this one adapter serves: Windows (Program.cs), Linux (desktop/Program.cs) and
+/// Android (android/MainActivity.cs, HostPlatform.Mobile.cs).</summary>
+public static partial class HostPlatform
 {
     /// <summary>A program's file name on this system.</summary>
     public static string Program(string name) => OperatingSystem.IsWindows() ? name + ".exe" : name;

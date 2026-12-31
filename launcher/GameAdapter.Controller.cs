@@ -13,7 +13,7 @@ using Companion.Launcher.Input;
 public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
 {
     private const string Shortcuts = "Shortcuts, besides the Select pairs";
-    private static readonly (string Id, string Label, string Command)[] PadShortcuts =
+    private static readonly (string Id, string Label, string Command)[] PadShortcuts = new[]
     {
         ("ebbr.pad.turbo", "Fast-forward (hold)", "Turbo"),
         ("ebbr.pad.rewind", "Rewind", "Rewind"),
@@ -24,7 +24,7 @@ public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
         ("ebbr.pad.pause", "Pause", "PauseDimmed"),
         ("ebbr.pad.fullscreen", "Fullscreen", "Fullscreen"),
         ("ebbr.pad.screenshot", "Screenshot", "Screenshot"),
-    };
+    }.Where(shortcut => HostPlatform.Offers(shortcut.Item1)).ToArray();
     private static readonly IReadOnlyList<string> SnesIds = SnesRecompGamepadMap.SnesActionIds();
 
     public IReadOnlyList<InputActionDefinition> InputActions { get; } = SnesRecompGamepadMap.SnesActions()
@@ -182,7 +182,7 @@ public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
     /// <summary>For the tests, which answer themselves. A player is asked by the system's own window (HostPlatform.Ask).</summary>
     public Func<string, bool>? Confirm { get; set; }
 
-    public IReadOnlyList<LauncherTool> Tools => new[] { DefaultKeys(NativeConfig.KeyboardPage), DefaultKeys(NativeConfig.HotkeysPage) };
+    public IReadOnlyList<LauncherTool> Tools => HostPlatform.Mobile ? MobileTools : new[] { DefaultKeys(NativeConfig.KeyboardPage), DefaultKeys(NativeConfig.HotkeysPage) };
 
     private LauncherTool DefaultKeys(string page) => new("defaults." + page.ToLowerInvariant(), "Back to the default keys", "Puts every key on this page back.", async context =>
     {

@@ -13,7 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../*.cs" Exclude="../Program.cs" />
-    <Compile Remove="desktop/**" />
+    <Compile Remove="desktop/**;phone/**" />
     <EmbeddedResource Include="../config.default.ini" LogicalName="config.default.ini" />
     <PackageReference Include="Companion.Launcher.Core" Version="[0.20.4]" />
     <PackageReference Include="Companion.Launcher.Windows" Version="[0.20.4]" />

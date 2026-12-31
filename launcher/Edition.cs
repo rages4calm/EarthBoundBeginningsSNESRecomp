@@ -27,5 +27,5 @@ public sealed record Edition(ProfileDescriptor Profile, string Name, string ExeN
 
     public static Edition Of(ProfileDescriptor profile) => All.First(edition => edition.Profile.Id == profile.Id);
     public Edition Other => this == Ebbr ? Redux : Ebbr;
-    public bool IsIn(string folder) => File.Exists(Path.Combine(folder, ExeName));
+    public bool IsIn(string folder) => File.Exists(Path.Combine(folder, HostPlatform.Mobile ? HostPlatform.Marker : ExeName));
 }
