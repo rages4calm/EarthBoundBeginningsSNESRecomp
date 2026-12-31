@@ -9,9 +9,14 @@
 #include "widescreen.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
+#ifndef __ANDROID__
 #define SDL_MAIN_HANDLED 1
+#endif
 #include "desktop/sdl_compat.h"
 #include "playtest.h"
+#ifdef __ANDROID__
+#include "touch.h"
+#endif
 
 #ifndef SNES_GAME_VERSION
 #define SNES_GAME_VERSION "dev"
@@ -29,6 +34,9 @@
 static void OnMachineReady(void)
 {
     PortOnMachineReady();
+#ifdef __ANDROID__
+    TouchOnMachineReady();
+#endif
 #ifdef EBBR_PLAYTEST
     EbbrPlaytestStart();
 #endif
@@ -69,8 +77,14 @@ static const SnesDesktopHostGame kGameHost = {
 };
 
 #undef main
+#ifdef __ANDROID__
+#define main SDL_main   /* SDLActivity looks for this name in the library */
+#endif
 int main(int argc, char **argv)
 {
+#ifdef __ANDROID__
+    TouchOpenLog();
+#endif
     static SnesConfigBinding bindings[kWideBindingCount + kSmoothBindingCount];
     WideBindings(bindings);
     SmoothBindings(bindings + kWideBindingCount);

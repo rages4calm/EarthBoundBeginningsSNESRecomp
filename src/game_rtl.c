@@ -36,6 +36,9 @@
 #include "snesrecomp_rom_identity.h"
 #include "playtest.h"
 #include "smooth.h"
+#ifdef __ANDROID__
+#include "touch.h"
+#endif
 #include "widescreen.h"
 
 #include "beam_frame_driver.h"
@@ -46,6 +49,9 @@ void GameRunOneFrame(void)
 {
     snes_beam_frame_driver_run_frame();
     SmoothAfterRun();
+#ifdef __ANDROID__
+    TouchAfterFrame();
+#endif
 }
 
 void GameDrawPpuFrame(void)
