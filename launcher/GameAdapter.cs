@@ -12,7 +12,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
 {
     public const string GameId = "earthbound-beginnings-ebbr", RomId = "rom.path";
     // Our own colours: nothing here comes from EBBR's logo or art.
-    private static readonly LauncherTheme Theme = new("#111A22", "#1C2934", "#F0B45A", "#F3F1EA", "#A9B5BD") { Kicker = "Unofficial PC port" };
+    private static readonly LauncherTheme Theme = new("#111A22", "#1C2934", "#F0B45A", "#F3F1EA", "#A9B5BD") { Kicker = HostPlatform.Mobile ? "Unofficial Android port" : "Unofficial PC port" };
 
     private string remembered;
 
@@ -35,8 +35,8 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var options = new List<OptionDefinition>
         {
-            OptionDefinition.FilePath(RomId, "Game", "Your game file", "", PathPicker.File("SNES games", "sfc", "smc"),
-                "It is only read, never copied or changed."),
+            HostPlatform.Worded(OptionDefinition.FilePath(RomId, "Game", "Your game file", "", PathPicker.File("SNES games", "sfc", "smc"),
+                "It is only read, never copied or changed.")),
         };
         options.AddRange(NativeConfig.Options(folder));
         return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, and Redux by ShadowOne333. Pick an edition at the top right.", options, Branding: Theme)
@@ -44,7 +44,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
             SectionIntros = new Dictionary<string, string>
             {
                 ["Game"] = "Pick the edition at the top right. Each needs its own file, and each keeps its own saves.",
-                [NativeConfig.SpeedPage] = "The keys for these are on the Hotkeys page, and a controller button for each can be set on the Controller page.",
+                [NativeConfig.SpeedPage] = HostPlatform.Mobile ? "While you play, fast-forward has its own button, and rewind is in the menu behind the three dots." : "The keys for these are on the Hotkeys page, and a controller button for each can be set on the Controller page.",
                 [NativeConfig.KeyboardPage] = "The keys that play the game. Click one, then press the new key. Delete clears it.",
                 [NativeConfig.HotkeysPage] = "Click a key, then press the new key or combination. Delete clears it.",
                 [NativeConfig.InputPage] = "The save-state menu always opens with Select + R. For buttons of your own, see the Controller page.",
@@ -55,7 +55,8 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     // ---- updates: GitHub releases of this repository. What the player has in the folder (saves, config.ini, keybinds.ini, rom.cfg,
     // screenshots) goes along to the new version by itself, because no release ships such a file.
 
-    public UpdateSource UpdateSource { get; } = new("rages4calm", "EarthBoundBeginningsSNESRecomp",
+    /// <summary>None on Android, where the app asks for no internet access: the kit then has no Updates page.</summary>
+    public UpdateSource UpdateSource { get; } = HostPlatform.Mobile ? null! : new("rages4calm", "EarthBoundBeginningsSNESRecomp",
         new Dictionary<string, string> { ["windows-x64"] = "earthbound-beginnings-{version}-windows-x64.zip", ["linux-x64"] = "earthbound-beginnings-{version}-linux-x64.zip" },
         HostPlatform.Program("EarthBound Beginnings Launcher"))
     {
@@ -145,7 +146,8 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         values[RomId] = OptionValue.From(chosen);
         var (native, revision) = NativeConfig.Read(GameFolder, Definition.Options.Where(option => option.Id != RomId));
         foreach (var pair in native) values[pair.Key] = pair.Value;
-        Remember(profile);
+        // On Android the kit also reads both editions once at the start, so there the one last played or changed counts.
+        if (!HostPlatform.Mobile) Remember(profile);
         return new(values, stored.Revision + "|" + revision);
     }
 
@@ -157,6 +159,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         if (errors.Length > 0) throw new SettingsValidationException(errors);
         var current = ReadSettings(profile);
         if (current.Revision != expectedRevision) throw new SettingsConflictException();
+        Remember(profile);
         if (NativeConfig.Differs(current.Values, values))
         {
             CheckWritable();
@@ -186,7 +189,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
 
     // ---- playing
 
-    private const string NoGame = "The game is not in this launcher's folder. Unpack the whole download again.";
+    private static readonly string NoGame = HostPlatform.Mobile ? "The app's own files are missing. Install the app again." : "The game is not in this launcher's folder. Unpack the whole download again.";
 
     public override Readiness CheckReady(ProfileDescriptor profile, IReadOnlyDictionary<string, JsonElement> values)
     {
@@ -203,6 +206,11 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         if (resume) throw new NotSupportedException("This game has no resume.");
         var ready = CheckReady(profile, values);
         if (!ready.Ready) throw new InvalidOperationException(ready.Summary);
+        if (HostPlatform.Mobile)
+        {
+            Remember(profile);
+            return new(HostPlatform.Route(Edition.Of(profile)), GameFolder, new[] { "--rom", values[RomId].GetString()! });
+        }
         var programs = RecompLauncherHome.Programs(GameFolder);
         return new(Path.Combine(programs, Edition.Of(profile).ExeName), programs,
             new[] { "--rom", values[RomId].GetString()! }.Concat(RecompLauncherHome.Arguments(GameFolder)).ToArray(), RecompLauncherHome.Environment);
