@@ -4,6 +4,7 @@ using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -73,7 +74,11 @@ internal static class Program
 
             Check(Find("play") is { IsEnabled: false }, "no game file yet: Play waits");
             Look("first-start");
-            controller.Commit(GameAdapter.RomId, OptionValue.From(roms[Edition.Ebbr]!));
+            // Browse on the Game page keeps the file at the latest when the player goes on to Play (it did not everywhere: kit 0.20.5).
+            view.PickPath = _ => roms[Edition.Ebbr];
+            view.Navigate("section:Game"); Pump();
+            window.GetVisualDescendants().OfType<Button>().First(button => button.Content as string == "Browse…").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            for (var i = 0; i < 20; i++) { Pump(); Thread.Sleep(10); }
             view.Navigate("play");
             Wait(() => Find("play") is { IsEnabled: true });
             Check(Find("play") is { IsEnabled: true }, "with the right file Play is ready");
@@ -98,6 +103,19 @@ internal static class Program
                     catch (Exception error) when (error is SettingsValidationException or InvalidOperationException or ArgumentException) { refused++; }
             }
             Check(File.Exists(Path.Combine(game, "config.ini")), $"{controller.Definition.Options.Count - 1} settings changed and put back, {refused} refused in words");
+
+            // A pressed key arrives under the name the game reads, also the ones beside the letters.
+            foreach (var (pressed, place, name) in new[] { (Key.K, PhysicalKey.K, "K"), (Key.Enter, PhysicalKey.Enter, "Return"), (Key.Tab, PhysicalKey.Tab, "Tab"), (Key.Left, PhysicalKey.ArrowLeft, "Left"),
+                (Key.Space, PhysicalKey.Space, "Space"), (Key.RightShift, PhysicalKey.ShiftRight, "Right Shift"), (Key.Enter, PhysicalKey.NumPadEnter, "Keypad Enter") })
+            {
+                view.Navigate("section:" + NativeConfig.KeyboardPage); Pump();
+                var box = window.GetVisualDescendants().OfType<KeyCaptureButton>().First();
+                box.Begin(); Pump();
+                window.KeyPress(pressed, RawInputModifiers.None, place, null); Pump();
+                window.KeyRelease(pressed, RawInputModifiers.None, place, null); Pump();
+                var id = box.GetSelfAndVisualAncestors().OfType<Control>().Select(control => control.Name).First(n => n?.StartsWith("option:") == true)![7..];
+                Check(adapter.ReadSettings(controller.Profile).Values[id].GetString() == name, $"pressing {name} binds it");
+            }
 
             // The Default keys button and its question, a real window over the launcher.
             var keys = adapter.Tools.Single(tool => tool.Section == NativeConfig.KeyboardPage);

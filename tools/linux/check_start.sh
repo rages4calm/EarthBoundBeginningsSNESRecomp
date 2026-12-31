@@ -34,8 +34,9 @@ play() {   # name, what it must say, command...
   else bad "$name: exit $code"; tail -n 30 <<< "$said" | sed 's/^/      /'; fi
 }
 empty 4194304
-play "EBBR 1.2 from the zip" "EarthBound Beginnings remake (EBBR) 1.2" "$folder/EarthBoundBeginningsSNESRecomp"
-[ -f "$folder/config.ini" ] && ok "the zip's game keeps its files in its own folder" || bad "no config.ini in $folder"
+# As a program that is an AppImage itself starts it: what that one's names point to is not ours.
+mkdir "$work/other"; APPIMAGE="$work/other/other.AppImage" APPDIR="$work/other" play "EBBR 1.2 from the zip" "EarthBound Beginnings remake (EBBR) 1.2" "$folder/EarthBoundBeginningsSNESRecomp"
+[ -f "$folder/config.ini" ] && [ -z "$(ls -A "$work/other")" ] && ok "the zip's game keeps its files in its own folder" || bad "no config.ini in $folder"
 play "EBBR 1.2 from the AppImage" "EarthBound Beginnings remake (EBBR) 1.2" "$work/game.AppImage" --appimage-extract-and-run --ebbr
 home="$HOME/.local/share/earthbound-beginnings-recomp"
 [ -f "$home/config.ini" ] && [ "$(cat "$home/VERSION")" = "$version" ] && ok "the AppImage keeps its files in the player's data folder" || bad "nothing in $home"
