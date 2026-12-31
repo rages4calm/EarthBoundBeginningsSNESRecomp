@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 editions="ebbr redux"; [ "${1:-}" = --edition ] && editions=$2
-export CMAKE_BUILD_PARALLEL_LEVEL=4
+export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-4}      # 2 when memory is short
 SDK="${ANDROID_HOME:-${LOCALAPPDATA:-$HOME}/Android/Sdk}"
 NDK="${ANDROID_NDK_HOME:-$(ls -d "$SDK"/ndk/* | sort -V | tail -1)}"
 NDK="$(cygpath -m "$NDK" 2>/dev/null || echo "$NDK")"
