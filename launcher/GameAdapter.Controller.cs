@@ -32,7 +32,7 @@ public sealed partial class GameAdapter : IControllerAwareGame, IGameTools
         .Concat(PadShortcuts.Select(shortcut => new InputActionDefinition(shortcut.Id, shortcut.Label, Shortcuts, Array.Empty<PadBinding>(), AllowChord: true, MaximumBindings: 1))).ToArray();
     /// <summary>One map and one stick deadzone for the one player; nothing per controller, no rumble.</summary>
     public ControllerRuntimeFeatures RuntimeFeatures => new(StickShaping: true, PerDeviceProfiles: false);
-    public IEnumerable<string> Sdl3SearchDirectories => new[] { GameFolder };
+    public IEnumerable<string> Sdl3SearchDirectories => new[] { RecompLauncherHome.Programs(GameFolder) };
 
     /// <summary>
     /// The launcher's own copy of the buttons, for both editions. It also holds what the game has no line for, such as the

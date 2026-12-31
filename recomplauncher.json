@@ -1,0 +1,58 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "EarthBound Beginnings Remake (EBBR)",
+  "repo": "rages4calm/EarthBoundBeginningsSNESRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your own EarthBound (USA) ROM with the EBBR 1.2 patch applied, or with ShadowOne333's newest Redux patch (.sfc or .smc). It is only read. An unpatched ROM does not work.",
+      "help": "No ROM and no patch is included. The EBBR team's site can patch your own ROM in the browser: ebbr.neocities.org",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "sfc",
+            "smc"
+          ]
+        }
+      ],
+      "dumps": [
+        {
+          "name": "EBBR 1.2",
+          "size": 4194304,
+          "crc32": "51bc901b"
+        },
+        {
+          "name": "Redux",
+          "size": 6291456,
+          "crc32": "c14744ce"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "EarthBound Beginnings Launcher.exe"
+    ],
+    "args": [
+      "--rom",
+      "{input:game}"
+    ],
+    "opens": "launcher"
+  },
+  "saves": [
+    "{data}/saves",
+    "{data}/saves-redux"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/saves"
+      }
+    ]
+  },
+  "exit_codes": {
+    "0": "ok"
+  }
+}

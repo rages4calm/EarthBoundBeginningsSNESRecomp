@@ -134,7 +134,7 @@ public static class NativeConfig
     {
         try
         {
-            var shaders = Path.Combine(folder, "assets", "shaders");
+            var shaders = Path.Combine(RecompLauncherHome.Programs(folder), "assets", "shaders");
             return !Directory.Exists(shaders) ? Array.Empty<ChoiceItem>() : Directory.GetFiles(shaders, "*.glslp").Select(file => Path.GetFileName(file)!)
                 .Where(name => !name.Contains('#')).OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .Select(name => new ChoiceItem("assets/shaders/" + name, ShaderName(Path.GetFileNameWithoutExtension(name)))).ToArray();
@@ -156,7 +156,7 @@ public static class NativeConfig
         if (!values[WideId].GetBoolean()) answer.Disable(ShapeId, "Only used with Widescreen on.");
         if (values[ShaderId].GetString() is { Length: > 0 }) answer.Disable(SmoothId, "Does nothing while a shader is chosen.");
         if (!UsesOpenGl(folder)) answer.Disable(ShaderId, "Shaders need the OpenGL renderer. config.ini names another one: set Renderer = auto under [Graphics].");
-        else if (!Directory.Exists(Path.Combine(folder, "assets", "shaders"))) answer.Note(ShaderId, "The assets/shaders folder is missing. Unpack the whole download again.");
+        else if (!Directory.Exists(Path.Combine(RecompLauncherHome.Programs(folder), "assets", "shaders"))) answer.Note(ShaderId, "The assets/shaders folder is missing. Unpack the whole download again.");
         if (!values[RewindId].GetBoolean())
         {
             answer.Disable(RewindLengthId, "Only used with Rewind on.");

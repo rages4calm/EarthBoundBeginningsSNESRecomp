@@ -62,7 +62,7 @@ def main():
     shutil.copyfile(ROOT / "work/build-release/SDL3.dll", stage / "SDL3.dll")      # the launcher reads controllers with it
     shutil.copytree(ROOT / "snesrecomp/runner/assets/shaders", stage / "assets/shaders")
     launcher(stage)
-    for f in ("README.md", "LICENSE", "THIRD-PARTY.md"):
+    for f in ("README.md", "LICENSE", "THIRD-PARTY.md", "recomplauncher.json"):
         shutil.copyfile(ROOT / f, stage / f)
     (stage / "docs").mkdir()
     shutil.copyfile(ROOT / "docs/CONTROLS.md", stage / "docs/CONTROLS.md")

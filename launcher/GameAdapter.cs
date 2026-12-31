@@ -78,6 +78,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         var last = "";
         try { if (File.Exists(EditionFile(root))) last = File.ReadAllText(EditionFile(root)).Trim(); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        if (last.Length == 0) last = Edition.All.FirstOrDefault(edition => RecompLauncherHome.RomFor(edition) is not null)?.Profile.Id ?? "";
         return Edition.All.Select(edition => edition.Profile).OrderBy(profile => profile.Id == last ? 0 : 1).ToArray();
     }
 
@@ -99,13 +100,14 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     public static string FindGameFolder(string? requested)
     {
         if (!string.IsNullOrWhiteSpace(requested)) return Path.GetFullPath(requested);
+        if (RecompLauncherHome.Data is { } data) return data;
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
             if (HoldsGame(directory.FullName)) return directory.FullName;
         return Path.GetFullPath(AppContext.BaseDirectory);
     }
 
     /// <summary>Whether either edition is there.</summary>
-    public static bool HoldsGame(string folder) => Edition.All.Any(edition => edition.IsIn(folder));
+    public static bool HoldsGame(string folder) => Edition.All.Any(edition => edition.IsIn(RecompLauncherHome.Programs(folder)));
 
     /// <summary>A game file kept in the game's folder comes along with an update. Once the old folder is gone, the copy here is meant.</summary>
     private string Here(string path)
@@ -126,7 +128,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
                 && Here(line) is var path && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
-        return "";
+        return RecompLauncherHome.RomFor(edition) ?? "";
     }
 
     // ---- settings
@@ -136,7 +138,10 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var stored = base.ReadSettings(profile);
         var values = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-        values[RomId] = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? OptionValue.From(Here(rom.GetString()!)) : OptionValue.From(SuggestedRom(Edition.Of(profile)));
+        var chosen = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? Here(rom.GetString()!) : null;
+        // In RecompLauncher the player picks the file there, also after moving it.
+        if (chosen is null || !File.Exists(chosen) && RecompLauncherHome.RomFor(Edition.Of(profile)) is not null) chosen = SuggestedRom(Edition.Of(profile));
+        values[RomId] = OptionValue.From(chosen);
         var (native, revision) = NativeConfig.Read(GameFolder, Definition.Options.Where(option => option.Id != RomId));
         foreach (var pair in native) values[pair.Key] = pair.Value;
         Remember(profile);
@@ -165,7 +170,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     private void CheckWritable()
     {
         if (!HoldsGame(GameFolder)) throw new InvalidOperationException(NoGame);
-        if (GameProcess.IsRunning(GameFolder))
+        if (GameProcess.IsRunning(RecompLauncherHome.Programs(GameFolder)))
             throw new InvalidOperationException("Close the game before changing its settings here. It saves its own settings when it closes, which would undo these.");
     }
 
@@ -186,7 +191,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var edition = Edition.Of(profile);
         if (!HoldsGame(GameFolder)) return new(false, NoGame);
-        if (!edition.IsIn(GameFolder))
+        if (!edition.IsIn(RecompLauncherHome.Programs(GameFolder)))
             return new(false, $"The {edition.Name} program is not in this folder. Unpack the whole download again, or pick {edition.Other.Name} at the top right.");
         var rom = RomCheck.Check(values[RomId].GetString() ?? "", edition);
         return rom.Kind == RomCheck.Kind.Ready ? new(true, rom.Summary) : new(false, rom.Summary) { Choose = new[] { RomId } };
@@ -197,7 +202,9 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         if (resume) throw new NotSupportedException("This game has no resume.");
         var ready = CheckReady(profile, values);
         if (!ready.Ready) throw new InvalidOperationException(ready.Summary);
-        return new(Path.Combine(GameFolder, Edition.Of(profile).ExeName), GameFolder, new[] { "--rom", values[RomId].GetString()! });
+        var programs = RecompLauncherHome.Programs(GameFolder);
+        return new(Path.Combine(programs, Edition.Of(profile).ExeName), programs,
+            new[] { "--rom", values[RomId].GetString()! }.Concat(RecompLauncherHome.Arguments(GameFolder)).ToArray(), RecompLauncherHome.Environment);
     }
 
     /// <summary>The edition's cartridge save and save states, beside the game.</summary>

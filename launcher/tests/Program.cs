@@ -37,12 +37,56 @@ internal static partial class Tests
             Roms(work, game);
             Pages(work, game);
             Updates(work);
+            InRecompLauncher(work, game);
             SitePages();
             Console.WriteLine(passed + " checks passed");
             return 0;
         }
         catch (Exception error) { Console.Error.WriteLine(error); return 1; }
         finally { Directory.Delete(work, true); }
+    }
+
+    /// <summary>A copy RecompLauncher installed: the player's files in the folder it names, the programs beside the launcher.</summary>
+    private static void InRecompLauncher(string work, string game)
+    {
+        var data = Directory.CreateDirectory(Path.Combine(work, "rl", "recompdata")).FullName;
+        var install = Path.Combine(work, "rl");
+        foreach (var edition in Edition.All) File.WriteAllText(Path.Combine(install, edition.ExeName), "stand-in");
+        PutShaders(install);
+        var before = Directory.GetFiles(install, "*", SearchOption.AllDirectories).Length;
+        var redux = Path.GetFullPath(Environment.GetEnvironmentVariable("EBBR_REDUX_ROM") is { Length: > 0 } rom ? rom : Path.Combine(Root(), "EarthBound Beginnings Redux (USA).sfc"));
+        Check(RecompLauncherHome.Data is null && RecompLauncherHome.Programs(game) == game && RecompLauncherHome.Arguments(game).Length == 0 && RecompLauncherHome.Environment is null, "outside RecompLauncher nothing changes");
+        try
+        {
+            Environment.SetEnvironmentVariable("RECOMPLAUNCHER", "1");
+            Environment.SetEnvironmentVariable("RECOMPLAUNCHER_DATA", data);
+            RecompLauncherHome.Install = install;
+            RecompLauncherHome.Rom = redux;
+            var adapter = new GameAdapter(Path.Combine(data, "launcher"));
+            Check(adapter.GameFolder == data, "the player's files are in the folder RecompLauncher names");
+            Check(adapter.Definition.Options.Single(option => option.Id == NativeConfig.ShaderId).Choices!.Count > 3, "the shaders beside the launcher are offered");
+            Check(adapter.SaveSources(Edition.Ebbr.Profile).Concat(adapter.SaveSources(Edition.Redux.Profile)).SequenceEqual(new[] { Path.Combine(data, "saves"), Path.Combine(data, "saves-redux") }), "both editions' saves are there");
+            var current = adapter.ReadSettings(Edition.Redux.Profile);
+            adapter.ApplySettings(Edition.Redux.Profile, With(current.Values, ("audio.volume", 40)), current.Revision);
+            Check(File.Exists(Path.Combine(data, "config.ini")) && Directory.GetFiles(install, "*", SearchOption.AllDirectories).Count(file => !file.StartsWith(data)) == before, "a setting is written there and nothing beside the program");
+            var text = File.ReadAllText(Path.Combine(Root(), "recomplauncher.json"));
+            using var manifest = JsonDocument.Parse(text);
+            var start = manifest.RootElement.GetProperty("start");
+            Check(start.GetProperty("args").EnumerateArray().Select(arg => arg.GetString()).SequenceEqual(new[] { "--rom", "{input:game}" }) && start.GetProperty("opens").GetString() == "launcher", "recomplauncher.json opens the launcher with the player's file");
+            Check(manifest.RootElement.GetProperty("saves").EnumerateArray().Select(save => save.GetString()).SequenceEqual(Edition.All.Select(edition => "{data}/" + edition.SaveFolder)), "and names both save folders");
+            if (!File.Exists(redux)) { Console.WriteLine("--  no Redux ROM: the rest of this part is skipped"); return; }
+            Check(adapter.Profiles[0].Id == Edition.Redux.Profile.Id && current.Values[GameAdapter.RomId].GetString() == redux, "the edition of the chosen file comes first, with that file");
+            Check(adapter.ReadSettings(Edition.Ebbr.Profile).Values[GameAdapter.RomId].GetString() == "", "the other edition does not get it");
+            var plan = adapter.BuildLaunchPlan(Edition.Redux.Profile, adapter.ReadSettings(Edition.Redux.Profile).Values, false);
+            Check(plan.Arguments.SequenceEqual(new[] { "--rom", redux, "--data-dir", data }) && plan.Executable == Path.Combine(install, Edition.Redux.ExeName), "the game gets the file and the same folder");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("RECOMPLAUNCHER", null);
+            Environment.SetEnvironmentVariable("RECOMPLAUNCHER_DATA", null);
+            RecompLauncherHome.Install = AppContext.BaseDirectory;
+            RecompLauncherHome.Rom = null;
+        }
     }
 
     private static Dictionary<string, JsonElement> With(IReadOnlyDictionary<string, JsonElement> values, params (string Id, object Value)[] changes)
