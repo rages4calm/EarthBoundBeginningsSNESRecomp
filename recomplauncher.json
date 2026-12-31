@@ -56,5 +56,10 @@
   },
   "exit_codes": {
     "0": "ok"
+  },
+  "system": {
+    "linux": {
+      "glibc": "2.31"
+    }
   }
 }
