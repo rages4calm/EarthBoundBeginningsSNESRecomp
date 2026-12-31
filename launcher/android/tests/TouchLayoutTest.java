@@ -68,6 +68,18 @@ public final class TouchLayoutTest {
         check(all == 0xF0F, "the eight SNES buttons are all there");
         for (int s : new int[] {TouchLayout.PANEL, TouchLayout.STATES}) check(TouchLayout.shownIn(TouchLayout.PAD, s) && TouchLayout.shownIn(TouchLayout.A, s) && TouchLayout.shownIn(TouchLayout.B, s) && TouchLayout.shownIn(TouchLayout.X, s) && !TouchLayout.shownIn(TouchLayout.MENU, s), "a panel's own buttons");
         check(TouchLayout.label(TouchLayout.A, TouchLayout.STATES).equals("Load") && TouchLayout.label(TouchLayout.X, TouchLayout.STATES).equals("Save") && TouchLayout.label(TouchLayout.B, TouchLayout.PANEL).equals("Back"), "words in the panels");
+        final TouchLayout.Ask ask = new TouchLayout.Ask();
+        final int A = TouchLayout.A, B = TouchLayout.B, X = TouchLayout.X, S = TouchLayout.STATES;
+        check(ask.press(X, false, 1000) && ask.press(B, true, 1100), "a free slot is saved to at once, and B goes back");
+        check(!ask.press(A, true, 2000) && ask.label(A, S).equals("Sure?") && ask.label(B, S).equals("Cancel") && ask.label(X, S).equals("Save"), "a state is not loaded by one tap");
+        check(!ask.press(A, true, 2100) && ask.press(A, true, 2400) && ask.label(A, S).equals("Load"), "a double tap is no answer, a second tap is");
+        check(!ask.press(X, true, 3000) && !ask.press(A, true, 3400) && ask.label(A, S).equals("Sure?") && ask.label(X, S).equals("Save"), "another button is another question");
+        check(!ask.press(B, true, 4000) && ask.id == -1 && ask.press(B, true, 4100), "Cancel takes the question back and leaves the menu open");
+        for (int[] z : new int[][] {{1280, 800}, {1024, 768}}) {
+            final TouchLayout p = new TouchLayout();
+            p.defaults(TouchLayout.formFor(z[0], z[1])); p.place(1, 12, 2, z[0] - 12, z[1] - 10);
+            for (int id : new int[] {TouchLayout.PAD, B}) check(p.items[id].cy + p.items[id].hh > z[1] - 60, z[0] + "x" + z[1] + ": " + TouchLayout.NAMES[id] + " is in the bottom corner");
+        }
         System.out.println("TouchLayout: " + checks + " checks passed");
     }
 

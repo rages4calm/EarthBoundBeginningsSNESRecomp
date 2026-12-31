@@ -15,7 +15,8 @@ internal static class Program
     private sealed class Launches : IGameLaunchService
     {
         public readonly List<LaunchPlan> Plans = new();
-        public Task RunAsync(LaunchPlan plan, CancellationToken cancel = default) { Plans.Add(plan); return Task.CompletedTask; }
+        public Task RunAsync(LaunchPlan plan, CancellationToken cancel = default) { Plans.Add(plan); return Failure is { } why ? Task.FromException(new IOException(why)) : Task.CompletedTask; }
+        public string? Failure;
     }
 
     private static int checks;
@@ -149,6 +150,24 @@ internal static class Program
             Check(shown == 1, "a button opens the saves in the Files app");
             Press("tool-run:report");
             Check(shared.Contains("made up for the test") && shared.Contains("a test phone") && !shared.Contains(root), "the problem report has the last error and the device");
+            var log = Path.Combine(game, "logs", "last-game.log");
+            string? Why(string text) { File.WriteAllText(log, text); return HostPlatform.WhyNotStarted(game, DateTime.UtcNow); }
+            File.Delete(log);
+            Check(HostPlatform.WhyNotStarted(game, DateTime.UtcNow) is not null && Why("[host +0.010s] window created\n[host +0.020s] renderer FAILED: no GLES\n")!.Contains("renderer FAILED: no GLES")
+                && Why("[host +0.010s] window created\n[host +0.100s] entering main loop\n[host +0.200s] audio device open FAILED: busy\n") is null, "a game that could not start says why, one that ran says nothing");
+
+            view.Navigate("play"); Pump();
+            launches.Failure = "The game could not start. renderer FAILED";
+            Press("play");
+            Check(window.GetVisualDescendants().OfType<TextBlock>().Any(block => block.IsEffectivelyVisible && block.Text?.Contains("renderer FAILED") == true), "and the launcher shows that reason");
+            Look("not-started");
+
+            // Held sideways: Play is on the screen, or a swipe away.
+            window.Width = 915; window.Height = 412;
+            view.Navigate("play"); Look("sideways");
+            var play = Find("play")!;
+            var at = play.TranslatePoint(new Point(0, play.Bounds.Height), window)!.Value.Y;
+            Check(at <= 412 || play.GetVisualAncestors().OfType<ScrollViewer>().Any(scroll => scroll.Extent.Height > scroll.Viewport.Height), $"held sideways, Play is reachable (its lower edge is at {at:0} of 412)");
             running = true;
             Check(!Ready().Ready || GameProcess.IsRunning(game), "a running game is seen");
             Console.WriteLine(checks + " checks passed");

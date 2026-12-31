@@ -43,7 +43,7 @@ public static partial class HostPlatform
 
     // ---- the last error, for a report that only the player can send
 
-    private const string ErrorFile = "launcher-error.txt";
+    private const string ErrorFile = "launcher-error.txt", GameLog = "last-game.log";
 
     /// <summary>Keeps an unexpected error of the launcher. Never throws.</summary>
     public static void WriteError(string gameFolder, Exception? error)
@@ -56,10 +56,27 @@ public static partial class HostPlatform
         catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { }
     }
 
+    /// <summary>
+    /// Why the game started at <paramref name="started"/> (UTC) ended before its first frame; null when it got further. Android
+    /// passes no exit code on, so its own log says it: each step is a "[host ...]" line, with FAILED where it gives up.
+    /// </summary>
+    public static string? WhyNotStarted(string gameFolder, DateTime started)
+    {
+        try
+        {
+            var log = new FileInfo(Path.Combine(gameFolder, "logs", GameLog));
+            if (!log.Exists || log.LastWriteTimeUtc < started.AddSeconds(-2)) return "The game closed before it could start. Problem report on the Game page has the details.";
+            var steps = File.ReadLines(log.FullName).Where(line => line.StartsWith("[host ", StringComparison.Ordinal)).Select(line => line[(line.IndexOf(']') + 1)..].Trim()).ToList();
+            if (steps.Contains("entering main loop")) return null;
+            return "The game could not start. " + (steps.Count == 0 ? "" : (steps[^1].Contains("FAILED") ? "" : "Its last step: ") + steps[^1] + ". ") + "Problem report on the Game page has the details.";
+        }
+        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { return null; }
+    }
+
     public static string Report(string gameFolder, string version)
     {
         var text = new StringBuilder($"EarthBound Beginnings, unofficial Android port {version}\n{DescribeDevice?.Invoke()}\n");
-        foreach (var name in new[] { ErrorFile, "last-game.log" })
+        foreach (var name in new[] { ErrorFile, GameLog })
             try
             {
                 var file = Path.Combine(gameFolder, "logs", name);

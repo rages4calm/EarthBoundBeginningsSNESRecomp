@@ -75,9 +75,10 @@ final class TouchLayout {
             return;
         }
         // Everything stays near the sides: on most phones that is beside the 4:3 picture, not over it.
-        final float k = form == TABLET ? 1.2f : 1, lift = form == TABLET ? 90 : 0;
-        items[PAD].set(136 * k, 136 * k, 82 * k, 92 * k + lift, false, true, false);
-        letters(92 * k, 92 * k + lift, 50 * k, 60 * k);
+        // The D-pad and the letters sit in the bottom corners, on a tablet too: that is where the thumbs of two holding hands are.
+        final float k = form == TABLET ? 1.2f : 1;
+        items[PAD].set(136 * k, 136 * k, 82 * k, 92 * k, false, true, false);
+        letters(92 * k, 92 * k, 50 * k, 60 * k);
         items[L].set(68 * k, 38 * k, 44 * k, 28 * k, false, false, false);
         items[FAST].set(54 * k, 38 * k, 112 * k, 28 * k, false, false, false);
         items[SELECT].set(68 * k, 32 * k, 44 * k, 74 * k, false, false, false);
@@ -127,6 +128,30 @@ final class TouchLayout {
         if (state == STATES) { if (id == A) return "Load"; if (id == X) return "Save"; }
         if (state != PLAYING && id == B) return "Back";
         return id == PAD || id == FAST || id == MENU ? "" : id == START ? "START" : id == SELECT ? "SELECT" : NAMES[id];
+    }
+
+    /**
+     * Loading a state, or saving over one, needs a second tap: one stray tap must not cost the player anything. A free slot is
+     * saved to at once. The second tap counts only after a moment, so that a double tap is not an answer.
+     */
+    static final class Ask {
+        int id = -1;
+        private long since;
+
+        /** Whether this press goes to the game. */
+        boolean press(int button, boolean slotUsed, long now) {
+            final int asked = id;
+            if (asked == button && now - since < 300) return false;
+            id = -1;
+            if (asked == button || button != A && button != X) return asked < 0 || button != B;      // B only takes the question back
+            if (!slotUsed) return true;
+            id = button; since = now;
+            return false;
+        }
+
+        String label(int button, int state) {
+            return state != STATES || id < 0 ? TouchLayout.label(button, state) : button == id ? "Sure?" : button == B ? "Cancel" : TouchLayout.label(button, state);
+        }
     }
 
     /** The button under a finger: up to 12 dp outside the drawing, never less than 48 dp wide, the nearest where two meet. */

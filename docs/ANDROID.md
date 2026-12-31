@@ -27,13 +27,15 @@ settings to fill it.
 - **Fast-forward** has a button of its own: hold it, or tap it to keep it on and tap again to stop.
 - **The three dots** pause the game and open a menu: settings, save states, rewind (once it is switched on in the settings), the
   options of the touch controls, **Move buttons**, and **Quit**.
+- In the save-state menu, **Load**, and **Save** on a slot that is in use, ask first: tap the same button again.
 - **Back**, the system's own button or gesture, opens the settings and closes what is open. It never leaves the game.
 - **Touch controls** in the menu has their size, how visible they are, fading when not used, vibration, left-handed, high contrast,
   and whether the D-pad follows your thumb.
 - **Move buttons**: drag one where you want it, pinch to resize it. Upright and sideways are kept apart.
 
 With a controller the touch buttons go away; touch the screen to bring them back. The controller's buttons are those in
-[CONTROLS.md](CONTROLS.md), and the launcher's **Controller** page changes them.
+[CONTROLS.md](CONTROLS.md), and the launcher's **Controller** page changes them. The extra buttons on the back of some handhelds
+(C and Z) cannot be used yet.
 
 ## Where your saves are
 
@@ -54,6 +56,8 @@ A new version installed over the old one keeps everything.
 
 **Game** page, **Problem report**: it collects the last error, the end of the game's log, the version and the device model, and opens
 Android's share menu. You choose where it goes. Nothing is sent by itself.
+
+If the game says **No sound**, another app may be holding the sound output. Close the game and that app, and start again.
 
 ## What is different from Windows
 

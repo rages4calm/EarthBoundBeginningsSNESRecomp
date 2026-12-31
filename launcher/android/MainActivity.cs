@@ -18,7 +18,9 @@ namespace EbbrPort.Launcher;
 /// laid out there at the first start of each version, beside the player's config.ini and saves.
 /// </summary>
 [Activity(Label = "EarthBound Beginnings", MainLauncher = true, Exported = true, Theme = "@style/CompanionTheme", LaunchMode = LaunchMode.SingleTop,
-    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Density)]
+    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Density
+        // A controller that connects or falls asleep changes these two. A new activity would lose the game it is waiting for.
+        | ConfigChanges.Navigation | ConfigChanges.Touchscreen | ConfigChanges.LayoutDirection | ConfigChanges.Locale | ConfigChanges.FontScale)]
 [IntentFilter(new[] { Intent.ActionMain }, Categories = new[] { Intent.CategoryLeanbackLauncher })]
 public sealed class MainActivity : AvaloniaMainActivity
 {
@@ -111,6 +113,8 @@ internal sealed class GameLauncher(Activity owner) : IGameLaunchService
     private static readonly string[] Processes = { ":game", ":redux" };
     private const int RequestCode = 17494;
     private TaskCompletionSource? pending;
+    private DateTime started;
+    private string folder = "";
 
     public static bool ProcessAlive(Context context) => ((ActivityManager)context.GetSystemService(Context.ActivityService)!).RunningAppProcesses
         ?.Any(process => Processes.Any(name => process.ProcessName == context.PackageName + name)) == true;
@@ -126,6 +130,8 @@ internal sealed class GameLauncher(Activity owner) : IGameLaunchService
         intent.PutExtra("companion.arguments", plan.Arguments.ToArray());
         intent.PutExtra("companion.sessionDirectory", plan.WorkingDirectory);
         var run = pending = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        started = DateTime.UtcNow;
+        folder = plan.WorkingDirectory;
         try { owner.StartActivityForResult(intent, RequestCode); }
         catch { pending = null; throw; }
         return run.Task;
@@ -136,7 +142,8 @@ internal sealed class GameLauncher(Activity owner) : IGameLaunchService
         if (code != RequestCode) return false;
         var run = pending;
         pending = null;
-        run?.TrySetResult();
+        if (HostPlatform.WhyNotStarted(folder, started) is { } why) run?.TrySetException(new IOException(why));
+        else run?.TrySetResult();
         return true;
     }
 }
