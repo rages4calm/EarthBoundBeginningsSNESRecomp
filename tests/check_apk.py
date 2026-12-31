@@ -26,10 +26,13 @@ from package_android import JDK, KEYSTORE, LIBRARIES, NAME, ROMS, SDK, VERSION, 
 PACKAGE = "org.earthboundbeginnings.port"
 OLDEST = 26                                                             # Android 8.0
 # The runtime of .NET and what draws the launcher. Anything else in lib/ is a surprise.
-RUNTIME = re.compile(r"lib(assembly-store|monodroid|monosgen-2\.0|mono-component-[\w.-]+|xamarin-app|System\.[\w.]+|SkiaSharp|HarfBuzzSharp|arc\.bin|_Microsoft[\w.]+|c\+\+_shared|rt|androidx[\w.]+|datastore_shared_counter)\.so")
+RUNTIME = re.compile(r"lib(assemblies\.arm64-v8a\.blob|monodroid|monosgen-2\.0|mono-component-[\w.-]+|xamarin-app|System\.[\w.]+|SkiaSharp|HarfBuzzSharp|arc\.bin|_Microsoft[\w.]+|c\+\+_shared|rt|androidx[\w.]+|datastore_shared_counter)\.so")
 # Android's own parts of an app, and what the AndroidX and Kotlin libraries bring along.
 OTHER = re.compile(r"AndroidManifest\.xml|classes\d*\.dex|resources\.arsc|res/[\w.-]+(/[\w.-]+)*\.(xml|png|webp|9\.png|ttf|otf)|META-INF/[\w.$-]+(/[\w.$-]+)*"
-                   r"|kotlin/[\w./-]+\.kotlin_builtins|[\w.-]+\.(properties|bin|proto)|assets/dexopt/[\w.]+")
+                   r"|kotlin/[\w./-]+\.kotlin_builtins|[\w.-]+\.(properties|bin|proto)|assets/dexopt/[\w.]+"
+                   r"|R\.txt|classes\.jar|proguard\.txt|\w+Main/default/(manifest|linkdata/(module|(root_package|package_[\w.]+)/\d+_\w*\.knm))")
+# A notice, not the program: the toolkit's controller code has a part of recomp-ui's, whose licence asks for it. Windows has it too.
+NOTICE = "assets/game/licenses/recomp-input-core-recomp-ui-MIT.txt"
 FORBIDDEN = re.compile(r"(?i)\.(sfc|smc|swc|fig|ips|bps|ups|srm|sav|state|spc|pcm|keystore|jks|token|lua|pdb)$|(^|/)(config|keybinds|input)\.ini$|rom(-redux)?\.cfg|recomp.?ui")
 
 
@@ -65,7 +68,7 @@ def unpack(data, size):
 
 
 def assemblies(store):
-    """The .NET parts inside libassembly-store.so: each is packed as XALZ, a number, the size, then LZ4. Else plain."""
+    """The .NET parts inside libassemblies.arm64-v8a.blob.so: each is packed as XALZ, a number, the size, then LZ4. Else plain."""
     found = [m.start() for m in re.finditer(b"XALZ", store)]
     if not found:
         return [store]
@@ -92,10 +95,11 @@ def main():
     extra = [f for f in files if f not in known and not OTHER.fullmatch(f) and not (f.startswith("lib/arm64-v8a/") and RUNTIME.fullmatch(f.split("/")[-1]))]
     checks.append((not missing and not extra, f"{len(files)} files, all expected {sorted(missing)[:5]} {extra[:8]}"))
     checks.append((all(files.get(f) == d for f, d in data.items()), "the data files and licences are this folder's own"))
-    checks.append((not [f for f in files if FORBIDDEN.search(f)], f"no ROM, patch, save, settings, key or recomp-ui file {[f for f in files if FORBIDDEN.search(f)]}"))
+    bad = [f for f in files if FORBIDDEN.search(f) and f != NOTICE]
+    checks.append((not bad, f"no ROM, patch, save, settings, key or recomp-ui file {bad}"))
     # Every file as bytes, the .NET parts unpacked.
     parts = {f: d for f, d in files.items()}
-    store = next((f for f in files if "assembly-store" in f), None)
+    store = next((f for f in files if "libassemblies" in f), None)
     managed = assemblies(files[store]) if store else []
     parts |= {f"{store}#{i}": d for i, d in enumerate(managed)}
     checks.append((any(b"EbbrPort.Launcher.Android" in d for d in managed), f"{len(managed)} .NET parts could be read"))
@@ -111,7 +115,7 @@ def main():
     checks.append((not same, f"no data copied from either ROM {same[:5]}"))
     checks.append((len(games) == 2 and all(b"\0" + VERSION.encode() + b"\0" in d for d in games.values()), f"both games say {VERSION}"))
     # What it tells Android.
-    said = run(tools / "aapt2", "dump", "badging", apk).decode("utf-8", "replace")
+    said = run(tools / "aapt2", "dump", "badging", apk).decode("utf-8", "replace").replace("\r\n", "\n")
     number = sum(int(n) * m for n, m in zip(VERSION.split("."), (10000, 100, 1)))
     checks.append((f"package: name='{PACKAGE}' versionCode='{number}' versionName='{VERSION}'" in said, said.splitlines()[0]))
     checks.append((bool(re.search(rf"^(minSdkVersion|sdkVersion):'{OLDEST}'$", said, re.M)), f"for Android 8.0 and newer; made for {re.findall(r'targetSdkVersion:.(\d+)', said)}"))
