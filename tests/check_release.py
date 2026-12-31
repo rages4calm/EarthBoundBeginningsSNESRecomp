@@ -79,7 +79,7 @@ def main():
     same = [x for source in GAMES.values() for program in (*GAMES, LAUNCHER) for x in from_rom(folder / program, source)]
     checks.append((not same, f"no data copied from either ROM {same[:5]}"))
     readme = " ".join((folder / "README.md").read_text(encoding="utf-8").split())
-    checks.append((all(w in readme for w in ("EBBR team's work", "unofficial", "ebbr.neocities.org/credits", "AI assistance", "never to the EBBR team", "ShadowOne333")),
+    checks.append((all(w in readme for w in ("A team of fans built it", "unofficial", "ebbr.neocities.org/credits", "AI assistance", "never to the EBBR team", "ShadowOne333")),
                    "the README says whose work it is"))
     said = subprocess.run([str(folder / LAUNCHER), "--recomplauncher-prepare"], capture_output=True, text=True, timeout=60,
                           env=os.environ | {"COMPANION_DATA_ROOT": str(out / "launcher-data")}, stdin=subprocess.DEVNULL)
