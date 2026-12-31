@@ -58,3 +58,7 @@ __pycache__/
 /play/
 /diagnostics/
 mark-*
+
+# What tools/package_android.py puts into the app
+/launcher/android/native/
+/launcher/android/package/
