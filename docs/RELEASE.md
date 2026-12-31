@@ -11,6 +11,12 @@ For Linux (`docs/LINUX.md`):
     LINUX_KIT=<folder> python -B tools/package_linux.py        makes the .zip and the .AppImage, each with a .sha256, and checks them
     gh workflow run linux.yml -f tag=vVERSION                  after publishing: starts them on six distributions, without a ROM
 
+For Android (`docs/ANDROID.md`):
+
+    tools/build_android.sh                         both editions, as libraries for 64-bit ARM
+    python -B tools/package_android.py             makes the .apk with a .sha256 and checks it; its first lines say how to give it the
+                                                   release key. A file named -debug.apk is never for players
+
 This stays on this PC. **Publishing it anywhere needs the owner's yes for that release.**
 
 ## What the Windows download contains
@@ -28,4 +34,4 @@ This stays on this PC. **Publishing it anywhere needs the owner's yes for that r
 It does not contain a ROM, the patch, graphics, text, music, maps, saves, the marking keys, recomp-ui or anything private.
 `tests/check_release.py` looks for each of these. It also searches the program for data copied from the ROM; plain
 number and alphabet tables that any program has are allowed. `tests/check_linux_release.py` does the same for Linux, whose exact
-list of files is at its top.
+list of files is at its top, and `tests/check_apk.py` for Android, together with who signed the app.

@@ -34,3 +34,12 @@ The Linux download has these as well:
 | [SkiaSharp](https://github.com/mono/SkiaSharp) with Google's Skia, and HarfBuzzSharp with HarfBuzz | drawing the launcher's window | MIT, BSD and others |
 | The GNU C++ runtime | part of the game programs | GPL 3 with the GCC Runtime Library Exception |
 | [AppImage type2-runtime](https://github.com/AppImage/type2-runtime) with squashfuse, libfuse, zstd and musl | the start of the AppImage | MIT, BSD, LGPL 2.1 and others |
+
+The Android app has .NET 10, Avalonia, Inter, SkiaSharp and HarfBuzzSharp as well, and these:
+
+| Part | Used for | Licence |
+|---|---|---|
+| [.NET for Android](https://github.com/dotnet/android) by Microsoft | what the launcher runs on, built into it | MIT |
+| AndroidX by Google, and Kotlin by JetBrains | parts the launcher's window needs | Apache 2.0 |
+| [Android NDK](https://developer.android.com/ndk) by Google, with LLVM | compiler runtime | Apache 2.0 with LLVM exception and others |
+| [Triforge](https://github.com/Lejiww/Triforge) by Lejiww | the saves in Android's Files app are built after its code | MIT |
