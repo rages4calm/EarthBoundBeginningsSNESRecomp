@@ -4,7 +4,7 @@ EBBR 1.2, Mother Remake Redux and the launcher in one app. You need your own pat
 of the game is included.
 
 **It is new, and it has not been run on any phone or tablet yet.** It was made on a computer without one. What was checked and
-what was not is at the end of this page. Please [say what you find](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/issues), good or bad.
+what was not is at the end of this page.
 
 It needs a 64-bit ARM phone, tablet or handheld with Android 8 or newer.
 

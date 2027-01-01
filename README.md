@@ -165,7 +165,7 @@ There are no cheats and no mods.
 
 ## How far it has been checked
 
-This is a young port, so be ready for problems and tell me about them.
+This is a young port, so be ready for problems.
 
 - Both editions were compared with the original code running interpreted, from power-on to the end of the first battle:
   the same memory and the same picture at every checkpoint. So were fights with 153 of the 174 sets of enemies in EBBR 1.2 and ten in Redux.
@@ -197,7 +197,7 @@ screenshots come along. Version 0.2.0 and older don't have that button. From tho
 
 > [!NOTE]
 > **These two are new, and nobody has played them on a real Linux PC, Steam Deck, phone or tablet yet.** They were made and checked on a
-> Windows PC. Keep a copy of your saves, and [say how it goes](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/issues), good or bad.
+> Windows PC. Keep a copy of your saves.
 
 Both have the launcher and both editions, and need the same patched game file as Windows. Both are on the
 [Releases page](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/releases/latest).
@@ -226,7 +226,8 @@ Controllers work when plugged in. The keyboard keys and how to change anything: 
 
 ## Contact
 
-Port author, on Discord: **`chrono.trigger`**. Report problems with the port here or there, never to the EBBR team.
+Port author, on Discord: **`chrono.trigger`**. Never report problems with the port to the EBBR team.
+This repository is archived: it can be read and downloaded from, but it takes no issues or comments.
 
 The icon is the port author's own, from [EarthBound Companion](https://github.com/rages4calm/earthbound-companion), made with
 AI image generation. It is not the EBBR team's logo.

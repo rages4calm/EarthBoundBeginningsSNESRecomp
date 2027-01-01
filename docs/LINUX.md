@@ -4,7 +4,7 @@ EBBR 1.2, Mother Remake Redux and the launcher, as on Windows. You need your own
 the game is included.
 
 **It is new, and nobody has played it on a real Linux PC or a Steam Deck yet.** It was made on Windows. What was checked and
-what was not is at the end of this page. Please [say what you find](https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/issues), good or bad.
+what was not is at the end of this page.
 
 It is for 64-bit PCs with a distribution from about 2020 or newer. Take one of the two files; both hold the same:
 
