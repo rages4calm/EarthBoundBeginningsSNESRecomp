@@ -22,5 +22,6 @@
   <ItemGroup>
     <Compile Remove="tests/**;desktop/**;android/**" />
     <EmbeddedResource Include="config.default.ini" LogicalName="config.default.ini" />
+    <EmbeddedResource Include="ebbr-1.2.layout" LogicalName="ebbr-1.2.layout" />
   </ItemGroup>
 </Project>

@@ -36,7 +36,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         var options = new List<OptionDefinition>
         {
             HostPlatform.Worded(OptionDefinition.FilePath(RomId, "Game", "Your game file", "", PathPicker.File("SNES games", "sfc", "smc"),
-                "It is only read, never copied or changed.")),
+                "It is only read, never changed.")),
         };
         options.AddRange(NativeConfig.Options(folder));
         return new(GameId, "EarthBound Beginnings", "The EBBR team's remake, and Redux by ShadowOne333. Pick an edition " + HostPlatform.Top + ".", options, Branding: Theme)
@@ -227,14 +227,20 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
         if (resume) throw new NotSupportedException("This game has no resume.");
         var ready = CheckReady(profile, values);
         if (!ready.Ready) throw new InvalidOperationException(ready.Summary);
+        string rom;
+        try { rom = RomCheck.Playable(values[RomId].GetString()!, Path.Combine(DataRoot, GameId)); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            throw new InvalidOperationException("Your game file could not be prepared: " + error.Message);
+        }
         if (HostPlatform.Mobile)
         {
             Remember(profile);
-            return new(HostPlatform.Route(Edition.Of(profile)), GameFolder, new[] { "--rom", values[RomId].GetString()! });
+            return new(HostPlatform.Route(Edition.Of(profile)), GameFolder, new[] { "--rom", rom });
         }
         var programs = RecompLauncherHome.Programs(GameFolder);
         return new(Path.Combine(programs, Edition.Of(profile).ExeName), programs,
-            new[] { "--rom", values[RomId].GetString()! }.Concat(RecompLauncherHome.Arguments(GameFolder)).ToArray(), RecompLauncherHome.Environment);
+            new[] { "--rom", rom }.Concat(RecompLauncherHome.Arguments(GameFolder)).ToArray(), RecompLauncherHome.Environment);
     }
 
     /// <summary>The edition's cartridge save and save states, beside the game.</summary>

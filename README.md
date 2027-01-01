@@ -16,7 +16,7 @@
 > **You bring everything yourself:** your own EarthBound (USA) ROM, and the patch from the people who made it. The port reads the graphics, music,
 > text and maps from **your** file while you play. **Without your file it does nothing.**
 >
-> **What is here:** the port's own source code, its launcher, its icon, open-source libraries and screen shaders, lists of code addresses, and notes.
+> **What is here:** the port's own source code, its launcher, its icon, open-source libraries and screen shaders, lists of addresses and checksums, and notes.
 >
 > **To be completely open about two things:** the pictures on this page are screenshots of the port running, so they show the game. And the game programs in the
 > download are compiled from the game's program code, translated to run on a PC. They hold none of its graphics, music, text or maps.
@@ -182,7 +182,12 @@ Download the newest version from the [Releases page](https://github.com/rages4ca
    [his Discord server](https://discord.gg/paPZES4cxC).
 3. Unpack the whole download into a folder of its own and open **EarthBound Beginnings Launcher**.
 4. Pick the edition at the top right, choose your patched game file on the Game page, then press Play. The launcher says so
-   if a file belongs to the other edition. Your file is only read, never changed or copied.
+   if a file belongs to the other edition. Your file is only read, never changed.
+
+**Both EBBR 1.2 patches work.** The patch on EBBR's site was replaced around New Year 2027. It is still called 1.2, and it puts the same
+game's data in another order. The port is built for the order of July 2026, so when you press Play the launcher makes its own copy in that
+order, on your PC, from your file, and checks that it is right to the last bit. One number in the settings of a battle animation is
+different in the newer patch; the port uses July's. This needs the launcher: the game program started by itself takes the July file only.
 
 Saves are in the `saves` folder beside the game, and those of Mother Remake Redux in `saves-redux`. To update, press
 **Check for updates** in the launcher: the new version goes in its own folder beside the old one, and your saves, settings and

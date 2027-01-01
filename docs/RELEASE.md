@@ -31,6 +31,7 @@ This stays on this PC. **Publishing it anywhere needs the owner's yes for that r
 | `docs/CONTROLS.md` | Controls and hotkeys |
 | `README.md`, `LICENSE`, `THIRD-PARTY.md`, `licenses/` | Whose work it is, how to play, and the licences |
 
+The launcher holds `ebbr-1.2.layout`: addresses, lengths and checksums, used to put a newer EBBR 1.2 file back in the order the port was built for.
 It does not contain a ROM, the patch, graphics, text, music, maps, saves, the marking keys, recomp-ui or anything private.
 `tests/check_release.py` looks for each of these. It also searches the program for data copied from the ROM; plain
 number and alphabet tables that any program has are allowed. `tests/check_linux_release.py` does the same for Linux, whose exact

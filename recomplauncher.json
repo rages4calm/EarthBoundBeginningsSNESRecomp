@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your own EarthBound (USA) ROM with the EBBR 1.2 patch applied, or with ShadowOne333's newest Redux patch (.sfc or .smc). It is only read. An unpatched ROM does not work.",
+      "label": "Your own EarthBound (USA) ROM with the EBBR 1.2 patch applied, or with ShadowOne333's newest Redux patch (.sfc or .smc). It is never changed. An unpatched ROM does not work.",
       "help": "No ROM and no patch is included. The EBBR team's site can patch your own ROM in the browser: ebbr.neocities.org",
       "formats": [
         {
@@ -22,6 +22,11 @@
           "name": "EBBR 1.2",
           "size": 4194304,
           "crc32": "51bc901b"
+        },
+        {
+          "name": "EBBR 1.2 (January 2027)",
+          "size": 4194304,
+          "crc32": "a853b1e1"
         },
         {
           "name": "Redux",

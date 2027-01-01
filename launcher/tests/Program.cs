@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -426,6 +427,32 @@ internal static partial class Tests
             Check(Ebbr(older).Kind == RomCheck.Kind.OtherEdition, "and for EBBR 1.2 it is the other edition");
         }
         else Console.WriteLine("--  not checked: an older Redux (EBBR_OLD_REDUX_ROM)");
+        // EBBR 1.2 as the patch of January 2027 makes it, and others with the same pieces in another order (separated by ;).
+        if (Own("EBBR_REARRANGED_ROMS", "EBBR 1.2 in another order") is { } rearranged)
+            foreach (var other in rearranged.Split(';'))
+            {
+                var before = File.ReadAllBytes(other);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                var found = Ebbr(other);
+                Check(found.Kind == RomCheck.Kind.Ready && found.Summary == "EBBR 1.2 verified. Ready to play." && Redux(other).Kind == RomCheck.Kind.OtherEdition, $"{Path.GetFileName(other)}: EBBR 1.2 in another order is ready ({clock.ElapsedMilliseconds} ms)");
+                var root = Path.Combine(work, "order-" + Path.GetFileNameWithoutExtension(other));
+                var controller = new LauncherController(new GameAdapter(root, game));
+                controller.SelectProfile(Edition.Ebbr.Profile.Id);
+                controller.Commit(GameAdapter.RomId, OptionValue.From(other));
+                var copy = controller.BuildLaunchPlan(false).Arguments[1];
+                Check(copy.StartsWith(root) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(copy))).ToLowerInvariant() == Edition.Ebbr.Sha256, "the game gets a copy that is the July 2026 one to the last bit");
+                var made = File.GetLastWriteTimeUtc(copy);
+                Check(controller.BuildLaunchPlan(false).Arguments[1] == copy && File.GetLastWriteTimeUtc(copy) == made, "it is made once");
+                File.WriteAllBytes(copy, new byte[100]);
+                controller.BuildLaunchPlan(false);
+                Check(new FileInfo(copy).Length == Edition.Ebbr.Size && File.ReadAllBytes(other).SequenceEqual(before), "a damaged copy is made again, and the player's file is as it was");
+                Check(Ebbr(Headered(other, "order-headered.sfc")).Kind == RomCheck.Kind.Ready, "with a header too");
+            }
+        if (Own("EBBR_CHANGED_ROM", "an EBBR with a changed text") is { } changed)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            Check(Ebbr(changed).Kind == RomCheck.Kind.Other && Ebbr(changed).Summary.StartsWith("This is a newer EBBR") && Ebbr(changed).Summary.Length <= 115, $"an EBBR that really changed is not played, and says so ({clock.ElapsedMilliseconds} ms)");
+        }
         foreach (var (edition, name) in new[] { (Edition.Ebbr, "EBBR_ROM"), (Edition.Redux, "EBBR_REDUX_ROM") })
         {
             if (Own(name, "the real " + edition.Name + " file") is not { } rom) continue;

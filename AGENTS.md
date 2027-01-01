@@ -27,5 +27,6 @@
 | EarthBound (USA), 3 MB | `a8fe2226728002786d68c27ddddf0b90a894db52e4dfe268fdf72a68cae5f02e` |
 | EBBR 1.2 patch (`01 EBBR.bps`) | `ff819b755451dfdd1509bf048e1c9c7349cce93699e2ddbdc3f55a9314e41a79` |
 | Patched EBBR 1.2, 4 MB | `e878b83e9b00b51f8da6d038a5cbaf31cb9dccff5e11f0a7014048f4511f582c` |
+| The same, from the patch of 2027-01-01 (also "1.2"), which the launcher puts back in the July order | `85ceb0bdd0b87cf4040bbc26fbd0332a97c4a112c315ca81cd3de98d00629cca` |
 | Redux patch (`Mother-Remake-Redux.bps`), for EarthBound (USA) | `4f2cc8a0566654b8e2ea05fa3598fe2fe63bf7ee8f0f5166f96387d598a30df4` |
 | Patched Redux, 6 MB (ExHiROM) | `4f01361224d789af30db5359cd93620253cb8b60a5e3f544b7dd4f4d04980079` |
