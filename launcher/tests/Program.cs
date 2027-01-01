@@ -79,6 +79,21 @@ internal static partial class Tests
             Check(adapter.ReadSettings(Edition.Ebbr.Profile).Values[GameAdapter.RomId].GetString() == "", "the other edition does not get it");
             var plan = adapter.BuildLaunchPlan(Edition.Redux.Profile, adapter.ReadSettings(Edition.Redux.Profile).Values, false);
             Check(plan.Arguments.SequenceEqual(new[] { "--rom", redux, "--data-dir", data }) && plan.Executable == Path.Combine(install, Edition.Redux.ExeName), "the game gets the file and the same folder");
+
+            // A player who first chose a wrong file here, then patched again and gave RecompLauncher the right one.
+            var wrong = Path.Combine(work, "not-patched.sfc");
+            using (var stream = File.Create(wrong)) stream.SetLength(RomCheck.UnpatchedSize);
+            var again = new GameAdapter(Path.Combine(work, "rl-again"));
+            current = again.ReadSettings(Edition.Redux.Profile);
+            again.ApplySettings(Edition.Redux.Profile, With(current.Values, (GameAdapter.RomId, wrong)), current.Revision);
+            again = new GameAdapter(Path.Combine(work, "rl-again"));
+            Check(again.CheckReady(Edition.Redux.Profile, again.ReadSettings(Edition.Redux.Profile).Values).Ready, "the right file from RecompLauncher replaces a wrong one chosen here earlier");
+            // The same, but the wrong file was chosen while the other edition was picked: it opens on the file's own edition.
+            again = new GameAdapter(Path.Combine(work, "rl-other"));
+            current = again.ReadSettings(Edition.Ebbr.Profile);
+            again.ApplySettings(Edition.Ebbr.Profile, With(current.Values, (GameAdapter.RomId, wrong)), current.Revision);
+            again = new GameAdapter(Path.Combine(work, "rl-other"));
+            Check(again.Profiles[0].Id == Edition.Redux.Profile.Id, "and the launcher opens on the edition that file belongs to");
         }
         finally
         {

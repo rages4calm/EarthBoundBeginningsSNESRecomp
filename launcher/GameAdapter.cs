@@ -25,7 +25,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     public GameAdapter(string? dataRoot = null, string? gameFolder = null)
         : this((FindGameFolder(gameFolder), Path.GetFullPath(dataRoot ?? Environment.GetEnvironmentVariable("COMPANION_DATA_ROOT") ?? CompanionDataPaths.DesktopRoot()))) { }
 
-    private GameAdapter((string Folder, string Root) start) : base(Define(start.Folder), Editions(start.Root), start.Root)
+    private GameAdapter((string Folder, string Root) start) : base(Define(start.Folder), Editions(start.Root, start.Folder), start.Root)
     {
         GameFolder = start.Folder;
         remembered = Profiles[0].Id;
@@ -75,12 +75,22 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
 
     private static string EditionFile(string root) => Path.Combine(root, GameId, "edition.txt");
 
-    private static IReadOnlyList<ProfileDescriptor> Editions(string root)
+    private static IReadOnlyList<ProfileDescriptor> Editions(string root, string folder)
     {
         var last = "";
         try { if (File.Exists(EditionFile(root))) last = File.ReadAllText(EditionFile(root)).Trim(); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
         if (last.Length == 0) last = Edition.All.FirstOrDefault(edition => RecompLauncherHome.RomFor(edition) is not null)?.Profile.Id ?? "";
+        // A file for the other edition, chosen in RecompLauncher, counts for more than an edition that has no file to play.
+        else if (Edition.All.FirstOrDefault(edition => edition.Profile.Id == last) is { } played && IsReady(RecompLauncherHome.RomFor(played.Other), played.Other))
+        {
+            try
+            {
+                var stored = new JsonSettingsStore(Path.Combine(Identity.ProfileDirectory(root, GameId, played.Profile), "settings.json")).Read();
+                if (!IsReady(ChosenRom(stored, played, folder), played)) last = played.Other.Profile.Id;
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or JsonException) { }   // the launcher says so itself when it opens
+        }
         return Edition.All.Select(edition => edition.Profile).OrderBy(profile => profile.Id == last ? 0 : 1).ToArray();
     }
 
@@ -112,25 +122,39 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     public static bool HoldsGame(string folder) => Edition.All.Any(edition => edition.IsIn(RecompLauncherHome.Programs(folder)));
 
     /// <summary>A game file kept in the game's folder comes along with an update. Once the old folder is gone, the copy here is meant.</summary>
-    private string Here(string path)
+    private static string Here(string path, string folder)
     {
         if (path.Length == 0 || !Path.IsPathFullyQualified(path) || File.Exists(path)) return path;
-        var copy = Path.Combine(GameFolder, Path.GetFileName(path));
+        var copy = Path.Combine(folder, Path.GetFileName(path));
         return File.Exists(copy) ? copy : path;
     }
 
     /// <summary>The file this edition was last played with, if it is still there and has the right size.</summary>
-    private string SuggestedRom(Edition edition)
+    private static string SuggestedRom(Edition edition, string folder)
     {
         try
         {
-            var file = Path.Combine(GameFolder, edition.RomCache);
+            var file = Path.Combine(folder, edition.RomCache);
             if (File.Exists(file) && new FileInfo(file).Length < 8192
                 && File.ReadAllLines(file).Select(line => line.Trim().Trim('"')).FirstOrDefault(line => line.Length > 0) is { } line
-                && Here(line) is var path && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
+                && Here(line, folder) is var path && Path.IsPathFullyQualified(path) && File.Exists(path) && new FileInfo(path).Length - edition.Size is 0 or 512) return path;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
         return RecompLauncherHome.RomFor(edition) ?? "";
+    }
+
+    private static bool IsReady(string? rom, Edition edition) => rom is not null && RomCheck.Check(rom, edition).Kind == RomCheck.Kind.Ready;
+
+    /// <summary>
+    /// The file chosen in this launcher. In RecompLauncher the player picks the file there, also after moving it or patching
+    /// it again, so that one is used when the file chosen here is gone or is not the right one.
+    /// </summary>
+    private static string ChosenRom(SettingsSnapshot stored, Edition edition, string folder)
+    {
+        var chosen = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? Here(rom.GetString()!, folder) : null;
+        var given = RecompLauncherHome.RomFor(edition);
+        if (chosen is null || !File.Exists(chosen) && given is not null) chosen = SuggestedRom(edition, folder);
+        return IsReady(given, edition) && !IsReady(chosen, edition) ? given! : chosen;
     }
 
     // ---- settings
@@ -140,10 +164,7 @@ public sealed partial class GameAdapter : JsonGameAdapterBase, IGameSaves, IGame
     {
         var stored = base.ReadSettings(profile);
         var values = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-        var chosen = stored.Values.TryGetValue(RomId, out var rom) && rom.ValueKind == JsonValueKind.String ? Here(rom.GetString()!) : null;
-        // In RecompLauncher the player picks the file there, also after moving it.
-        if (chosen is null || !File.Exists(chosen) && RecompLauncherHome.RomFor(Edition.Of(profile)) is not null) chosen = SuggestedRom(Edition.Of(profile));
-        values[RomId] = OptionValue.From(chosen);
+        values[RomId] = OptionValue.From(ChosenRom(stored, Edition.Of(profile), GameFolder));
         var (native, revision) = NativeConfig.Read(GameFolder, Definition.Options.Where(option => option.Id != RomId));
         foreach (var pair in native) values[pair.Key] = pair.Value;
         // On Android the kit also reads both editions once at the start, so there the one last played or changed counts.
