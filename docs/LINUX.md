@@ -55,7 +55,7 @@ files, and every launcher page on the toolkit it uses on Linux.
 **Not checked:** playing on Linux, sound, controllers, speed, Wayland, the Steam Deck.
 
 `.github/workflows/linux.yml` starts a released version on Debian, Ubuntu, Fedora, Arch and openSUSE, on machines without a screen and
-without a ROM. It is started by hand after a release. In 0.3.6 the launcher and both games opened on all of them.
+without a ROM. It is started by hand after a release. In 0.3.7 the launcher and both games opened on all of them.
 
 ## Building it
 
