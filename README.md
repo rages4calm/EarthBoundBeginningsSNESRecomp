@@ -21,6 +21,15 @@
 > **To be completely open about two things:** the pictures on this page are screenshots of the port running, so they show the game. And the game programs in the
 > download are compiled from the game's program code, translated to run on a PC. They hold none of its graphics, music, text or maps.
 
+> [!WARNING]
+> # NO LONGER SUPPORTED OR UPDATED
+> **0.3.9 is the last version from me.** I am no longer supporting or updating this port, and this repository is archived. The downloads stay up.
+>
+> **It is open source. Anyone may pick it up and continue the work:** fork it and go on, under the terms in [LICENSE](LICENSE) and [THIRD-PARTY.md](THIRD-PARTY.md).
+>
+> **Why:** the "1.2" patch on EBBR's site was changed around New Year 2027, and files made with it stopped working in this port. 0.3.9 plays them again, but I expect
+> the EBBR developers to just keep updating their patcher to break it, and I don't want to keep chasing that. If a file from a later patch is refused, that is why.
+
 # EarthBound Beginnings remake (EBBR): unofficial native PC port
 
 **EarthBound Beginnings Remake (EBBR)** is a fan-made remake of Mother 1 inside EarthBound's engine. A team of fans built it over
@@ -227,7 +236,6 @@ Controllers work when plugged in. The keyboard keys and how to change anything: 
 ## Contact
 
 Port author, on Discord: **`chrono.trigger`**. Never report problems with the port to the EBBR team.
-This repository is archived: it can be read and downloaded from, but it takes no issues or comments.
 
 The icon is the port author's own, from [EarthBound Companion](https://github.com/rages4calm/earthbound-companion), made with
 AI image generation. It is not the EBBR team's logo.
